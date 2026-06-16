@@ -11,6 +11,7 @@ import categoryBrand from "@/assets/category-brand-local.png";
 import categorySocial from "@/assets/category-social-local.png";
 import categoryPhotography from "@/assets/category-photography-local.png";
 import aboutFrame from "@/assets/about-frame-local.png";
+import selectWorkFrame from "@/assets/select-work-frame.svg";
 
 
 export const Route = createFileRoute("/")({
@@ -212,30 +213,15 @@ function Index() {
 
 
 
-        {/* SELECT WORK */}
-        <section id="work" className="rounded-3xl border-2 p-6 md:p-10" style={{ borderColor: BLUE }}>
-          <h2 className="mb-10 rounded-md py-3 text-center text-2xl font-extrabold text-white md:text-3xl" style={{ backgroundColor: BLUE }}>
-            Select Work
-          </h2>
-          <div className="grid grid-cols-2 gap-5 md:grid-cols-4">
-            {[
-              { n: "01", title: "Brand & Visual Experience Design" },
-              { n: "02", title: "Editorial & Marketing Design" },
-              { n: "03", title: "Social Media & Communication Design" },
-              { n: "04", title: "Brand, Marketing & Visual Design" },
-            ].map((w) => (
-              <a
-                key={w.n}
-                href="#"
-                className="group flex aspect-[1/2] flex-col items-center justify-between rounded-full border-2 px-3 py-8 transition hover:-translate-y-1 hover:shadow-xl"
-                style={{ borderColor: BLUE, color: BLUE }}
-              >
-                <span className="text-3xl font-black md:text-4xl">{w.n}</span>
-                <span className="px-2 text-center text-[11px] font-extrabold leading-tight md:text-xs">{w.title}</span>
-              </a>
-            ))}
-          </div>
+        {/* SELECT WORK — exact frame */}
+        <section id="work" aria-label="Select Work" className="w-full">
+          <img
+            src={selectWorkFrame}
+            alt="Select Work — Brand & Visual Experience, Editorial & Marketing, Social Media & Communication, Brand Marketing & Visual Design"
+            className="block w-full h-auto"
+          />
         </section>
+
 
         {/* THE PROCESS */}
         <section className="rounded-3xl border-2 p-6 md:p-10" style={{ borderColor: BLUE }}>
