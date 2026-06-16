@@ -3,7 +3,13 @@ import character from "@/assets/nisha-character-local.png";
 import photo from "@/assets/nisha-photo.jpg";
 import logo from "@/assets/nisha-logo.png.asset.json";
 import portfolioText from "@/assets/portfolio-text-local.png";
-import yellowGradient from "@/assets/yellow-gradient.png.asset.json";
+import categoryCharacter from "@/assets/side-profile-art-2-local.png";
+import categoryFloor from "@/assets/category-gradient-floor-local.png";
+import categoryYear from "@/assets/category-year-2025-local.png";
+import categoryMenu from "@/assets/category-menu-local.png";
+import categoryBrand from "@/assets/category-brand-local.png";
+import categorySocial from "@/assets/category-social-local.png";
+import categoryPhotography from "@/assets/category-photography-local.png";
 
 
 export const Route = createFileRoute("/")({
@@ -117,18 +123,16 @@ function Index() {
 
         {/* HERO 2 — categories card */}
         <section
-          className="relative overflow-hidden rounded-[28px] border-2 bg-white"
+          className="relative overflow-hidden rounded-[30px] border-2 bg-white md:rounded-[44px]"
           style={{ borderColor: BLUE }}
         >
-          <div className="relative w-full" style={{ aspectRatio: "1376 / 625" }}>
-            {/* Yellow gradient floor */}
-            <div
+          <div className="relative w-full" style={{ aspectRatio: "1920 / 898" }}>
+            <img
+              src={categoryFloor}
+              alt=""
               aria-hidden
-              className="absolute inset-x-0 bottom-0 z-0 h-[55%]"
-              style={{
-                background:
-                  "linear-gradient(to bottom, rgba(255,230,0,0) 0%, rgba(255,230,0,0.35) 55%, rgba(255,230,0,0.95) 100%)",
-              }}
+              className="absolute inset-x-0 bottom-0 z-0 w-full select-none"
+              draggable={false}
             />
 
             {/* PORTFOLIO faded text */}
@@ -137,47 +141,58 @@ function Index() {
               alt=""
               aria-hidden
               className="absolute z-10 select-none object-contain"
-              style={{ left: "14.9%", top: "39%", width: "76.5%", height: "auto" }}
+              style={{ left: "14.9%", top: "38%", width: "76.5%", height: "auto", opacity: 0.14 }}
               draggable={false}
             />
 
             {/* 2025 tag */}
+            <img
+              src={categoryYear}
+              alt=""
+              aria-hidden
+              className="absolute z-10 select-none object-contain"
+              style={{ left: "31.1%", top: "28.3%", width: "10.9%", height: "auto", opacity: 0.22 }}
+              draggable={false}
+            />
+
             <span
-              className="absolute z-10 flex items-center justify-center font-extrabold leading-none"
+              aria-hidden
+              className="absolute z-10"
               style={{
                 backgroundColor: YELLOW,
-                color: BLUE,
-                left: "31.1%",
-                top: "29.1%",
-                width: "10.7%",
-                height: "7%",
-                fontSize: "clamp(18px, 2.4vw, 34px)",
+                left: "58.8%",
+                top: "60.1%",
+                width: "16.9%",
+                height: "21.5%",
+                opacity: 0.28,
               }}
-            >
-              2025
-            </span>
+            />
 
             {/* Character centered */}
             <img
-              src={character}
+              src={categoryCharacter}
               alt="Illustration of Nisha"
               className="absolute left-1/2 bottom-0 z-20 -translate-x-1/2 object-contain"
-              style={{ height: "100%", width: "auto" }}
+              style={{ height: "97.6%", width: "auto" }}
             />
 
             {/* Four category buttons */}
-            <div className="absolute inset-x-[5%] bottom-[6%] z-30 grid grid-cols-4 gap-[2.2%]">
-              {["Menu", "Brand Book", "Social Media", "Photography"].map((label) => (
+            {[
+              { label: "Menu", src: categoryMenu, left: "5.8%" },
+              { label: "Brand Book", src: categoryBrand, left: "29.4%" },
+              { label: "Social Media", src: categorySocial, left: "53%" },
+              { label: "Photography", src: categoryPhotography, left: "76.6%" },
+            ].map((item) => (
                 <a
-                  key={label}
+                  key={item.label}
                   href="#"
-                  className="flex aspect-[5/4] items-center justify-center rounded-3xl border-2 text-center text-base font-extrabold transition hover:-translate-y-1 hover:shadow-xl md:text-xl"
-                  style={{ backgroundColor: YELLOW, borderColor: BLUE, color: BLUE }}
+                  aria-label={item.label}
+                  className="absolute z-30 block transition hover:-translate-y-1 hover:drop-shadow-xl"
+                  style={{ left: item.left, top: "59.5%", width: "17.45%" }}
                 >
-                  {label}
+                  <img src={item.src} alt="" aria-hidden className="w-full select-none" draggable={false} />
                 </a>
               ))}
-            </div>
 
           </div>
         </section>
