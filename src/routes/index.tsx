@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useRef, useState } from "react";
 import character from "@/assets/nisha-character-local.png";
 import photo from "@/assets/nisha-photo.jpg";
 import logo from "@/assets/nisha-logo.png.asset.json";
@@ -223,28 +224,9 @@ function Index() {
         </section>
 
 
-        {/* THE PROCESS */}
-        <section className="rounded-3xl border-2 p-6 md:p-10" style={{ borderColor: BLUE }}>
-          <div className="grid gap-8 md:grid-cols-[1fr_3fr]">
-            <h2 className="text-4xl font-black leading-none md:text-6xl" style={{ color: BLUE }}>
-              THE<br />PROCESS
-            </h2>
-            <div className="grid gap-6 md:grid-cols-4">
-              {[
-                { n: "01", t: "Immersion & Intent", b: "Before I dive in, I immerse myself in your world — listening, questioning, and understanding the people I'm designing for. Great design is never decoration; it's clarity with purpose. I sit with the problem and chase the details others miss." },
-                { n: "02", t: "Narrative & Direction", b: "Strategy is a sharper kind of empathy. I shape a clear creative direction grounded in research, refining the words, tone, and visual language until every choice carries weight. The goal is honest, generous design — work that earns attention." },
-                { n: "03", t: "Design & Refinement", b: "This is where craft shows up. I obsess over spacing, rhythm, typography, hierarchy and contrast, iterating until everything feels effortless. The best work often takes the longest to look easy, and I won't ship until surface matches intent." },
-                { n: "04", t: "Craftsmanship & Longevity", b: "I don't believe in handing over work that only looks good in a presentation. The final cut is a kit you can hand off, ship across channels, and grow into. I sweat file structure, fidelity and naming so the work outlives the moment it shipped." },
-              ].map((s) => (
-                <div key={s.n}>
-                  <p className="text-xs font-bold" style={{ color: BLUE }}>{s.n}</p>
-                  <h3 className="mt-1 text-xl font-extrabold leading-tight" style={{ color: BLUE }}>{s.t}</h3>
-                  <p className="mt-3 text-[11px] leading-relaxed text-slate-600">{s.b}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+        {/* THE PROCESS — pinned horizontal scroll */}
+        <ProcessSection />
+
 
         {/* SERVICES */}
         <section className="overflow-hidden rounded-3xl" style={{ backgroundColor: BLUE }}>
@@ -307,5 +289,82 @@ function Index() {
         </section>
       </div>
     </main>
+  );
+}
+
+const PROCESS_STEPS = [
+  { n: "01", t: "Immersion & Intent", b: "Before I design anything, I immerse myself in your world. I study the brand beyond the visuals — the ambition behind it, the people it speaks to, the feeling it should leave behind. Every decision starts with understanding the deeper intent, because great design is never decoration; it's clarity with purpose. I ask difficult questions, challenge assumptions, and uncover the details others usually miss. That foundation is what allows the work to feel inevitable, not accidental." },
+  { n: "02", t: "Narrative & Direction", b: "Strong visuals mean nothing without a strong point of view. Once I understand the core of the project, I shape a clear creative direction that gives the brand its voice, attitude, and emotional weight. This is where strategy and aesthetics become inseparable. Every reference, composition, type choice, interaction, and motion language is crafted to build a distinct identity — something memorable, not trend-driven. The goal is to create work that feels timeless, intentional, and unmistakably yours." },
+  { n: "03", t: "Design & Refinement", b: "This is where precision matters most. I design obsessively — refining spacing, rhythm, typography, hierarchy, contrast, and interaction until everything feels effortless. The smallest details often create the strongest impression, so nothing is left unresolved. I believe exceptional design should feel simple, even when the thinking behind it is complex. Every screen, transition, and visual element is built to create an experience that feels polished, immersive, and emotionally resonant." },
+  { n: "04", t: "Craftsmanship & Longevity", b: "I don't believe in handing over work that only looks good in a presentation. The final outcome should perform beautifully in the real world — across screens, users, and future growth. I stay deeply involved through refinement, feedback, and implementation to ensure the original vision remains intact. The standard is simple: the work should still feel world-class years from now, not just impressive today." },
+];
+
+function ProcessSection() {
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const el = wrapperRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const total = el.offsetHeight - vh;
+      const scrolled = Math.min(Math.max(-rect.top, 0), total);
+      setProgress(total > 0 ? scrolled / total : 0);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
+  // Translate from 0% (title centered) to about -76% to reveal the 4 cards
+  const translatePct = -progress * 76;
+
+  return (
+    <section
+      ref={wrapperRef}
+      aria-label="The process"
+      style={{ height: "300vh" }}
+      className="relative"
+    >
+      <div className="sticky top-0 flex h-screen items-center">
+        <div
+          className="relative w-full overflow-hidden rounded-[44px] border-2 bg-white"
+          style={{ borderColor: BLUE, height: "min(72vh, 560px)" }}
+        >
+          <div
+            className="flex h-full items-center gap-16 px-12 will-change-transform md:gap-24 md:px-20"
+            style={{
+              width: "320%",
+              transform: `translateX(${translatePct}%)`,
+              transition: "transform 80ms linear",
+            }}
+          >
+            <h2
+              className="shrink-0 text-[12vw] font-black leading-[0.85] tracking-tight md:text-[8vw]"
+              style={{ color: BLUE }}
+            >
+              THE<br />PROCESS
+            </h2>
+            {PROCESS_STEPS.map((s) => (
+              <article key={s.n} className="shrink-0" style={{ width: "min(360px, 26vw)" }}>
+                <p className="text-base font-bold" style={{ color: BLUE }}>{s.n}</p>
+                <h3 className="mt-3 text-3xl font-black leading-[1.05] md:text-4xl" style={{ color: BLUE }}>
+                  {s.t}
+                </h3>
+                <p className="mt-5 text-[13px] font-semibold leading-relaxed" style={{ color: BLUE }}>
+                  {s.b}
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
