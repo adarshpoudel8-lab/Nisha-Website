@@ -213,42 +213,42 @@ function Index() {
           >
             {/* Top-left: Hi I'm Nisha */}
             <img
-              src={aboutNisha.url}
+              src={aboutNisha}
               alt="Hi, I'm Nisha. I"
               className="absolute"
               style={{ left: "3.2%", top: "5%", width: "46%" }}
             />
             {/* Conceptualize faded */}
             <img
-              src={aboutConcept.url}
+              src={aboutConcept}
               alt="Conceptualize"
               className="absolute"
               style={{ left: "10%", top: "19%", width: "47%" }}
             />
             {/* Top-right: About me */}
             <img
-              src={aboutMe.url}
+              src={aboutMe}
               alt="About me"
               className="absolute"
               style={{ right: "2.5%", top: "4%", width: "44%" }}
             />
             {/* Bottom-left: Experience */}
             <img
-              src={aboutExp.url}
+              src={aboutExp}
               alt="Experience timeline"
               className="absolute"
               style={{ left: "2.5%", top: "41%", width: "56%" }}
             />
             {/* Bottom-center: Photo */}
             <img
-              src={aboutPhoto.url}
+              src={aboutPhoto}
               alt="Portrait of Nisha"
               className="absolute"
               style={{ left: "60.5%", top: "46%", width: "19.5%" }}
             />
             {/* Bottom-right: Skills */}
             <img
-              src={aboutSkills.url}
+              src={aboutSkills}
               alt="Skills"
               className="absolute"
               style={{ right: "2.5%", top: "55%", width: "20.5%" }}
