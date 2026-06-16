@@ -199,88 +199,57 @@ function Index() {
 
 
 
-        {/* ABOUT */}
-        <section
-          id="about"
-          className="rounded-3xl border-2 p-6 md:p-10"
-          style={{ borderColor: BLUE }}
-        >
-          <div className="grid gap-8 md:grid-cols-2">
-            <div>
-              <h2 className="text-4xl font-black md:text-5xl" style={{ color: BLUE }}>
-                Hi, I'm Nisha.
-              </h2>
-              <p className="mt-1 text-4xl font-black md:text-5xl">
-                <span style={{ color: BLUE }}>|</span>{" "}
-                <span style={{ color: "#cfd6e6" }}>Conceptualize</span>
-              </p>
-            </div>
-            <div
-              className="rounded-xl p-5 text-sm leading-relaxed"
-              style={{ backgroundColor: YELLOW, color: INK }}
-            >
-              <h3 className="mb-2 text-base font-extrabold" style={{ color: BLUE }}>
-                About me
-              </h3>
-              <p>
-                I'm a visual designer with five years of experience in branding,
-                digital communication, and user-centered design. Driven by a love
-                of bold type, expressive color, and considered detail, I help
-                small studios and ambitious teams turn ideas into identity
-                systems that feel honest, useful, and unmistakably theirs.
-              </p>
-            </div>
-          </div>
-
-          <div className="mt-8 grid gap-6 md:grid-cols-[1.4fr_0.8fr_1fr]">
-            <div className="rounded-xl border-2 p-5" style={{ borderColor: BLUE }}>
-              <h3 className="mb-4 inline-block rounded px-3 py-1 text-sm font-extrabold text-white" style={{ backgroundColor: BLUE }}>
-                EXPERIENCE
-              </h3>
-              <ol className="relative space-y-5 border-l-2 pl-5" style={{ borderColor: BLUE }}>
-                {[
-                  { date: "Sep 2023 — Present", role: "Visual Designer", org: "Portfolio", body: "Leading brand systems and campaign work for small studios." },
-                  { date: "Apr 2022 — Aug 2023", role: "Senior Designer", org: "Makerise", body: "Owned visual identity, packaging, and editorial layouts." },
-                  { date: "Jan 2021 — Mar 2022", role: "Design Consultant", org: "Indigo Media", body: "Shipped social systems and rebrands for early-stage clients." },
-                  { date: "Jun 2019 — Dec 2020", role: "Asst. Creative Manager", org: "Adobe Studio", body: "Supported creative direction across print and digital." },
-                  { date: "May 2018 — May 2019", role: "Creative Designer", org: "Indigo Medium", body: "Built marketing assets and first-pass identity work." },
-                ].map((e) => (
-                  <li key={e.role + e.date} className="relative">
-                    <span className="absolute -left-[27px] top-1.5 h-3 w-3 rounded-full" style={{ backgroundColor: BLUE }} />
-                    <p className="text-xs font-bold" style={{ color: BLUE }}>{e.date}</p>
-                    <p className="mt-1 inline-block rounded px-2 py-0.5 text-xs font-bold text-white" style={{ backgroundColor: BLUE }}>{e.role}</p>
-                    <p className="mt-1 text-xs font-semibold">{e.org}</p>
-                    <p className="text-xs leading-relaxed text-slate-600">{e.body}</p>
-                  </li>
-                ))}
-              </ol>
-            </div>
-
-            <div className="overflow-hidden rounded-xl">
-              <img src={photo} alt="Photo of Nisha" width={640} height={640} loading="lazy" className="h-full w-full object-cover" />
-            </div>
-
-            <div className="rounded-xl border-2 p-5" style={{ borderColor: BLUE }}>
-              <h3 className="mb-3 inline-block rounded px-3 py-1 text-sm font-extrabold text-white" style={{ backgroundColor: BLUE }}>
-                SKILLS
-              </h3>
-              <div className="space-y-3 text-xs">
-                <div>
-                  <p className="font-extrabold" style={{ color: BLUE }}>Core Skills</p>
-                  <p className="leading-relaxed">Brand identity, visual systems, typography, editorial layout, art direction, packaging, motion basics, design systems.</p>
-                </div>
-                <div>
-                  <p className="font-extrabold" style={{ color: BLUE }}>Tools</p>
-                  <p className="leading-relaxed">Figma, Adobe CC (Ai, Ps, Id), After Effects, Webflow, Notion.</p>
-                </div>
-                <div>
-                  <p className="font-extrabold" style={{ color: BLUE }}>Soft Skills</p>
-                  <p className="leading-relaxed">Workshop facilitation, client communication, async writing, mentoring junior designers.</p>
-                </div>
-              </div>
-            </div>
+        {/* ABOUT — image composition */}
+        <section id="about" aria-label="About Nisha" className="w-full">
+          <div
+            className="relative w-full overflow-hidden"
+            style={{ aspectRatio: "1920 / 1024" }}
+          >
+            {/* Top-left: Hi I'm Nisha */}
+            <img
+              src={aboutNisha.url}
+              alt="Hi, I'm Nisha. I"
+              className="absolute"
+              style={{ left: "3%", top: "6%", width: "48%" }}
+            />
+            {/* Conceptualize faded */}
+            <img
+              src={aboutConcept.url}
+              alt="Conceptualize"
+              className="absolute"
+              style={{ left: "10.5%", top: "20%", width: "46%" }}
+            />
+            {/* Top-right: About me */}
+            <img
+              src={aboutMe.url}
+              alt="About me — Innovative Visual Designer with 5+ years of experience"
+              className="absolute"
+              style={{ right: "2%", top: "4%", width: "44%" }}
+            />
+            {/* Bottom-left: Experience */}
+            <img
+              src={aboutExp.url}
+              alt="Experience timeline"
+              className="absolute"
+              style={{ left: "2%", top: "42%", width: "56%" }}
+            />
+            {/* Bottom-center: Photo */}
+            <img
+              src={aboutPhoto.url}
+              alt="Portrait of Nisha"
+              className="absolute"
+              style={{ left: "60%", top: "47%", width: "20%" }}
+            />
+            {/* Bottom-right: Skills */}
+            <img
+              src={aboutSkills.url}
+              alt="Skills — Core and soft skills"
+              className="absolute"
+              style={{ right: "2%", top: "55%", width: "20%" }}
+            />
           </div>
         </section>
+
 
         {/* SELECT WORK */}
         <section id="work" className="rounded-3xl border-2 p-6 md:p-10" style={{ borderColor: BLUE }}>
