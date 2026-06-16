@@ -208,53 +208,54 @@ function Index() {
         {/* ABOUT — image composition */}
         <section id="about" aria-label="About Nisha" className="w-full">
           <div
-            className="relative w-full overflow-hidden"
-            style={{ aspectRatio: "1920 / 1024" }}
+            className="relative w-full overflow-hidden rounded-3xl border-2 bg-white"
+            style={{ aspectRatio: "1920 / 1024", borderColor: BLUE }}
           >
             {/* Top-left: Hi I'm Nisha */}
             <img
               src={aboutNisha.url}
               alt="Hi, I'm Nisha. I"
               className="absolute"
-              style={{ left: "3%", top: "6%", width: "48%" }}
+              style={{ left: "3.2%", top: "5%", width: "46%" }}
             />
             {/* Conceptualize faded */}
             <img
               src={aboutConcept.url}
               alt="Conceptualize"
               className="absolute"
-              style={{ left: "10.5%", top: "20%", width: "46%" }}
+              style={{ left: "10%", top: "19%", width: "47%" }}
             />
             {/* Top-right: About me */}
             <img
               src={aboutMe.url}
-              alt="About me — Innovative Visual Designer with 5+ years of experience"
+              alt="About me"
               className="absolute"
-              style={{ right: "2%", top: "4%", width: "44%" }}
+              style={{ right: "2.5%", top: "4%", width: "44%" }}
             />
             {/* Bottom-left: Experience */}
             <img
               src={aboutExp.url}
               alt="Experience timeline"
               className="absolute"
-              style={{ left: "2%", top: "42%", width: "56%" }}
+              style={{ left: "2.5%", top: "41%", width: "56%" }}
             />
             {/* Bottom-center: Photo */}
             <img
               src={aboutPhoto.url}
               alt="Portrait of Nisha"
               className="absolute"
-              style={{ left: "60%", top: "47%", width: "20%" }}
+              style={{ left: "60.5%", top: "46%", width: "19.5%" }}
             />
             {/* Bottom-right: Skills */}
             <img
               src={aboutSkills.url}
-              alt="Skills — Core and soft skills"
+              alt="Skills"
               className="absolute"
-              style={{ right: "2%", top: "55%", width: "20%" }}
+              style={{ right: "2.5%", top: "55%", width: "20.5%" }}
             />
           </div>
         </section>
+
 
 
         {/* SELECT WORK */}
