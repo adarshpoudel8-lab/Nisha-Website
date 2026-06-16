@@ -1,29 +1,287 @@
 import { createFileRoute } from "@tanstack/react-router";
+import character from "@/assets/nisha-character.png";
+import photo from "@/assets/nisha-photo.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Your App" },
-      { name: "description", content: "Replace this with a one-sentence description of your app." },
-      { property: "og:title", content: "Your App" },
-      { property: "og:description", content: "Replace this with a one-sentence description of your app." },
+      { title: "Nisha — Portfolio 2025 | Visual & Brand Designer" },
+      {
+        name: "description",
+        content:
+          "Portfolio of Nisha, a visual designer conceptualizing brand, marketing, and digital experiences with bold typography and craft.",
+      },
+      { property: "og:title", content: "Nisha — Portfolio 2025" },
+      {
+        property: "og:description",
+        content:
+          "Brand, visual & experience design portfolio by Nisha. Strategy, graphic design, marketing, and brand development.",
+      },
     ],
   }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
+const BLUE = "#1352ec";
+const YELLOW = "#ffe600";
+const INK = "#0a1f5c";
+
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <main className="min-h-screen bg-white px-4 py-4 md:px-8 md:py-6">
+      <div className="mx-auto flex max-w-[1400px] flex-col gap-6">
+        {/* NAV */}
+        <nav
+          className="flex items-center justify-between rounded-2xl px-6 py-4"
+          style={{ backgroundColor: YELLOW }}
+        >
+          <a
+            href="#top"
+            className="text-2xl font-black italic tracking-tight"
+            style={{ color: BLUE, fontFamily: "Georgia, serif" }}
+          >
+            Nisha
+          </a>
+          <ul className="flex items-center gap-2 text-sm font-semibold md:gap-6 md:text-base" style={{ color: INK }}>
+            <li><a href="#about" className="px-3 py-1 hover:underline">About</a></li>
+            <li><a href="#work" className="px-3 py-1 hover:underline">Work</a></li>
+            <li>
+              <a
+                href="#contact"
+                className="rounded-full border-2 px-4 py-1"
+                style={{ borderColor: INK, color: INK }}
+              >
+                Contact
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        {/* HERO */}
+        <section
+          id="top"
+          className="relative overflow-hidden rounded-3xl border-2 bg-white"
+          style={{ borderColor: BLUE }}
+        >
+          <div className="relative flex min-h-[360px] items-center justify-center px-6 py-10 md:min-h-[520px]">
+            <h1
+              className="relative z-0 text-center text-[18vw] font-black leading-none tracking-tighter md:text-[200px]"
+              style={{ color: BLUE }}
+            >
+              PORT<span className="inline-block w-[1em] md:w-[1.2em]" />FOLIO
+            </h1>
+            <span
+              className="absolute left-1/2 top-[55%] z-[5] block h-10 w-32 -translate-x-1/2 md:h-16 md:w-56"
+              style={{ backgroundColor: YELLOW }}
+              aria-hidden
+            />
+            <img
+              src={character}
+              alt="Illustration of Nisha"
+              width={768}
+              height={1024}
+              className="absolute left-1/2 top-1/2 z-10 h-[90%] w-auto -translate-x-1/2 -translate-y-1/2 object-contain"
+            />
+            <span
+              className="absolute left-1/2 top-[18%] z-20 -translate-x-1/2 rounded px-3 py-1 text-sm font-extrabold md:top-[15%]"
+              style={{ backgroundColor: YELLOW, color: BLUE }}
+            >
+              2025
+            </span>
+          </div>
+        </section>
+
+        {/* ABOUT */}
+        <section
+          id="about"
+          className="rounded-3xl border-2 p-6 md:p-10"
+          style={{ borderColor: BLUE }}
+        >
+          <div className="grid gap-8 md:grid-cols-2">
+            <div>
+              <h2 className="text-4xl font-black md:text-5xl" style={{ color: BLUE }}>
+                Hi, I'm Nisha.
+              </h2>
+              <p className="mt-1 text-4xl font-black md:text-5xl">
+                <span style={{ color: BLUE }}>|</span>{" "}
+                <span style={{ color: "#cfd6e6" }}>Conceptualize</span>
+              </p>
+            </div>
+            <div
+              className="rounded-xl p-5 text-sm leading-relaxed"
+              style={{ backgroundColor: YELLOW, color: INK }}
+            >
+              <h3 className="mb-2 text-base font-extrabold" style={{ color: BLUE }}>
+                About me
+              </h3>
+              <p>
+                I'm a visual designer with five years of experience in branding,
+                digital communication, and user-centered design. Driven by a love
+                of bold type, expressive color, and considered detail, I help
+                small studios and ambitious teams turn ideas into identity
+                systems that feel honest, useful, and unmistakably theirs.
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-8 grid gap-6 md:grid-cols-[1.4fr_0.8fr_1fr]">
+            <div className="rounded-xl border-2 p-5" style={{ borderColor: BLUE }}>
+              <h3 className="mb-4 inline-block rounded px-3 py-1 text-sm font-extrabold text-white" style={{ backgroundColor: BLUE }}>
+                EXPERIENCE
+              </h3>
+              <ol className="relative space-y-5 border-l-2 pl-5" style={{ borderColor: BLUE }}>
+                {[
+                  { date: "Sep 2023 — Present", role: "Visual Designer", org: "Portfolio", body: "Leading brand systems and campaign work for small studios." },
+                  { date: "Apr 2022 — Aug 2023", role: "Senior Designer", org: "Makerise", body: "Owned visual identity, packaging, and editorial layouts." },
+                  { date: "Jan 2021 — Mar 2022", role: "Design Consultant", org: "Indigo Media", body: "Shipped social systems and rebrands for early-stage clients." },
+                  { date: "Jun 2019 — Dec 2020", role: "Asst. Creative Manager", org: "Adobe Studio", body: "Supported creative direction across print and digital." },
+                  { date: "May 2018 — May 2019", role: "Creative Designer", org: "Indigo Medium", body: "Built marketing assets and first-pass identity work." },
+                ].map((e) => (
+                  <li key={e.role + e.date} className="relative">
+                    <span className="absolute -left-[27px] top-1.5 h-3 w-3 rounded-full" style={{ backgroundColor: BLUE }} />
+                    <p className="text-xs font-bold" style={{ color: BLUE }}>{e.date}</p>
+                    <p className="mt-1 inline-block rounded px-2 py-0.5 text-xs font-bold text-white" style={{ backgroundColor: BLUE }}>{e.role}</p>
+                    <p className="mt-1 text-xs font-semibold">{e.org}</p>
+                    <p className="text-xs leading-relaxed text-slate-600">{e.body}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            <div className="overflow-hidden rounded-xl">
+              <img src={photo} alt="Photo of Nisha" width={640} height={640} loading="lazy" className="h-full w-full object-cover" />
+            </div>
+
+            <div className="rounded-xl border-2 p-5" style={{ borderColor: BLUE }}>
+              <h3 className="mb-3 inline-block rounded px-3 py-1 text-sm font-extrabold text-white" style={{ backgroundColor: BLUE }}>
+                SKILLS
+              </h3>
+              <div className="space-y-3 text-xs">
+                <div>
+                  <p className="font-extrabold" style={{ color: BLUE }}>Core Skills</p>
+                  <p className="leading-relaxed">Brand identity, visual systems, typography, editorial layout, art direction, packaging, motion basics, design systems.</p>
+                </div>
+                <div>
+                  <p className="font-extrabold" style={{ color: BLUE }}>Tools</p>
+                  <p className="leading-relaxed">Figma, Adobe CC (Ai, Ps, Id), After Effects, Webflow, Notion.</p>
+                </div>
+                <div>
+                  <p className="font-extrabold" style={{ color: BLUE }}>Soft Skills</p>
+                  <p className="leading-relaxed">Workshop facilitation, client communication, async writing, mentoring junior designers.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* SELECT WORK */}
+        <section id="work" className="rounded-3xl border-2 p-6 md:p-10" style={{ borderColor: BLUE }}>
+          <h2 className="mb-10 rounded-md py-3 text-center text-2xl font-extrabold text-white md:text-3xl" style={{ backgroundColor: BLUE }}>
+            Select Work
+          </h2>
+          <div className="grid grid-cols-2 gap-5 md:grid-cols-4">
+            {[
+              { n: "01", title: "Brand & Visual Experience Design" },
+              { n: "02", title: "Editorial & Marketing Design" },
+              { n: "03", title: "Social Media & Communication Design" },
+              { n: "04", title: "Brand, Marketing & Visual Design" },
+            ].map((w) => (
+              <a
+                key={w.n}
+                href="#"
+                className="group flex aspect-[1/2] flex-col items-center justify-between rounded-full border-2 px-3 py-8 transition hover:-translate-y-1 hover:shadow-xl"
+                style={{ borderColor: BLUE, color: BLUE }}
+              >
+                <span className="text-3xl font-black md:text-4xl">{w.n}</span>
+                <span className="px-2 text-center text-[11px] font-extrabold leading-tight md:text-xs">{w.title}</span>
+              </a>
+            ))}
+          </div>
+        </section>
+
+        {/* THE PROCESS */}
+        <section className="rounded-3xl border-2 p-6 md:p-10" style={{ borderColor: BLUE }}>
+          <div className="grid gap-8 md:grid-cols-[1fr_3fr]">
+            <h2 className="text-4xl font-black leading-none md:text-6xl" style={{ color: BLUE }}>
+              THE<br />PROCESS
+            </h2>
+            <div className="grid gap-6 md:grid-cols-4">
+              {[
+                { n: "01", t: "Immersion & Intent", b: "Before I dive in, I immerse myself in your world — listening, questioning, and understanding the people I'm designing for. Great design is never decoration; it's clarity with purpose. I sit with the problem and chase the details others miss." },
+                { n: "02", t: "Narrative & Direction", b: "Strategy is a sharper kind of empathy. I shape a clear creative direction grounded in research, refining the words, tone, and visual language until every choice carries weight. The goal is honest, generous design — work that earns attention." },
+                { n: "03", t: "Design & Refinement", b: "This is where craft shows up. I obsess over spacing, rhythm, typography, hierarchy and contrast, iterating until everything feels effortless. The best work often takes the longest to look easy, and I won't ship until surface matches intent." },
+                { n: "04", t: "Craftsmanship & Longevity", b: "I don't believe in handing over work that only looks good in a presentation. The final cut is a kit you can hand off, ship across channels, and grow into. I sweat file structure, fidelity and naming so the work outlives the moment it shipped." },
+              ].map((s) => (
+                <div key={s.n}>
+                  <p className="text-xs font-bold" style={{ color: BLUE }}>{s.n}</p>
+                  <h3 className="mt-1 text-xl font-extrabold leading-tight" style={{ color: BLUE }}>{s.t}</h3>
+                  <p className="mt-3 text-[11px] leading-relaxed text-slate-600">{s.b}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* SERVICES */}
+        <section className="overflow-hidden rounded-3xl" style={{ backgroundColor: BLUE }}>
+          <div className="grid grid-cols-[auto_1fr]">
+            <div className="flex items-center justify-center px-3 py-8 md:px-6">
+              <p
+                className="text-3xl font-black italic text-white md:text-5xl"
+                style={{ writingMode: "vertical-rl", transform: "rotate(180deg)", fontFamily: "Georgia, serif" }}
+              >
+                Services
+              </p>
+            </div>
+            <ul className="divide-y-2 divide-white/70">
+              {[
+                { n: "01", t: "Strategy" },
+                { n: "02", t: "Graphic Designing" },
+                { n: "03", t: "Marketing and Content" },
+                { n: "04", t: "Brand Development" },
+              ].map((s) => (
+                <li key={s.n} className="flex items-center gap-3 px-6 py-5 text-white">
+                  <span className="text-xs font-bold opacity-80">{s.n}</span>
+                  <span className="text-xl font-extrabold md:text-2xl">{s.t}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* YELLOW QUOTE */}
+        <section
+          className="flex min-h-[220px] items-center justify-center rounded-3xl px-6 py-12 text-center md:min-h-[280px]"
+          style={{ backgroundColor: YELLOW }}
+        >
+          <p className="text-2xl font-extrabold md:text-4xl" style={{ color: BLUE }}>
+            I design for the moment things start to make
+            <span className="ml-2 inline-block">?</span>
+          </p>
+        </section>
+
+        {/* CONTACT */}
+        <section
+          id="contact"
+          className="rounded-3xl px-8 py-12 md:px-12 md:py-16"
+          style={{ backgroundColor: BLUE }}
+        >
+          <h2 className="text-5xl font-black leading-none text-white md:text-7xl">
+            LET'S WORK<br />
+            <span style={{ color: YELLOW }}>TOGETHER!</span>
+          </h2>
+          <p className="mt-6 max-w-md text-sm text-white/80">
+            Ready to bring your creative vision to life? Let's collaborate and create something amazing.
+          </p>
+          <a
+            href="mailto:hello@nisha.design"
+            className="mt-8 inline-block rounded-full px-6 py-2 text-sm font-extrabold"
+            style={{ backgroundColor: YELLOW, color: BLUE }}
+          >
+            Get in Touch
+          </a>
+        </section>
+      </div>
+    </main>
   );
 }

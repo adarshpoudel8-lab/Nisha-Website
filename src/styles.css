@@ -132,13 +132,20 @@
   --sidebar-ring: oklch(0.551 0.027 264.364);
 }
 
+:root {
+  --portfolio-blue: #1352ec;
+  --portfolio-yellow: #ffe600;
+  --portfolio-ink: #0a1f5c;
+}
+
 @layer base {
   * {
     border-color: var(--color-border);
   }
 
   body {
-    background-color: var(--color-background);
-    color: var(--color-foreground);
+    background-color: #ffffff;
+    color: var(--portfolio-ink);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   }
 }
