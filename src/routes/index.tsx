@@ -3,13 +3,13 @@ import character from "@/assets/nisha-character-local.png";
 import photo from "@/assets/nisha-photo.jpg";
 import logo from "@/assets/nisha-logo.png.asset.json";
 import portfolioText from "@/assets/portfolio-text-local.png";
-import categoryCharacter from "@/assets/side-profile-art-2.png.asset.json";
-import categoryFloor from "@/assets/category-gradient-floor.png.asset.json";
-import categoryYear from "@/assets/category-year-2025.png.asset.json";
-import categoryMenu from "@/assets/category-menu.png.asset.json";
-import categoryBrand from "@/assets/category-brand.png.asset.json";
-import categorySocial from "@/assets/category-social.png.asset.json";
-import categoryPhotography from "@/assets/category-photography.png.asset.json";
+import categoryCharacter from "@/assets/side-profile-art-2-local.png";
+import categoryFloor from "@/assets/category-gradient-floor-local.png";
+import categoryYear from "@/assets/category-year-2025-local.png";
+import categoryMenu from "@/assets/category-menu-local.png";
+import categoryBrand from "@/assets/category-brand-local.png";
+import categorySocial from "@/assets/category-social-local.png";
+import categoryPhotography from "@/assets/category-photography-local.png";
 
 
 export const Route = createFileRoute("/")({
@@ -128,7 +128,7 @@ function Index() {
         >
           <div className="relative w-full" style={{ aspectRatio: "1920 / 898" }}>
             <img
-              src={categoryFloor.url}
+              src={categoryFloor}
               alt=""
               aria-hidden
               className="absolute inset-x-0 bottom-0 z-0 w-full select-none"
@@ -147,7 +147,7 @@ function Index() {
 
             {/* 2025 tag */}
             <img
-              src={categoryYear.url}
+              src={categoryYear}
               alt=""
               aria-hidden
               className="absolute z-10 select-none object-contain"
@@ -170,7 +170,7 @@ function Index() {
 
             {/* Character centered */}
             <img
-              src={categoryCharacter.url}
+              src={categoryCharacter}
               alt="Illustration of Nisha"
               className="absolute left-1/2 bottom-0 z-20 -translate-x-1/2 object-contain"
               style={{ height: "97.6%", width: "auto" }}
@@ -178,10 +178,10 @@ function Index() {
 
             {/* Four category buttons */}
             {[
-              { label: "Menu", src: categoryMenu.url, left: "5.8%" },
-              { label: "Brand Book", src: categoryBrand.url, left: "29.4%" },
-              { label: "Social Media", src: categorySocial.url, left: "53%" },
-              { label: "Photography", src: categoryPhotography.url, left: "76.6%" },
+              { label: "Menu", src: categoryMenu, left: "5.8%" },
+              { label: "Brand Book", src: categoryBrand, left: "29.4%" },
+              { label: "Social Media", src: categorySocial, left: "53%" },
+              { label: "Photography", src: categoryPhotography, left: "76.6%" },
             ].map((item) => (
                 <a
                   key={item.label}
