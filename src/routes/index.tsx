@@ -329,7 +329,7 @@ function ProcessSection() {
     <section
       ref={wrapperRef}
       aria-label="The process"
-      style={{ height: "300vh" }}
+      style={{ height: "200vh" }}
       className="relative"
     >
       <div className="sticky top-0 flex h-screen items-center">
