@@ -3,6 +3,7 @@ import character from "@/assets/nisha-character-local.png";
 import photo from "@/assets/nisha-photo.jpg";
 import logo from "@/assets/nisha-logo.png.asset.json";
 import portfolioText from "@/assets/portfolio-text-local.png";
+import yellowGradient from "@/assets/yellow-gradient.png.asset.json";
 
 
 export const Route = createFileRoute("/")({
@@ -113,6 +114,72 @@ function Index() {
             />
           </div>
         </section>
+
+        {/* HERO 2 — categories card */}
+        <section
+          className="relative overflow-hidden rounded-[28px] border-2 bg-white"
+          style={{ borderColor: BLUE }}
+        >
+          <div className="relative w-full" style={{ aspectRatio: "1376 / 625" }}>
+            {/* Yellow gradient floor */}
+            <img
+              src={yellowGradient.url}
+              alt=""
+              aria-hidden
+              className="absolute inset-x-0 bottom-0 z-0 h-[55%] w-full object-cover"
+              draggable={false}
+            />
+
+            {/* PORTFOLIO faded text */}
+            <img
+              src={portfolioText}
+              alt=""
+              aria-hidden
+              className="absolute z-10 select-none object-contain"
+              style={{ left: "14.9%", top: "39%", width: "76.5%", height: "auto" }}
+              draggable={false}
+            />
+
+            {/* 2025 tag */}
+            <span
+              className="absolute z-10 flex items-center justify-center font-extrabold leading-none"
+              style={{
+                backgroundColor: YELLOW,
+                color: BLUE,
+                left: "31.1%",
+                top: "29.1%",
+                width: "10.7%",
+                height: "7%",
+                fontSize: "clamp(18px, 2.4vw, 34px)",
+              }}
+            >
+              2025
+            </span>
+
+            {/* Character centered */}
+            <img
+              src={character}
+              alt="Illustration of Nisha"
+              className="absolute left-1/2 bottom-0 z-20 -translate-x-1/2 object-contain"
+              style={{ height: "90%", width: "auto" }}
+            />
+
+            {/* Four category buttons */}
+            <div className="absolute inset-x-[3%] bottom-[8%] z-30 grid grid-cols-4 gap-[2.5%]">
+              {["Menu", "Brand Book", "Social Media", "Photography"].map((label) => (
+                <a
+                  key={label}
+                  href="#"
+                  className="flex aspect-[5/4] items-center justify-center rounded-2xl border-2 text-center text-base font-extrabold transition hover:-translate-y-1 hover:shadow-xl md:text-xl"
+                  style={{ backgroundColor: YELLOW, borderColor: BLUE, color: BLUE }}
+                >
+                  {label}
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+
 
 
         {/* ABOUT */}
