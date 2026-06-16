@@ -3,6 +3,7 @@ import character from "@/assets/nisha-character-local.png";
 import photo from "@/assets/nisha-photo.jpg";
 import logo from "@/assets/nisha-logo.png.asset.json";
 import portfolioText from "@/assets/portfolio-text-local.png";
+import yellowGradient from "@/assets/yellow-gradient.png.asset.json";
 
 
 export const Route = createFileRoute("/")({
