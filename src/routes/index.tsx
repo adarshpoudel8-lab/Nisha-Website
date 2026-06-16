@@ -122,12 +122,13 @@ function Index() {
         >
           <div className="relative w-full" style={{ aspectRatio: "1376 / 625" }}>
             {/* Yellow gradient floor */}
-            <img
-              src={yellowGradient.url}
-              alt=""
+            <div
               aria-hidden
-              className="absolute inset-x-0 bottom-0 z-0 h-[55%] w-full object-cover"
-              draggable={false}
+              className="absolute inset-x-0 bottom-0 z-0 h-[55%]"
+              style={{
+                background:
+                  "linear-gradient(to bottom, rgba(255,230,0,0) 0%, rgba(255,230,0,0.35) 55%, rgba(255,230,0,0.95) 100%)",
+              }}
             />
 
             {/* PORTFOLIO faded text */}
@@ -161,22 +162,23 @@ function Index() {
               src={character}
               alt="Illustration of Nisha"
               className="absolute left-1/2 bottom-0 z-20 -translate-x-1/2 object-contain"
-              style={{ height: "90%", width: "auto" }}
+              style={{ height: "100%", width: "auto" }}
             />
 
             {/* Four category buttons */}
-            <div className="absolute inset-x-[3%] bottom-[8%] z-30 grid grid-cols-4 gap-[2.5%]">
+            <div className="absolute inset-x-[5%] bottom-[6%] z-30 grid grid-cols-4 gap-[2.2%]">
               {["Menu", "Brand Book", "Social Media", "Photography"].map((label) => (
                 <a
                   key={label}
                   href="#"
-                  className="flex aspect-[5/4] items-center justify-center rounded-2xl border-2 text-center text-base font-extrabold transition hover:-translate-y-1 hover:shadow-xl md:text-xl"
+                  className="flex aspect-[5/4] items-center justify-center rounded-3xl border-2 text-center text-base font-extrabold transition hover:-translate-y-1 hover:shadow-xl md:text-xl"
                   style={{ backgroundColor: YELLOW, borderColor: BLUE, color: BLUE }}
                 >
                   {label}
                 </a>
               ))}
             </div>
+
           </div>
         </section>
 
