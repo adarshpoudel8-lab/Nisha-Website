@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useRef, useState } from "react";
 import character from "@/assets/nisha-character-local.png";
 import photo from "@/assets/nisha-photo.jpg";
 import logo from "@/assets/nisha-logo.png.asset.json";
