@@ -10,6 +10,12 @@ import categoryMenu from "@/assets/category-menu-local.png";
 import categoryBrand from "@/assets/category-brand-local.png";
 import categorySocial from "@/assets/category-social-local.png";
 import categoryPhotography from "@/assets/category-photography-local.png";
+import aboutNisha from "@/assets/hi-i-m-nisha.-i.png.asset.json";
+import aboutConcept from "@/assets/conceptualize.png.asset.json";
+import aboutMe from "@/assets/about-me.png.asset.json";
+import aboutExp from "@/assets/exp.png.asset.json";
+import aboutPhoto from "@/assets/photo.png.asset.json";
+import aboutSkills from "@/assets/skills.png.asset.json";
 
 
 export const Route = createFileRoute("/")({
