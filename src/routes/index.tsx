@@ -224,28 +224,9 @@ function Index() {
         </section>
 
 
-        {/* THE PROCESS */}
-        <section className="rounded-3xl border-2 p-6 md:p-10" style={{ borderColor: BLUE }}>
-          <div className="grid gap-8 md:grid-cols-[1fr_3fr]">
-            <h2 className="text-4xl font-black leading-none md:text-6xl" style={{ color: BLUE }}>
-              THE<br />PROCESS
-            </h2>
-            <div className="grid gap-6 md:grid-cols-4">
-              {[
-                { n: "01", t: "Immersion & Intent", b: "Before I dive in, I immerse myself in your world — listening, questioning, and understanding the people I'm designing for. Great design is never decoration; it's clarity with purpose. I sit with the problem and chase the details others miss." },
-                { n: "02", t: "Narrative & Direction", b: "Strategy is a sharper kind of empathy. I shape a clear creative direction grounded in research, refining the words, tone, and visual language until every choice carries weight. The goal is honest, generous design — work that earns attention." },
-                { n: "03", t: "Design & Refinement", b: "This is where craft shows up. I obsess over spacing, rhythm, typography, hierarchy and contrast, iterating until everything feels effortless. The best work often takes the longest to look easy, and I won't ship until surface matches intent." },
-                { n: "04", t: "Craftsmanship & Longevity", b: "I don't believe in handing over work that only looks good in a presentation. The final cut is a kit you can hand off, ship across channels, and grow into. I sweat file structure, fidelity and naming so the work outlives the moment it shipped." },
-              ].map((s) => (
-                <div key={s.n}>
-                  <p className="text-xs font-bold" style={{ color: BLUE }}>{s.n}</p>
-                  <h3 className="mt-1 text-xl font-extrabold leading-tight" style={{ color: BLUE }}>{s.t}</h3>
-                  <p className="mt-3 text-[11px] leading-relaxed text-slate-600">{s.b}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+        {/* THE PROCESS — pinned horizontal scroll */}
+        <ProcessSection />
+
 
         {/* SERVICES */}
         <section className="overflow-hidden rounded-3xl" style={{ backgroundColor: BLUE }}>
