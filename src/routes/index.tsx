@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import character from "@/assets/nisha-character.png.asset.json";
 import photo from "@/assets/nisha-photo.jpg";
 import logo from "@/assets/nisha-logo.png.asset.json";
+import portfolioText from "@/assets/portfolio-text.png.asset.json";
 
 
 export const Route = createFileRoute("/")({
@@ -64,34 +65,15 @@ function Index() {
           className="relative overflow-hidden rounded-[28px] border-2 bg-white"
           style={{ borderColor: BLUE }}
         >
-          <div className="relative w-full" style={{ aspectRatio: "1380 / 600" }}>
-            {/* PORT (left) + FOLIO (right) — behind character */}
-            <span
-              className="absolute z-0 font-black leading-none select-none"
-              style={{
-                color: BLUE,
-                left: "6%",
-                top: "52%",
-                transform: "translateY(-50%)",
-                fontSize: "clamp(60px, 16vw, 220px)",
-                letterSpacing: "-0.03em",
-              }}
-            >
-              PORT
-            </span>
-            <span
-              className="absolute z-0 font-black leading-none select-none"
-              style={{
-                color: BLUE,
-                right: "5%",
-                top: "52%",
-                transform: "translateY(-50%)",
-                fontSize: "clamp(60px, 16vw, 220px)",
-                letterSpacing: "-0.03em",
-              }}
-            >
-              FOLIO
-            </span>
+          <div className="relative w-full" style={{ aspectRatio: "1376 / 625" }}>
+            {/* Exact PORT FOLIO artwork — behind character */}
+            <img
+              src={portfolioText.url}
+              alt="Portfolio"
+              className="absolute z-0 select-none object-contain"
+              style={{ left: "14.9%", top: "39%", width: "76.5%", height: "auto" }}
+              draggable={false}
+            />
 
             {/* Yellow rectangle behind character's right shoulder */}
             <span
@@ -99,21 +81,24 @@ function Index() {
               className="absolute z-10"
               style={{
                 backgroundColor: YELLOW,
-                left: "58%",
-                top: "60%",
-                width: "26%",
-                height: "13%",
+                left: "53%",
+                top: "62%",
+                width: "22.7%",
+                height: "22%",
               }}
             />
 
             {/* 2025 yellow tag — left of face */}
             <span
-              className="absolute z-10 px-3 py-1 text-sm font-extrabold md:text-base"
+              className="absolute z-10 flex items-center justify-center font-extrabold leading-none"
               style={{
                 backgroundColor: YELLOW,
                 color: BLUE,
-                left: "31%",
-                top: "25%",
+                left: "31.1%",
+                top: "29.1%",
+                width: "10.7%",
+                height: "7%",
+                fontSize: "clamp(18px, 2.4vw, 34px)",
               }}
             >
               2025
@@ -124,7 +109,7 @@ function Index() {
               src={character.url}
               alt="Illustration of Nisha"
               className="absolute left-1/2 bottom-0 z-20 -translate-x-1/2 object-contain"
-              style={{ height: "100%", width: "auto" }}
+              style={{ height: "90%", width: "auto" }}
             />
           </div>
         </section>
