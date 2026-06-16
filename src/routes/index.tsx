@@ -10,12 +10,7 @@ import categoryMenu from "@/assets/category-menu-local.png";
 import categoryBrand from "@/assets/category-brand-local.png";
 import categorySocial from "@/assets/category-social-local.png";
 import categoryPhotography from "@/assets/category-photography-local.png";
-import aboutNisha from "@/assets/hi-nisha-local.png";
-import aboutConcept from "@/assets/conceptualize-local.png";
-import aboutMe from "@/assets/about-me-local.png";
-import aboutExp from "@/assets/exp-local.png";
-import aboutPhoto from "@/assets/photo-local.png";
-import aboutSkills from "@/assets/skills-local.png";
+import aboutFrame from "@/assets/about-frame-local.png";
 
 
 export const Route = createFileRoute("/")({
@@ -205,56 +200,15 @@ function Index() {
 
 
 
-        {/* ABOUT — image composition */}
+        {/* ABOUT — exact frame */}
         <section id="about" aria-label="About Nisha" className="w-full">
-          <div
-            className="relative w-full overflow-hidden rounded-3xl border-2 bg-white"
-            style={{ aspectRatio: "1920 / 1024", borderColor: BLUE }}
-          >
-            {/* Top-left: Hi I'm Nisha */}
-            <img
-              src={aboutNisha}
-              alt="Hi, I'm Nisha. I"
-              className="absolute"
-              style={{ left: "3.2%", top: "5%", width: "46%" }}
-            />
-            {/* Conceptualize faded */}
-            <img
-              src={aboutConcept}
-              alt="Conceptualize"
-              className="absolute"
-              style={{ left: "10%", top: "19%", width: "47%" }}
-            />
-            {/* Top-right: About me */}
-            <img
-              src={aboutMe}
-              alt="About me"
-              className="absolute"
-              style={{ right: "2.5%", top: "4%", width: "44%" }}
-            />
-            {/* Bottom-left: Experience */}
-            <img
-              src={aboutExp}
-              alt="Experience timeline"
-              className="absolute"
-              style={{ left: "2.5%", top: "41%", width: "56%" }}
-            />
-            {/* Bottom-center: Photo */}
-            <img
-              src={aboutPhoto}
-              alt="Portrait of Nisha"
-              className="absolute"
-              style={{ left: "60.5%", top: "46%", width: "19.5%" }}
-            />
-            {/* Bottom-right: Skills */}
-            <img
-              src={aboutSkills}
-              alt="Skills"
-              className="absolute"
-              style={{ right: "2.5%", top: "55%", width: "20.5%" }}
-            />
-          </div>
+          <img
+            src={aboutFrame}
+            alt="Hi, I'm Nisha — About, Experience and Skills"
+            className="block w-full h-auto"
+          />
         </section>
+
 
 
 
