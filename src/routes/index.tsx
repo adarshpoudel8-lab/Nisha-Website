@@ -238,14 +238,33 @@ function Index() {
           />
         </section>
 
-        {/* YELLOW QUOTE */}
+        {/* YELLOW QUOTE — hover ? to reveal "sense" */}
         <section
-          className="flex min-h-[220px] items-center justify-center rounded-3xl px-6 py-12 text-center md:min-h-[280px]"
+          aria-label="I design for the moment things start to make sense"
+          className="flex min-h-[320px] items-center justify-center rounded-3xl px-6 py-16 text-center md:min-h-[480px]"
           style={{ backgroundColor: YELLOW }}
         >
-          <p className="text-2xl font-extrabold md:text-4xl" style={{ color: BLUE }}>
-            I design for the moment things start to make
-            <span className="ml-2 inline-block">?</span>
+          <p
+            className="font-extrabold leading-tight text-3xl md:text-5xl lg:text-6xl"
+            style={{ color: BLUE }}
+          >
+            I design for the moment<br />
+            things start to make{" "}
+            <span className="group relative inline-block align-baseline cursor-default">
+              <span
+                aria-hidden="true"
+                className="inline-block transition-opacity duration-150 group-hover:opacity-0"
+                style={{ color: "#ffffff" }}
+              >
+                ?
+              </span>
+              <span
+                className="pointer-events-none absolute left-0 top-0 whitespace-nowrap opacity-0 transition-opacity duration-150 group-hover:opacity-100"
+                style={{ color: BLUE }}
+              >
+                sense
+              </span>
+            </span>
           </p>
         </section>
 
