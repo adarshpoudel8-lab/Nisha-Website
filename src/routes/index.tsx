@@ -124,7 +124,7 @@ function Index() {
               src={character.url}
               alt="Illustration of Nisha"
               className="absolute left-1/2 bottom-0 z-20 -translate-x-1/2 object-contain"
-              style={{ height: "115%", width: "auto" }}
+              style={{ height: "100%", width: "auto" }}
             />
           </div>
         </section>
