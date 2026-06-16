@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import character from "@/assets/nisha-character.png.asset.json";
+import character from "@/assets/nisha-character-local.png";
 import photo from "@/assets/nisha-photo.jpg";
 import logo from "@/assets/nisha-logo.png.asset.json";
-import portfolioText from "@/assets/portfolio-text.png.asset.json";
+import portfolioText from "@/assets/portfolio-text-local.png";
 
 
 export const Route = createFileRoute("/")({
@@ -68,7 +68,7 @@ function Index() {
           <div className="relative w-full" style={{ aspectRatio: "1376 / 625" }}>
             {/* Exact PORT FOLIO artwork — behind character */}
             <img
-              src={portfolioText.url}
+              src={portfolioText}
               alt="Portfolio"
               className="absolute z-0 select-none object-contain"
               style={{ left: "14.9%", top: "39%", width: "76.5%", height: "auto" }}
@@ -106,7 +106,7 @@ function Index() {
 
             {/* Character illustration on top */}
             <img
-              src={character.url}
+              src={character}
               alt="Illustration of Nisha"
               className="absolute left-1/2 bottom-0 z-20 -translate-x-1/2 object-contain"
               style={{ height: "90%", width: "auto" }}
