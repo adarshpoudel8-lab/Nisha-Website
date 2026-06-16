@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import character from "@/assets/nisha-character.png";
 import photo from "@/assets/nisha-photo.jpg";
+import logo from "@/assets/nisha-logo.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -32,24 +33,23 @@ function Index() {
       <div className="mx-auto flex max-w-[1400px] flex-col gap-6">
         {/* NAV */}
         <nav
-          className="flex items-center justify-between rounded-2xl px-6 py-4"
+          className="flex items-center justify-between rounded-full px-6 py-3 md:px-8"
           style={{ backgroundColor: YELLOW }}
         >
-          <a
-            href="#top"
-            className="text-2xl font-black italic tracking-tight"
-            style={{ color: BLUE, fontFamily: "Georgia, serif" }}
-          >
-            Nisha
+          <a href="#top" className="flex items-center" aria-label="Nisha — Home">
+            <img src={logo.url} alt="Nisha logo" className="h-10 w-auto md:h-12" />
           </a>
-          <ul className="flex items-center gap-2 text-sm font-semibold md:gap-6 md:text-base" style={{ color: INK }}>
-            <li><a href="#about" className="px-3 py-1 hover:underline">About</a></li>
-            <li><a href="#work" className="px-3 py-1 hover:underline">Work</a></li>
+          <ul
+            className="flex items-center gap-4 text-base font-medium md:gap-10"
+            style={{ color: "#111" }}
+          >
+            <li><a href="#about" className="px-2 py-1 hover:opacity-70">About</a></li>
+            <li><a href="#work" className="px-2 py-1 hover:opacity-70">Work</a></li>
             <li>
               <a
                 href="#contact"
-                className="rounded-full border-2 px-4 py-1"
-                style={{ borderColor: INK, color: INK }}
+                className="rounded-full px-6 py-2.5 font-medium text-white transition-opacity hover:opacity-90"
+                style={{ backgroundColor: BLUE }}
               >
                 Contact
               </a>
