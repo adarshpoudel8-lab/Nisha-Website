@@ -65,68 +65,65 @@ function Index() {
           style={{ borderColor: BLUE }}
         >
           <div className="relative w-full" style={{ aspectRatio: "1380 / 600" }}>
-            {/* Yellow rectangle behind right side of character */}
+            {/* PORT (left) + FOLIO (right) — behind character */}
+            <span
+              className="absolute z-0 font-black leading-none select-none"
+              style={{
+                color: BLUE,
+                left: "6%",
+                top: "52%",
+                transform: "translateY(-50%)",
+                fontSize: "clamp(60px, 16vw, 220px)",
+                letterSpacing: "-0.03em",
+              }}
+            >
+              PORT
+            </span>
+            <span
+              className="absolute z-0 font-black leading-none select-none"
+              style={{
+                color: BLUE,
+                right: "5%",
+                top: "52%",
+                transform: "translateY(-50%)",
+                fontSize: "clamp(60px, 16vw, 220px)",
+                letterSpacing: "-0.03em",
+              }}
+            >
+              FOLIO
+            </span>
+
+            {/* Yellow rectangle behind character's right shoulder */}
             <span
               aria-hidden
-              className="absolute"
+              className="absolute z-10"
               style={{
                 backgroundColor: YELLOW,
-                left: "55%",
-                top: "58%",
-                width: "28%",
-                height: "18%",
+                left: "58%",
+                top: "60%",
+                width: "26%",
+                height: "13%",
               }}
             />
 
-            {/* PORT (left) + FOLIO (right) — character sits between */}
-            <h1
-              className="absolute inset-x-0 top-1/2 -translate-y-1/2 select-none text-center font-black"
-              style={{ color: BLUE }}
-            >
-              <span
-                className="absolute font-black leading-none"
-                style={{
-                  left: "6%",
-                  top: "50%",
-                  transform: "translateY(-50%)",
-                  fontSize: "clamp(60px, 16vw, 230px)",
-                  letterSpacing: "-0.04em",
-                }}
-              >
-                PORT
-              </span>
-              <span
-                className="absolute font-black leading-none"
-                style={{
-                  right: "4%",
-                  top: "50%",
-                  transform: "translateY(-50%)",
-                  fontSize: "clamp(60px, 16vw, 230px)",
-                  letterSpacing: "-0.04em",
-                }}
-              >
-                FOLIO
-              </span>
-            </h1>
-
-            {/* 2025 yellow tag */}
+            {/* 2025 yellow tag — left of face */}
             <span
-              className="absolute z-20 px-3 py-1 text-sm font-extrabold md:text-base"
+              className="absolute z-10 px-3 py-1 text-sm font-extrabold md:text-base"
               style={{
                 backgroundColor: YELLOW,
                 color: BLUE,
-                left: "37%",
-                top: "26%",
+                left: "31%",
+                top: "25%",
               }}
             >
               2025
             </span>
 
-            {/* Character illustration centered, on top of type */}
+            {/* Character illustration on top */}
             <img
               src={character.url}
               alt="Illustration of Nisha"
-              className="absolute left-1/2 bottom-0 z-10 -translate-x-1/2 object-contain"
+              className="absolute left-1/2 bottom-0 z-20 -translate-x-1/2 object-contain"
               style={{ height: "100%", width: "auto" }}
             />
           </div>
