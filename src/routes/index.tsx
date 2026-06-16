@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import character from "@/assets/nisha-character.png";
+import character from "@/assets/nisha-character.png.asset.json";
 import photo from "@/assets/nisha-photo.jpg";
 import logo from "@/assets/nisha-logo.png.asset.json";
+
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -60,36 +61,77 @@ function Index() {
         {/* HERO */}
         <section
           id="top"
-          className="relative overflow-hidden rounded-3xl border-2 bg-white"
+          className="relative overflow-hidden rounded-[28px] border-2 bg-white"
           style={{ borderColor: BLUE }}
         >
-          <div className="relative flex min-h-[360px] items-center justify-center px-6 py-10 md:min-h-[520px]">
+          <div className="relative w-full" style={{ aspectRatio: "1380 / 600" }}>
+            {/* Yellow rectangle behind right side of character */}
+            <span
+              aria-hidden
+              className="absolute"
+              style={{
+                backgroundColor: YELLOW,
+                left: "55%",
+                top: "58%",
+                width: "28%",
+                height: "18%",
+              }}
+            />
+
+            {/* PORT (left) + FOLIO (right) — character sits between */}
             <h1
-              className="relative z-0 text-center text-[18vw] font-black leading-none tracking-tighter md:text-[200px]"
+              className="absolute inset-x-0 top-1/2 -translate-y-1/2 select-none text-center font-black"
               style={{ color: BLUE }}
             >
-              PORT<span className="inline-block w-[1em] md:w-[1.2em]" />FOLIO
+              <span
+                className="absolute font-black leading-none"
+                style={{
+                  left: "6%",
+                  top: "50%",
+                  transform: "translateY(-50%)",
+                  fontSize: "clamp(60px, 16vw, 230px)",
+                  letterSpacing: "-0.04em",
+                }}
+              >
+                PORT
+              </span>
+              <span
+                className="absolute font-black leading-none"
+                style={{
+                  right: "4%",
+                  top: "50%",
+                  transform: "translateY(-50%)",
+                  fontSize: "clamp(60px, 16vw, 230px)",
+                  letterSpacing: "-0.04em",
+                }}
+              >
+                FOLIO
+              </span>
             </h1>
+
+            {/* 2025 yellow tag */}
             <span
-              className="absolute left-1/2 top-[55%] z-[5] block h-10 w-32 -translate-x-1/2 md:h-16 md:w-56"
-              style={{ backgroundColor: YELLOW }}
-              aria-hidden
-            />
-            <img
-              src={character}
-              alt="Illustration of Nisha"
-              width={768}
-              height={1024}
-              className="absolute left-1/2 top-1/2 z-10 h-[90%] w-auto -translate-x-1/2 -translate-y-1/2 object-contain"
-            />
-            <span
-              className="absolute left-1/2 top-[18%] z-20 -translate-x-1/2 rounded px-3 py-1 text-sm font-extrabold md:top-[15%]"
-              style={{ backgroundColor: YELLOW, color: BLUE }}
+              className="absolute z-20 px-3 py-1 text-sm font-extrabold md:text-base"
+              style={{
+                backgroundColor: YELLOW,
+                color: BLUE,
+                left: "37%",
+                top: "26%",
+              }}
             >
               2025
             </span>
+
+            {/* Character illustration centered, on top of type */}
+            <img
+              src={character.url}
+              alt="Illustration of Nisha"
+              className="absolute left-1/2 bottom-0 z-10 -translate-x-1/2 object-contain"
+              style={{ height: "100%", width: "auto" }}
+            />
           </div>
         </section>
+
 
         {/* ABOUT */}
         <section
