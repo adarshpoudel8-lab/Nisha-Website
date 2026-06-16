@@ -13,6 +13,7 @@ import categorySocial from "@/assets/category-social-local.png";
 import categoryPhotography from "@/assets/category-photography-local.png";
 import aboutFrame from "@/assets/about-frame-local.png";
 import selectWorkFrame from "@/assets/select-work-frame.svg";
+import servicesFrame from "@/assets/services-frame.svg";
 
 
 export const Route = createFileRoute("/")({
@@ -228,31 +229,13 @@ function Index() {
         <ProcessSection />
 
 
-        {/* SERVICES */}
-        <section className="overflow-hidden rounded-3xl" style={{ backgroundColor: BLUE }}>
-          <div className="grid grid-cols-[auto_1fr]">
-            <div className="flex items-center justify-center px-3 py-8 md:px-6">
-              <p
-                className="text-3xl font-black italic text-white md:text-5xl"
-                style={{ writingMode: "vertical-rl", transform: "rotate(180deg)", fontFamily: "Georgia, serif" }}
-              >
-                Services
-              </p>
-            </div>
-            <ul className="divide-y-2 divide-white/70">
-              {[
-                { n: "01", t: "Strategy" },
-                { n: "02", t: "Graphic Designing" },
-                { n: "03", t: "Marketing and Content" },
-                { n: "04", t: "Brand Development" },
-              ].map((s) => (
-                <li key={s.n} className="flex items-center gap-3 px-6 py-5 text-white">
-                  <span className="text-xs font-bold opacity-80">{s.n}</span>
-                  <span className="text-xl font-extrabold md:text-2xl">{s.t}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+        {/* SERVICES — exact frame */}
+        <section id="services" aria-label="Services" className="w-full">
+          <img
+            src={servicesFrame}
+            alt="Services — Strategy, Graphic Designing, Marketing and Content, Brand Development"
+            className="block w-full h-auto"
+          />
         </section>
 
         {/* YELLOW QUOTE */}
