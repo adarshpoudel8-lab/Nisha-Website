@@ -328,10 +328,10 @@ function ProcessSection() {
     <section
       ref={wrapperRef}
       aria-label="The process"
-      style={{ height: `calc(100vh + ${extra}px)` }}
+      style={{ height: `calc(min(72vh, 560px) + ${extra}px)` }}
       className="relative"
     >
-      <div className="sticky top-0 flex h-screen items-center">
+      <div className="sticky top-0 flex items-start" style={{ height: "min(72vh, 560px)" }}>
         <div
           ref={boxRef}
           className="relative w-full overflow-hidden rounded-[44px] border-2 bg-white"
