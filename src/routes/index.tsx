@@ -301,48 +301,65 @@ const PROCESS_STEPS = [
 
 function ProcessSection() {
   const wrapperRef = useRef<HTMLDivElement>(null);
-  const [progress, setProgress] = useState(0);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const boxRef = useRef<HTMLDivElement>(null);
+  const [translateX, setTranslateX] = useState(0);
+  const [extra, setExtra] = useState(0);
 
   useEffect(() => {
+    let distance = 0;
+    const measure = () => {
+      const track = trackRef.current;
+      const box = boxRef.current;
+      if (!track || !box) return;
+      distance = Math.max(0, track.scrollWidth - box.clientWidth);
+      setExtra(distance);
+    };
+
     const onScroll = () => {
       const el = wrapperRef.current;
       if (!el) return;
       const rect = el.getBoundingClientRect();
-      const vh = window.innerHeight;
-      const total = el.offsetHeight - vh;
+      const total = el.offsetHeight - window.innerHeight;
       const scrolled = Math.min(Math.max(-rect.top, 0), total);
-      setProgress(total > 0 ? scrolled / total : 0);
+      const p = total > 0 ? scrolled / total : 0;
+      setTranslateX(-p * distance);
     };
+
+    const onResize = () => {
+      measure();
+      onScroll();
+    };
+
+    measure();
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+    window.addEventListener("resize", onResize);
     return () => {
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("resize", onResize);
     };
   }, []);
-
-  // Translate from 0% (title centered) to about -76% to reveal the 4 cards
-  const translatePct = -progress * 76;
 
   return (
     <section
       ref={wrapperRef}
       aria-label="The process"
-      style={{ height: "200vh" }}
+      style={{ height: `calc(100vh + ${extra}px)` }}
       className="relative"
     >
       <div className="sticky top-0 flex h-screen items-center">
         <div
+          ref={boxRef}
           className="relative w-full overflow-hidden rounded-[44px] border-2 bg-white"
           style={{ borderColor: BLUE, height: "min(72vh, 560px)" }}
         >
           <div
+            ref={trackRef}
             className="flex h-full items-center gap-16 px-12 will-change-transform md:gap-24 md:px-20"
             style={{
-              width: "320%",
-              transform: `translateX(${translatePct}%)`,
-              transition: "transform 80ms linear",
+              width: "max-content",
+              transform: `translate3d(${translateX}px, 0, 0)`,
             }}
           >
             <h2
