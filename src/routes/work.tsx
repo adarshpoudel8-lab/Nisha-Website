@@ -73,7 +73,8 @@ function WorkPage() {
             className="block w-full h-auto"
           />
         </section>
-
+      </div>
     </main>
+
   );
 }
