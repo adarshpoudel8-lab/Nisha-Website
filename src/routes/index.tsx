@@ -704,19 +704,19 @@ function AboutSection() {
         {/* LEFT COLUMN */}
         <div className="flex-1">
           <h2
-            className="text-4xl font-black leading-[1.05] tracking-tight md:text-5xl lg:text-[3.5rem]"
+            className="text-5xl font-black leading-[1.05] tracking-tight md:text-6xl lg:text-[4.5rem]"
             style={{ color: INK, fontFamily: "'Manrope', 'Helvetica Neue', Arial, sans-serif" }}
           >
             Hi, I'm Nisha.
           </h2>
 
           <p
-            className="mt-4 text-2xl font-bold leading-[1.1] tracking-tight md:text-3xl lg:text-4xl"
+            className="mt-4 text-3xl font-bold leading-[1.1] tracking-tight md:text-5xl lg:text-[3.5rem]"
             style={{ color: INK, fontFamily: "'Manrope', 'Helvetica Neue', Arial, sans-serif" }}
           >
             I{" "}
             <span
-              className="inline-block min-w-[160px] md:min-w-[200px]"
+              className="inline-block"
               style={{ color: "#9ca3af" }}
             >
               {words[wordIndex]}
