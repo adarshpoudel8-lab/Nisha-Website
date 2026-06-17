@@ -54,10 +54,14 @@ const socialPosts = [
 export const Route = createFileRoute("/vanijya")({
   head: () => ({
     meta: [
-      { title: "Vanijya — Ministry of Commerce and Industry | Nisha" },
-      { name: "description", content: "Editorial and marketing design for Vanijya, Ministry of Commerce and Industry." },
-      { property: "og:title", content: "Vanijya — Ministry of Commerce and Industry | Nisha" },
-      { property: "og:description", content: "Editorial and marketing design for Vanijya, Ministry of Commerce and Industry." },
+      { title: "Vanijya — Ministry of Commerce & Industry | Editorial Design by Nisha" },
+      { name: "description", content: "Editorial and marketing design for the Ministry of Commerce and Industry, India. Newsletter, achievement booklet, calendar, and G20 social media creatives by Nisha." },
+      { property: "og:title", content: "Vanijya — Ministry of Commerce & Industry | Editorial Design by Nisha" },
+      { property: "og:description", content: "Editorial design for the Ministry of Commerce and Industry. Newsletter, achievement booklet, calendar, and G20 social media creatives by Nisha." },
+      { property: "og:url", content: "https://pixel-to-page-express.lovable.app/vanijya" },
+    ],
+    links: [
+      { rel: "canonical", href: "https://pixel-to-page-express.lovable.app/vanijya" },
     ],
   }),
   component: VanijyaPage,
