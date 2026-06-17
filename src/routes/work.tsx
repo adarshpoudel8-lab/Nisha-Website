@@ -15,6 +15,8 @@ import oichiiSocialHeading from "@/assets/oichii-social-heading.png.asset.json";
 import oichiiSocialPost from "@/assets/oichii-social-post.png.asset.json";
 import oichiiFlagHeading from "@/assets/oichii-flag-heading.png.asset.json";
 import oichiiFlagPhoto from "@/assets/oichii-flag-photo.png.asset.json";
+import oichiiLoyaltyCard from "@/assets/oichii-loyalty-card.png.asset.json";
+import oichiiPackagingSticker from "@/assets/oichii-packaging-sticker.png.asset.json";
 
 
 import workOichii from "@/assets/oichii-menu.png.asset.json";
@@ -241,6 +243,22 @@ function WorkPage() {
             className="block w-full h-auto"
           />
         </section>
+
+        {/* Loyalty Card + Packaging Sticker — two-column layout */}
+        <section aria-label="Oichii loyalty card and packaging sticker" className="w-full grid grid-cols-1 md:grid-cols-2 gap-6">
+          <img
+            src={oichiiLoyaltyCard.url}
+            alt="Loyalty Card — Collect 9, 10th ramen free. Keep slurping."
+            className="block w-full h-auto"
+          />
+          <img
+            src={oichiiPackagingSticker.url}
+            alt="Packaging Sticker — OICHII The Ramen Bar branded sticker on a takeaway ramen container"
+            className="block w-full h-auto"
+          />
+        </section>
+
+
 
 
       </div>
