@@ -106,6 +106,15 @@ function WorkPage() {
           />
         </section>
 
+        {/* OICHII pinned logo */}
+        <section aria-label="Oichii pinned logo" className="w-full">
+          <img
+            src={oichiiPinnedLogo.url}
+            alt="OICHII The Ramen Bar pinned logo sketch on craft paper"
+            className="block w-full h-auto"
+          />
+        </section>
+
       </div>
     </main>
 
