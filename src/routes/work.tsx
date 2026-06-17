@@ -135,6 +135,15 @@ function WorkPage() {
           />
         </section>
 
+        {/* OICHII menu heading + description */}
+        <section aria-label="Oichii menu intro" className="w-full py-8 md:py-12">
+          <img
+            src={oichiiMenuHeading.url}
+            alt="MENU — For Oichii Ramen Bar, I designed a self-illustrated menu that made the ordering experience feel warm, playful and visually inviting."
+            className="block w-full h-auto"
+          />
+        </section>
+
       </div>
     </main>
 
