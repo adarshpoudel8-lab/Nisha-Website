@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import logo from "@/assets/nisha-logo.png.asset.json";
+import heroImg from "@/assets/vanijya-hero.png.asset.json";
 
 const BLUE = "#1352ec";
 const YELLOW = "#ffe600";
@@ -50,6 +51,17 @@ function VanijyaPage() {
             </li>
           </ul>
         </nav>
+
+        {/* HERO IMAGE */}
+        <section className="w-full">
+          <div className="overflow-hidden rounded-2xl bg-[#ededed]">
+            <img
+              src={heroImg.url}
+              alt="Vanijya newsletter — International Trade News, Edition 1"
+              className="block h-auto w-full"
+            />
+          </div>
+        </section>
       </div>
     </main>
   );
