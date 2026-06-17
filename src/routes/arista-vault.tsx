@@ -4,7 +4,7 @@ import heroImg from "@/assets/arista-hero.png.asset.json";
 import walletBotImg from "@/assets/arista-wallet-bot.png.asset.json";
 import detailsImg from "@/assets/arista-details.png.asset.json";
 import socialImg from "@/assets/arista-social-media.png.asset.json";
-import photographyBookImg from "@/assets/arista-photography-book.png.asset.json";
+import photographyBookImg from "@/assets/arista-photography.png.asset.json";
 import manipulationImg from "@/assets/arista-manipulation.png.asset.json";
 
 const BLUE = "#1352ec";
@@ -105,7 +105,7 @@ function AristaVaultPage() {
             <div className="flex justify-center md:justify-end">
               <img
                 src={photographyBookImg.url}
-                alt="Arista Vault Photography book cover featuring black and white product photography on a beach"
+                alt="Arista Vault lifestyle product photography on a beach with models showcasing leather bags and briefcases"
                 className="w-full max-w-md object-contain shadow-2xl"
               />
             </div>
