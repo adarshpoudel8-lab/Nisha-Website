@@ -262,7 +262,7 @@ function VanijyaPage() {
 
           <div className="max-w-[1400px] mx-auto px-8 md:px-16 mt-10 pb-20">
             {[
-              { name: "Oichii — The Ramen Bar", to: "/work" },
+              { name: "Oichii-The Ramen Bar\n", to: "/work" },
               { name: "Arista Vault", to: "/work" },
               { name: "MaAvatar", to: "/work" },
             ].map((p) => (
