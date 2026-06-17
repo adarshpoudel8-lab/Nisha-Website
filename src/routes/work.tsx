@@ -263,18 +263,18 @@ function WorkPage() {
       {/* Credits section */}
       <section aria-label="Credits" className="w-full mt-16" style={{ backgroundColor: "#0060CE" }}>
         <div className="max-w-[1400px] mx-auto px-8 md:px-16 pt-20 pb-0">
-          <h2 className="font-bold" style={{ color: "#FFE600", fontSize: "44px", lineHeight: 1 }}>
+          <h2 className="font-bold" style={{ color: "#FFE600", fontSize: "44px", lineHeight: 1, fontFamily: "'Manrope', sans-serif" }}>
             Credits
           </h2>
           <p
             className="mt-10 max-w-[760px] font-normal"
-            style={{ color: "#ffffff", fontSize: "20px", lineHeight: 1.5 }}
+            style={{ color: "#ffffff", fontSize: "20px", lineHeight: 1.5, fontFamily: "'Manrope', sans-serif" }}
           >
             For Oichii The Ramen Bar, I kept chasing one thought how simple can this get while still feeling like ramen. I explored chopsticks, noodle lines, and different type styles, repeating the same idea in multiple ways to see what actually sticks. Most of these were part of the process, not the answer. Each version helped me remove the extra and get closer to something that felt natural. The final one worked because it felt effortless, clear, balanced, and still rooted in the idea without trying too hard.
           </p>
           <p
             className="mt-12 font-bold tracking-wide"
-            style={{ color: "#FFE600", fontSize: "18px", letterSpacing: "0.05em" }}
+            style={{ color: "#FFE600", fontSize: "18px", letterSpacing: "0.05em", fontFamily: "'Manrope', sans-serif" }}
           >
             VIEW ANOTHER PROJECT
           </p>
@@ -290,7 +290,7 @@ function WorkPage() {
               key={p.name}
               to={p.to}
               className="block border-t border-white/30 py-10 font-bold hover:opacity-80 transition-opacity"
-              style={{ color: "#ffffff", fontSize: "72px", lineHeight: 1.1 }}
+              style={{ color: "#ffffff", fontSize: "56px", lineHeight: 1.1, fontFamily: "'Manrope', sans-serif" }}
             >
               {p.name}
             </Link>
