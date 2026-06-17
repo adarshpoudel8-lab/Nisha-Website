@@ -337,6 +337,51 @@ function HeroMorph() {
 }
 
 
+const ROTATING_WORDS = [
+  "Conceptualize",
+  "Design",
+  "Create",
+  "Strategize",
+  "Visualize",
+  "Craft",
+];
+
+function RotatingConcept() {
+  const [index, setIndex] = useState(0);
+  const [isExiting, setIsExiting] = useState(false);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setIsExiting(true);
+      setTimeout(() => {
+        setIndex((prev) => (prev + 1) % ROTATING_WORDS.length);
+        setIsExiting(false);
+      }, 300);
+    }, 1000);
+    return () => clearInterval(timer);
+  }, []);
+
+  return (
+    <div
+      className="absolute pointer-events-none"
+      style={{ left: "10.5%", top: "20%" }}
+    >
+      <span
+        className="block whitespace-nowrap text-4xl font-black md:text-5xl"
+        style={{
+          color: "#cfd6e6",
+          fontFamily: "'Manrope', 'Helvetica Neue', Arial, sans-serif",
+          opacity: isExiting ? 0 : 1,
+          transform: isExiting ? "translateY(-8px)" : "translateY(0)",
+          transition: "opacity 300ms ease, transform 300ms ease",
+        }}
+      >
+        {ROTATING_WORDS[index]}
+      </span>
+    </div>
+  );
+}
+
 const PROCESS_STEPS = [
   { n: "01", t: "Immersion & Intent", b: "Before I design anything, I immerse myself in your world. I study the brand beyond the visuals — the ambition behind it, the people it speaks to, the feeling it should leave behind. Every decision starts with understanding the deeper intent, because great design is never decoration; it's clarity with purpose. I ask difficult questions, challenge assumptions, and uncover the details others usually miss. That foundation is what allows the work to feel inevitable, not accidental." },
   { n: "02", t: "Narrative & Direction", b: "Strong visuals mean nothing without a strong point of view. Once I understand the core of the project, I shape a clear creative direction that gives the brand its voice, attitude, and emotional weight. This is where strategy and aesthetics become inseparable. Every reference, composition, type choice, interaction, and motion language is crafted to build a distinct identity — something memorable, not trend-driven. The goal is to create work that feels timeless, intentional, and unmistakably yours." },
