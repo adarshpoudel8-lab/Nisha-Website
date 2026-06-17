@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import logo from "@/assets/nisha-logo.png.asset.json";
+import heroImg from "@/assets/arista-hero.png.asset.json";
 
 const BLUE = "#1352ec";
 const YELLOW = "#ffe600";
@@ -51,13 +52,13 @@ function AristaVaultPage() {
           </ul>
         </nav>
 
-        {/* HERO — image will be added here */}
+        {/* HERO */}
         <section aria-label="Arista Vault hero" className="w-full">
-          <div className="flex items-center justify-center rounded-2xl bg-[#ededed] py-32 md:py-48">
-            <p className="text-lg font-medium text-neutral-400" style={{ fontFamily: "'Manrope', sans-serif" }}>
-              Hero image coming next
-            </p>
-          </div>
+          <img
+            src={heroImg.url}
+            alt="Arista Vault — leather wallet on Arduino board surrounded by electronic components"
+            className="w-full rounded-2xl object-cover"
+          />
         </section>
       </div>
     </main>
