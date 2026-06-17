@@ -81,12 +81,13 @@ function Index() {
 
 
         {/* ABOUT — exact frame */}
-        <section id="about" aria-label="About Nisha" className="w-full">
+        <section id="about" aria-label="About Nisha" className="relative w-full">
           <img
             src={aboutFrame}
             alt="Hi, I'm Nisha — About, Experience and Skills"
             className="block w-full h-auto"
           />
+          <RotatingConcept />
         </section>
 
 
