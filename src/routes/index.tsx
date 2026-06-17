@@ -241,21 +241,17 @@ function Index() {
         {/* YELLOW QUOTE — hover ? to reveal "sense" */}
         <section
           aria-label="I design for the moment things start to make sense"
-          className="flex min-h-[320px] items-center justify-center rounded-3xl px-6 py-16 text-center md:min-h-[480px]"
-          style={{ backgroundColor: YELLOW }}
+          className="flex min-h-[320px] items-center justify-center rounded-3xl border px-6 py-16 md:min-h-[480px]"
+          style={{ backgroundColor: YELLOW, borderColor: BLUE }}
         >
           <p
-            className="font-extrabold leading-tight text-3xl md:text-5xl lg:text-6xl"
+            className="font-sans font-bold leading-[1.15] tracking-tight text-3xl md:text-5xl lg:text-6xl text-left"
             style={{ color: BLUE }}
           >
             I design for the moment<br />
             things start to make{" "}
             <span className="group relative inline-block cursor-default align-baseline">
-              {/* Invisible width-setter so container always fits "sense" */}
-              <span aria-hidden="true" className="opacity-0" style={{ color: BLUE }}>
-                sense
-              </span>
-              {/* Visible ? centered in the same footprint */}
+              <span aria-hidden="true" className="opacity-0">sense</span>
               <span
                 aria-hidden="true"
                 className="absolute inset-0 flex items-center justify-center transition-opacity duration-150 group-hover:opacity-0"
@@ -263,7 +259,6 @@ function Index() {
               >
                 ?
               </span>
-              {/* Visible sense on hover */}
               <span
                 className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-150 group-hover:opacity-100"
                 style={{ color: BLUE }}
