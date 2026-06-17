@@ -3,8 +3,6 @@ import {
   Carousel,
   CarouselContent,
   CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
 } from "@/components/ui/carousel";
 import logo from "@/assets/nisha-logo.png.asset.json";
 import heroImg from "@/assets/vanijya-hero.png.asset.json";
@@ -124,7 +122,7 @@ function VanijyaPage() {
         </section>
 
         <section className="w-full pb-6 md:pb-10">
-          <div className="mx-auto max-w-[1320px] px-12 md:px-16">
+          <div className="mx-auto max-w-[1400px]">
             <Carousel
               opts={{ align: "start", loop: false }}
               className="w-full"
@@ -134,25 +132,19 @@ function VanijyaPage() {
                 {socialPosts.map((post) => (
                   <CarouselItem
                     key={post.src}
-                    className="basis-[78%] pl-4 sm:basis-[46%] md:basis-[32%] md:pl-6 lg:basis-[22%]"
+                    className="basis-[78%] pl-4 sm:basis-[46%] md:basis-[32%] md:pl-6 lg:basis-[24%]"
                   >
                     <div className="overflow-hidden rounded-[8px] bg-[#f4f4f4]">
                       <img
                         src={post.src}
                         alt={post.alt}
                         loading="lazy"
-                        className="block h-auto w-full"
+                        className="block aspect-[3/4] w-full object-cover"
                       />
                     </div>
                   </CarouselItem>
                 ))}
               </CarouselContent>
-              <CarouselPrevious
-                className="left-0 top-1/2 h-10 w-10 -translate-x-1/2 -translate-y-1/2 border-0 bg-white text-black shadow-md hover:bg-white"
-              />
-              <CarouselNext
-                className="right-0 top-1/2 h-10 w-10 translate-x-1/2 -translate-y-1/2 border-0 bg-white text-black shadow-md hover:bg-white"
-              />
             </Carousel>
           </div>
         </section>
