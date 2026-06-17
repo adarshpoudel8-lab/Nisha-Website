@@ -13,6 +13,7 @@ import oichiiPamphlet02 from "@/assets/oichii-pamphlet-02.png.asset.json";
 import oichiiPamphletMockup from "@/assets/oichii-pamphlet-mockup.png.asset.json";
 import oichiiSocialHeading from "@/assets/oichii-social-heading.png.asset.json";
 import oichiiSocialPost from "@/assets/oichii-social-post.png.asset.json";
+import oichiiFlagHeading from "@/assets/oichii-flag-heading.png.asset.json";
 
 
 import workOichii from "@/assets/oichii-menu.png.asset.json";
