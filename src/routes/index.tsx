@@ -13,6 +13,7 @@ import categorySocial from "@/assets/category-social-local.png";
 import categoryPhotography from "@/assets/category-photography-local.png";
 import aboutFrame from "@/assets/about-frame-local.png";
 import selectWorkFrame from "@/assets/select-work-frame.svg";
+import workOichii from "@/assets/work-oichii.png.asset.json";
 import servicesFrame from "@/assets/services-frame.svg";
 
 
@@ -88,14 +89,9 @@ function Index() {
 
 
 
-        {/* SELECT WORK — exact frame */}
-        <section id="work" aria-label="Select Work" className="w-full">
-          <img
-            src={selectWorkFrame}
-            alt="Select Work — Brand & Visual Experience, Editorial & Marketing, Social Media & Communication, Brand Marketing & Visual Design"
-            className="block w-full h-auto"
-          />
-        </section>
+        {/* SELECT WORK — interactive hover-expand pills */}
+        <SelectWork />
+
 
 
         {/* THE PROCESS — pinned horizontal scroll */}
@@ -431,6 +427,95 @@ function ProcessSection() {
             ))}
           </div>
         </div>
+      </div>
+    </section>
+  );
+}
+
+const WORK_ITEMS = [
+  { n: "01", name: "OICHII", desc: "Brand  & Visual\nExperience Design", img: workOichii.url, bg: "#3a1a14" },
+  { n: "02", name: "VANIJYA", desc: "Editorial &\nMarketing Design", img: workOichii.url, bg: "#1e3a5f" },
+  { n: "03", name: "ARISTA VAULT", desc: "Social Media &\nCommunication Design", img: workOichii.url, bg: "#0f2a4a" },
+  { n: "04", name: "MAAVATAR", desc: "Brand, Marketing &\nVisual Design", img: workOichii.url, bg: "#0a1530" },
+];
+
+function SelectWork() {
+  const [active, setActive] = useState(0);
+  return (
+    <section id="work" aria-label="Select Work" className="w-full">
+      <div className="mb-8 flex items-end justify-between md:mb-10">
+        <h2
+          className="text-5xl font-black leading-[0.9] tracking-tight md:text-7xl lg:text-8xl"
+          style={{ color: BLUE }}
+        >
+          SELECT<br />WORK
+        </h2>
+      </div>
+      <div className="flex w-full gap-4 md:gap-5" style={{ height: "min(58vh, 520px)" }}>
+        {WORK_ITEMS.map((item, i) => {
+          const isActive = active === i;
+          return (
+            <button
+              key={item.n}
+              type="button"
+              onMouseEnter={() => setActive(i)}
+              onFocus={() => setActive(i)}
+              onClick={() => setActive(i)}
+              aria-label={`${item.n} ${item.name}`}
+              className="group relative overflow-hidden rounded-full border-2 transition-[flex-grow,border-radius] duration-700 ease-[cubic-bezier(0.65,0,0.35,1)] focus:outline-none"
+              style={{
+                borderColor: BLUE,
+                flexGrow: isActive ? 6 : 1,
+                flexBasis: 0,
+                borderRadius: isActive ? 40 : 9999,
+                backgroundColor: isActive ? item.bg : "#ffffff",
+              }}
+            >
+              {/* Active: image background */}
+              <img
+                src={item.img}
+                alt=""
+                className="absolute inset-0 h-full w-full object-cover transition-opacity duration-700"
+                style={{ opacity: isActive ? 1 : 0 }}
+              />
+              <div
+                className="absolute inset-0 transition-opacity duration-700"
+                style={{
+                  background:
+                    "linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.55) 100%)",
+                  opacity: isActive ? 1 : 0,
+                }}
+              />
+
+              {/* Inactive content (pill) */}
+              <div
+                className="absolute inset-0 flex flex-col items-center justify-center px-3 text-center transition-opacity duration-300"
+                style={{ opacity: isActive ? 0 : 1, color: BLUE }}
+              >
+                <span className="text-3xl font-black md:text-4xl">{item.n}</span>
+                <span className="mt-6 whitespace-pre-line text-[11px] font-bold leading-tight md:text-xs">
+                  {item.desc}
+                </span>
+              </div>
+
+              {/* Active content (image card) */}
+              <div
+                className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center transition-opacity duration-500"
+                style={{ opacity: isActive ? 1 : 0 }}
+              >
+                <span className="text-5xl font-black text-white md:text-6xl lg:text-7xl">
+                  {item.n}
+                </span>
+                <span
+                  className="mt-4 text-2xl font-black tracking-wide md:text-3xl lg:text-4xl"
+                  style={{ color: YELLOW }}
+                >
+                  {item.name}
+                </span>
+              </div>
+            </button>
+          );
+        })}
       </div>
     </section>
   );
