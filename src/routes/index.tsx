@@ -101,14 +101,9 @@ function Index() {
         <ProcessSection />
 
 
-        {/* SERVICES — exact frame */}
-        <section id="services" aria-label="Services" className="w-full">
-          <img
-            src={servicesFrame}
-            alt="Services — Strategy, Graphic Designing, Marketing and Content, Brand Development"
-            className="block w-full h-auto"
-          />
-        </section>
+        {/* SERVICES — accordion */}
+        <ServicesAccordion />
+
 
         {/* YELLOW QUOTE — hover ? to reveal "sense" */}
         <section
