@@ -3,7 +3,6 @@ import oichiiLightbox from "@/assets/oichii-lightbox.png.asset.json";
 import oichiiIntro from "@/assets/oichii-intro.png.asset.json";
 import oichiiDetails from "@/assets/oichii-details.png.asset.json";
 import oichiiSketches from "@/assets/oichii-sketches.png.asset.json";
-import oichiiPinnedLogo from "@/assets/oichii-pinned-logo.png.asset.json";
 
 
 import workOichii from "@/assets/oichii-menu.png.asset.json";
@@ -102,15 +101,6 @@ function WorkPage() {
           <img
             src={oichiiSketches.url}
             alt="OICHII logo exploration sketches on craft paper"
-            className="block w-full h-auto"
-          />
-        </section>
-
-        {/* OICHII pinned logo */}
-        <section aria-label="Oichii pinned logo" className="w-full">
-          <img
-            src={oichiiPinnedLogo.url}
-            alt="OICHII The Ramen Bar pinned logo sketch on craft paper"
             className="block w-full h-auto"
           />
         </section>
