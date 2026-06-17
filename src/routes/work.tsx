@@ -202,28 +202,6 @@ function WorkPage() {
           />
         </section>
 
-        {/* Social Media — heading + description */}
-        <section aria-label="Oichii social media" className="w-full py-8 md:py-12">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10 items-start">
-            <h2
-              className="md:col-span-5 text-5xl md:text-7xl font-semibold tracking-tight leading-[0.95]"
-              style={{ color: INK }}
-            >
-              Social Media
-            </h2>
-            <p
-              className="md:col-span-7 text-base md:text-lg leading-relaxed"
-              style={{ color: INK }}
-            >
-              Oichii has an active presence on social media, where genuine customer feedback played
-              an important role in building trust and relatability. This testimonial is one of many
-              examples that highlights real customer experiences in a warm and brand-consistent way.
-            </p>
-          </div>
-        </section>
-
-
-
 
       </div>
     </main>
