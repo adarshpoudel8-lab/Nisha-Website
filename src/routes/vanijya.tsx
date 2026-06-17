@@ -15,6 +15,7 @@ import newsletterSpread from "@/assets/vanijya-newsletter-spread.png.asset.json"
 import newsletterCoverContent from "@/assets/vanijya-newsletter-cover-content.png.asset.json";
 import bookHeading from "@/assets/vanijya-book-heading.png.asset.json";
 import bookCover from "@/assets/vanijya-book-cover.png.asset.json";
+import bookSpreads from "@/assets/vanijya-book-spreads.png.asset.json";
 import socialJaipurDayOne from "@/assets/vanijya-social-jaipur-day-1.png.asset.json";
 import socialJaipurDayTwo from "@/assets/vanijya-social-jaipur-day-2.png.asset.json";
 import socialJaipurCulture from "@/assets/vanijya-social-jaipur-culture.png.asset.json";
