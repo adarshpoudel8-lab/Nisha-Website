@@ -9,6 +9,7 @@ import heroImg from "@/assets/vanijya-hero.png.asset.json";
 import g20Intro from "@/assets/vanijya-g20-intro.png.asset.json";
 import detailsImg from "@/assets/vanijya-details.png.asset.json";
 import socialHeading from "@/assets/vanijya-social-heading.png.asset.json";
+import newsletterHeading from "@/assets/vanijya-newsletter-heading.png.asset.json";
 import socialJaipurDayOne from "@/assets/vanijya-social-jaipur-day-1.png.asset.json";
 import socialJaipurDayTwo from "@/assets/vanijya-social-jaipur-day-2.png.asset.json";
 import socialJaipurCulture from "@/assets/vanijya-social-jaipur-culture.png.asset.json";
@@ -148,6 +149,15 @@ function VanijyaPage() {
             </Carousel>
           </div>
         </section>
+
+        <section className="w-full pt-8 md:pt-12">
+          <img
+            src={newsletterHeading.url}
+            alt="Newsletter — designed for weekly news updates published on the website and for internal circulation, covering international commerce news"
+            className="block h-auto w-full"
+          />
+        </section>
+
       </div>
     </main>
   );
