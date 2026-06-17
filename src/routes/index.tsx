@@ -219,9 +219,9 @@ function HeroMorph() {
       style={{ height: "300vh" }}
       className="relative"
     >
-      <div className="sticky top-4 md:top-6">
+      <div className="sticky top-2 sm:top-4 md:top-6">
         <div
-          className="relative overflow-hidden rounded-[28px] border-2 bg-white md:rounded-[44px]"
+          className="relative overflow-hidden rounded-[20px] border-2 bg-white sm:rounded-[28px] md:rounded-[44px]"
           style={{ borderColor: BLUE }}
         >
           <div className="relative w-full" style={{ aspectRatio: "1920 / 898" }}>
@@ -395,36 +395,36 @@ function ProcessSection() {
     <section
       ref={wrapperRef}
       aria-label="The process"
-      style={{ height: `calc(min(72vh, 560px) + ${extra}px)` }}
+      style={{ height: `calc(min(78vh, 600px) + ${extra}px)` }}
       className="relative"
     >
-      <div className="sticky top-0 flex items-start" style={{ height: "min(72vh, 560px)" }}>
+      <div className="sticky top-0 flex items-start" style={{ height: "min(78vh, 600px)" }}>
         <div
           ref={boxRef}
-          className="relative w-full overflow-hidden rounded-[44px] border-2 bg-white"
-          style={{ borderColor: BLUE, height: "min(72vh, 560px)" }}
+          className="relative w-full overflow-hidden rounded-[24px] border-2 bg-white sm:rounded-[44px]"
+          style={{ borderColor: BLUE, height: "min(78vh, 600px)" }}
         >
           <div
             ref={trackRef}
-            className="flex h-full items-center gap-10 px-6 will-change-transform sm:gap-16 sm:px-12 md:gap-24 md:px-20"
+            className="flex h-full items-center gap-8 px-4 will-change-transform sm:gap-16 sm:px-12 md:gap-24 md:px-20"
             style={{
               width: "max-content",
               transform: `translate3d(${translateX}px, 0, 0)`,
             }}
           >
             <h2
-              className="shrink-0 text-[14vw] font-black leading-[0.85] tracking-tight md:text-[8vw]"
+              className="shrink-0 text-[13vw] font-black leading-[0.9] tracking-normal md:text-[8vw]"
               style={{ color: BLUE }}
             >
               THE<br />PROCESS
             </h2>
             {PROCESS_STEPS.map((s) => (
-              <article key={s.n} className="shrink-0" style={{ width: "clamp(260px, 78vw, 360px)" }}>
-                <p className="text-base font-bold" style={{ color: BLUE }}>{s.n}</p>
-                <h3 className="mt-3 text-2xl font-black leading-[1.05] sm:text-3xl md:text-4xl" style={{ color: BLUE }}>
+              <article key={s.n} className="shrink-0" style={{ width: "clamp(250px, 76vw, 360px)" }}>
+                <p className="text-sm font-bold sm:text-base" style={{ color: BLUE }}>{s.n}</p>
+                <h3 className="mt-2 text-[clamp(1.35rem,6vw,2rem)] font-black leading-[1.08] tracking-normal sm:mt-3 md:text-4xl" style={{ color: BLUE }}>
                   {s.t}
                 </h3>
-                <p className="mt-5 text-[13px] font-semibold leading-relaxed" style={{ color: BLUE }}>
+                <p className="mt-4 text-[12px] font-semibold leading-[1.55] sm:mt-5 sm:text-[13px]" style={{ color: BLUE }}>
                   {s.b}
                 </p>
               </article>
