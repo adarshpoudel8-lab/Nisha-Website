@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import logo from "@/assets/nisha-logo.png.asset.json";
 import heroImg from "@/assets/arista-hero.png.asset.json";
+import walletBotImg from "@/assets/arista-wallet-bot.png.asset.json";
 
 const BLUE = "#1352ec";
 const YELLOW = "#ffe600";
@@ -58,6 +59,15 @@ function AristaVaultPage() {
             src={heroImg.url}
             alt="Arista Vault — leather wallet on Arduino board surrounded by electronic components"
             className="w-full rounded-2xl object-cover"
+          />
+        </section>
+
+        {/* WHAT IS WALLET BOT */}
+        <section aria-label="What is Wallet Bot" className="w-full py-8 md:py-12">
+          <img
+            src={walletBotImg.url}
+            alt="What is Wallet Bot? Wallet-bot is a new age wallet with tech enabled features like anti lost/anti-theft, inbuilt 3000 Mah power charging, separation alarm, selfie button and it is RFID protected."
+            className="w-full object-contain"
           />
         </section>
       </div>
