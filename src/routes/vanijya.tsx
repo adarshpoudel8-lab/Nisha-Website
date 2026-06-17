@@ -3,6 +3,7 @@ import logo from "@/assets/nisha-logo.png.asset.json";
 import heroImg from "@/assets/vanijya-hero.png.asset.json";
 import g20Intro from "@/assets/vanijya-g20-intro.png.asset.json";
 import detailsImg from "@/assets/vanijya-details.png.asset.json";
+import socialHeading from "@/assets/vanijya-social-heading.png.asset.json";
 
 const BLUE = "#1352ec";
 const YELLOW = "#ffe600";
