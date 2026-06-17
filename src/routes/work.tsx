@@ -125,6 +125,15 @@ function WorkPage() {
           </div>
         </section>
 
+        {/* OICHII logo banner */}
+        <section aria-label="Oichii logo banner" className="w-full">
+          <img
+            src={oichiiLogoBanner.url}
+            alt="OICHII — The Ramen Bar logo banner"
+            className="block w-full h-auto"
+          />
+        </section>
+
       </div>
     </main>
 
