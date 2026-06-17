@@ -16,6 +16,7 @@ import newsletterCoverContent from "@/assets/vanijya-newsletter-cover-content.pn
 import bookHeading from "@/assets/vanijya-book-heading.png.asset.json";
 import bookCover from "@/assets/vanijya-book-cover.png.asset.json";
 import bookSpreads from "@/assets/vanijya-book-spreads.png.asset.json";
+import calendarHeading from "@/assets/vanijya-calendar-heading.png.asset.json";
 import socialJaipurDayOne from "@/assets/vanijya-social-jaipur-day-1.png.asset.json";
 import socialJaipurDayTwo from "@/assets/vanijya-social-jaipur-day-2.png.asset.json";
 import socialJaipurCulture from "@/assets/vanijya-social-jaipur-culture.png.asset.json";
@@ -211,6 +212,15 @@ function VanijyaPage() {
             />
           </div>
         </section>
+
+        <section className="w-full pt-8 md:pt-12">
+          <img
+            src={calendarHeading.url}
+            alt="Calendar — 2024 calendar curated for the Government of India showcasing various departments of commerce through captivating photographs"
+            className="block h-auto w-full"
+          />
+        </section>
+
 
       </div>
     </main>
