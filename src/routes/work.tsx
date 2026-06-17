@@ -176,6 +176,22 @@ function WorkPage() {
           />
         </section>
 
+        {/* OICHII pamphlet spreads — two pages side by side */}
+        <section aria-label="Oichii pamphlet pages" className="w-full">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+            <img
+              src={oichiiPamphlet01.url}
+              alt="OICHII Build Your Own Ramen pamphlet page 1 — Circle Your Preference"
+              className="block w-full h-auto"
+            />
+            <img
+              src={oichiiPamphlet02.url}
+              alt="OICHII Build Your Own Ramen pamphlet page 2 — Broth, Noodles, Add Ons and Toppings"
+              className="block w-full h-auto"
+            />
+          </div>
+        </section>
+
       </div>
     </main>
 
