@@ -10,6 +10,7 @@ import oichiiMenuMockup from "@/assets/oichii-menu-mockup.png.asset.json";
 import oichiiPamphletHeading from "@/assets/oichii-pamphlet-heading.png.asset.json";
 import oichiiPamphlet01 from "@/assets/oichii-pamphlet-01.png.asset.json";
 import oichiiPamphlet02 from "@/assets/oichii-pamphlet-02.png.asset.json";
+import oichiiPamphletMockup from "@/assets/oichii-pamphlet-mockup.png.asset.json";
 
 
 import workOichii from "@/assets/oichii-menu.png.asset.json";
@@ -191,6 +192,16 @@ function WorkPage() {
             />
           </div>
         </section>
+
+        {/* OICHII pamphlet mockup — printed pamphlet on stand with vase */}
+        <section aria-label="Oichii pamphlet mockup" className="w-full">
+          <img
+            src={oichiiPamphletMockup.url}
+            alt="OICHII Build Your Own Ramen pamphlet displayed on a stand beside a red vase with berry branches"
+            className="block w-full h-auto"
+          />
+        </section>
+
 
       </div>
     </main>
