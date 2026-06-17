@@ -39,10 +39,14 @@ const PROJECTS = [
 export const Route = createFileRoute("/work")({
   head: () => ({
     meta: [
-      { title: "Work — Nisha | Portfolio 2025" },
-      { name: "description", content: "Selected brand, visual, and experience design work by Nisha." },
-      { property: "og:title", content: "Work — Nisha | Portfolio 2025" },
-      { property: "og:description", content: "Selected brand, visual, and experience design work by Nisha." },
+      { title: "Oichii — The Ramen Bar | Brand & Visual Design by Nisha" },
+      { name: "description", content: "Complete brand identity and visual experience design for Oichii The Ramen Bar. Menu design, logo development, social media, packaging, and interior decor by Nisha." },
+      { property: "og:title", content: "Oichii — The Ramen Bar | Brand & Visual Design by Nisha" },
+      { property: "og:description", content: "Brand identity, menu design, packaging, and social media for Oichii The Ramen Bar. A full visual design case study by Nisha." },
+      { property: "og:url", content: "https://pixel-to-page-express.lovable.app/work" },
+    ],
+    links: [
+      { rel: "canonical", href: "https://pixel-to-page-express.lovable.app/work" },
     ],
   }),
   component: WorkPage,

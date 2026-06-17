@@ -13,10 +13,14 @@ const YELLOW = "#ffe600";
 export const Route = createFileRoute("/arista-vault")({
   head: () => ({
     meta: [
-      { title: "Arista Vault — Nisha | Portfolio 2025" },
-      { name: "description", content: "Social media and communication design for Arista Vault." },
-      { property: "og:title", content: "Arista Vault — Nisha | Portfolio 2025" },
-      { property: "og:description", content: "Social media and communication design for Arista Vault." },
+      { title: "Arista Vault — Smart Wallet Branding | Visual Design by Nisha" },
+      { name: "description", content: "Social media campaigns, product photography, and visual branding for Arista Vault, India's first smart luggage brand. Creative direction by Nisha." },
+      { property: "og:title", content: "Arista Vault — Smart Wallet Branding | Visual Design by Nisha" },
+      { property: "og:description", content: "Social media, product photography, and visual branding for Arista Vault. Creative direction and image manipulation by Nisha." },
+      { property: "og:url", content: "https://pixel-to-page-express.lovable.app/arista-vault" },
+    ],
+    links: [
+      { rel: "canonical", href: "https://pixel-to-page-express.lovable.app/arista-vault" },
     ],
   }),
   component: AristaVaultPage,

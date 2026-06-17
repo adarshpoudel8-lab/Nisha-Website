@@ -23,18 +23,22 @@ import servicesFrame from "@/assets/services-frame.svg";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Nisha — Portfolio 2025 | Visual & Brand Designer" },
+      { title: "Nisha — Visual & Brand Designer | Portfolio 2025" },
       {
         name: "description",
         content:
-          "Portfolio of Nisha, a visual designer conceptualizing brand, marketing, and digital experiences with bold typography and craft.",
+          "Portfolio of Nisha, a visual designer conceptualizing brand identities, digital experiences, and marketing design. Selected work for Oichii, Vanijya, Arista Vault and more.",
       },
-      { property: "og:title", content: "Nisha — Portfolio 2025" },
+      { property: "og:title", content: "Nisha — Visual & Brand Designer | Portfolio 2025" },
       {
         property: "og:description",
         content:
           "Brand, visual & experience design portfolio by Nisha. Strategy, graphic design, marketing, and brand development.",
       },
+      { property: "og:url", content: "https://pixel-to-page-express.lovable.app/" },
+    ],
+    links: [
+      { rel: "canonical", href: "https://pixel-to-page-express.lovable.app/" },
     ],
   }),
   component: Index,
