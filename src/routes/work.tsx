@@ -3,6 +3,7 @@ import oichiiLightbox from "@/assets/oichii-lightbox.png.asset.json";
 import oichiiIntro from "@/assets/oichii-intro.png.asset.json";
 import oichiiDetails from "@/assets/oichii-details.png.asset.json";
 import oichiiSketches from "@/assets/oichii-sketches.png.asset.json";
+import oichiiPinnedLogo from "@/assets/oichii-pinned-logo.png.asset.json";
 
 
 import workOichii from "@/assets/oichii-menu.png.asset.json";
