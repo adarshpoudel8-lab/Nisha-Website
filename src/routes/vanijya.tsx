@@ -18,6 +18,7 @@ import bookCover from "@/assets/vanijya-book-cover.png.asset.json";
 import bookSpreads from "@/assets/vanijya-book-spreads.png.asset.json";
 import calendarHeading from "@/assets/vanijya-calendar-heading.png.asset.json";
 import calendarJuly from "@/assets/vanijya-calendar-july.png.asset.json";
+import calendarGrid from "@/assets/vanijya-calendar-grid.png.asset.json";
 import socialJaipurDayOne from "@/assets/vanijya-social-jaipur-day-1.png.asset.json";
 import socialJaipurDayTwo from "@/assets/vanijya-social-jaipur-day-2.png.asset.json";
 import socialJaipurCulture from "@/assets/vanijya-social-jaipur-culture.png.asset.json";
@@ -228,6 +229,15 @@ function VanijyaPage() {
               className="block h-auto w-full rounded-[8px]"
             />
           </div>
+          <div className="mt-8 md:mt-12">
+            <img
+              src={calendarGrid.url}
+              alt="Full 2024 Aatmanirbhar Bharat Badhta Vyapar calendar — all twelve monthly pages showcasing Department of Commerce milestones including Bharat Mandapam, India-UAE CEPA, Export Performance, Foreign Trade Policy 2023, IndAus-ECTA, WTO, Mobile Exports, GeM, Vasudhaiva Kutumbakam, SEZ, IPEF and Marine Exports"
+              loading="lazy"
+              className="block h-auto w-full rounded-[8px]"
+            />
+          </div>
+
         </section>
 
 
