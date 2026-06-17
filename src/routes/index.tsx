@@ -70,136 +70,9 @@ function Index() {
           </ul>
         </nav>
 
-        {/* HERO */}
-        <section
-          id="top"
-          className="relative overflow-hidden rounded-[28px] border-2 bg-white"
-          style={{ borderColor: BLUE }}
-        >
-          <div className="relative w-full" style={{ aspectRatio: "1376 / 625" }}>
-            {/* Exact PORT FOLIO artwork — behind character */}
-            <img
-              src={portfolioText}
-              alt="Portfolio"
-              className="absolute z-0 select-none object-contain"
-              style={{ left: "14.9%", top: "39%", width: "76.5%", height: "auto" }}
-              draggable={false}
-            />
+        {/* HERO — scroll-morphs from portfolio card into categories card */}
+        <HeroMorph />
 
-            {/* Yellow rectangle behind character's right shoulder */}
-            <span
-              aria-hidden
-              className="absolute z-10"
-              style={{
-                backgroundColor: YELLOW,
-                left: "53%",
-                top: "62%",
-                width: "22.7%",
-                height: "22%",
-              }}
-            />
-
-            {/* 2025 yellow tag — left of face */}
-            <span
-              className="absolute z-10 flex items-center justify-center font-extrabold leading-none"
-              style={{
-                backgroundColor: YELLOW,
-                color: BLUE,
-                left: "31.1%",
-                top: "29.1%",
-                width: "10.7%",
-                height: "7%",
-                fontSize: "clamp(18px, 2.4vw, 34px)",
-              }}
-            >
-              2025
-            </span>
-
-            {/* Character illustration on top */}
-            <img
-              src={character}
-              alt="Illustration of Nisha"
-              className="absolute left-1/2 bottom-0 z-20 -translate-x-1/2 object-contain"
-              style={{ height: "90%", width: "auto" }}
-            />
-          </div>
-        </section>
-
-        {/* HERO 2 — categories card */}
-        <section
-          className="relative overflow-hidden rounded-[30px] border-2 bg-white md:rounded-[44px]"
-          style={{ borderColor: BLUE }}
-        >
-          <div className="relative w-full" style={{ aspectRatio: "1920 / 898" }}>
-            <img
-              src={categoryFloor}
-              alt=""
-              aria-hidden
-              className="absolute inset-x-0 bottom-0 z-0 w-full select-none"
-              draggable={false}
-            />
-
-            {/* PORTFOLIO faded text */}
-            <img
-              src={portfolioText}
-              alt=""
-              aria-hidden
-              className="absolute z-10 select-none object-contain"
-              style={{ left: "14.9%", top: "38%", width: "76.5%", height: "auto", opacity: 0.14 }}
-              draggable={false}
-            />
-
-            {/* 2025 tag */}
-            <img
-              src={categoryYear}
-              alt=""
-              aria-hidden
-              className="absolute z-10 select-none object-contain"
-              style={{ left: "31.1%", top: "28.3%", width: "10.9%", height: "auto", opacity: 0.22 }}
-              draggable={false}
-            />
-
-            <span
-              aria-hidden
-              className="absolute z-10"
-              style={{
-                backgroundColor: YELLOW,
-                left: "58.8%",
-                top: "60.1%",
-                width: "16.9%",
-                height: "21.5%",
-                opacity: 0.28,
-              }}
-            />
-
-            {/* Character centered */}
-            <img
-              src={categoryCharacter}
-              alt="Illustration of Nisha"
-              className="absolute left-1/2 bottom-0 z-20 -translate-x-1/2 object-contain"
-              style={{ height: "97.6%", width: "auto" }}
-            />
-
-            {/* Four category buttons */}
-            {[
-              { label: "Menu", src: categoryMenu, left: "5.8%" },
-              { label: "Brand Book", src: categoryBrand, left: "29.4%" },
-              { label: "Social Media", src: categorySocial, left: "53%" },
-              { label: "Photography", src: categoryPhotography, left: "76.6%" },
-            ].map((item) => (
-                <a
-                  key={item.label}
-                  href="#"
-                  aria-label={item.label}
-                  className="absolute z-30 block transition hover:-translate-y-1 hover:drop-shadow-xl"
-                  style={{ left: item.left, top: "59.5%", width: "17.45%" }}
-                >
-                  <img src={item.src} alt="" aria-hidden className="w-full select-none" draggable={false} />
-                </a>
-              ))}
-
-          </div>
-        </section>
 
 
 
@@ -295,6 +168,178 @@ function Index() {
     </main>
   );
 }
+
+function HeroMorph() {
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const [p, setP] = useState(0);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const el = wrapperRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const total = el.offsetHeight - window.innerHeight;
+      const scrolled = Math.min(Math.max(-rect.top, 0), total);
+      setP(total > 0 ? scrolled / total : 0);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
+  // 0 -> 0.5 : morph card 1 into card 2 background/character
+  // 0.5 -> 1 : staggered button reveal
+  const morph = Math.min(1, p / 0.5);
+  const ease = (x: number) => 1 - Math.pow(1 - x, 3);
+  const m = ease(morph);
+
+  const buttons = [
+    { label: "Menu", src: categoryMenu, left: "5.8%" },
+    { label: "Brand Book", src: categoryBrand, left: "29.4%" },
+    { label: "Social Media", src: categorySocial, left: "53%" },
+    { label: "Photography", src: categoryPhotography, left: "76.6%" },
+  ];
+
+  const btnProgress = (i: number) => {
+    const start = 0.5 + i * 0.11;
+    const end = start + 0.14;
+    return ease(Math.min(1, Math.max(0, (p - start) / (end - start))));
+  };
+
+  return (
+    <section
+      ref={wrapperRef}
+      id="top"
+      aria-label="Portfolio"
+      style={{ height: "200vh" }}
+      className="relative"
+    >
+      <div className="sticky top-4 md:top-6">
+        <div
+          className="relative overflow-hidden rounded-[28px] border-2 bg-white md:rounded-[44px]"
+          style={{ borderColor: BLUE }}
+        >
+          <div className="relative w-full" style={{ aspectRatio: "1920 / 898" }}>
+            {/* Floor gradient — fades in */}
+            <img
+              src={categoryFloor}
+              alt=""
+              aria-hidden
+              className="absolute inset-x-0 bottom-0 z-0 w-full select-none"
+              style={{ opacity: m }}
+              draggable={false}
+            />
+
+            {/* PORTFOLIO text — fades from bold to faded */}
+            <img
+              src={portfolioText}
+              alt="Portfolio"
+              className="absolute z-10 select-none object-contain"
+              style={{
+                left: "14.9%",
+                top: "38.5%",
+                width: "76.5%",
+                height: "auto",
+                opacity: 1 - m * 0.86,
+              }}
+              draggable={false}
+            />
+
+            {/* 2025 tag — solid yellow fades to faded image */}
+            <span
+              aria-hidden
+              className="absolute z-10 flex items-center justify-center font-extrabold leading-none"
+              style={{
+                backgroundColor: YELLOW,
+                color: BLUE,
+                left: "31.1%",
+                top: "28.7%",
+                width: "10.8%",
+                height: "7%",
+                fontSize: "clamp(18px, 2.4vw, 34px)",
+                opacity: 1 - m,
+              }}
+            >
+              2025
+            </span>
+            <img
+              src={categoryYear}
+              alt=""
+              aria-hidden
+              className="absolute z-10 select-none object-contain"
+              style={{
+                left: "31.1%",
+                top: "28.3%",
+                width: "10.9%",
+                height: "auto",
+                opacity: m * 0.22,
+              }}
+              draggable={false}
+            />
+
+            {/* Yellow shoulder block — shifts position & fades down */}
+            <span
+              aria-hidden
+              className="absolute z-10"
+              style={{
+                backgroundColor: YELLOW,
+                left: `${53 + (58.8 - 53) * m}%`,
+                top: `${62 + (60.1 - 62) * m}%`,
+                width: `${22.7 + (16.9 - 22.7) * m}%`,
+                height: `${22 + (21.5 - 22) * m}%`,
+                opacity: 1 - m * 0.72,
+              }}
+            />
+
+            {/* Character 1 — fades out */}
+            <img
+              src={character}
+              alt="Illustration of Nisha"
+              className="absolute left-1/2 bottom-0 z-20 -translate-x-1/2 object-contain"
+              style={{ height: "90%", width: "auto", opacity: 1 - m }}
+            />
+            {/* Character 2 — fades in */}
+            <img
+              src={categoryCharacter}
+              alt=""
+              aria-hidden
+              className="absolute left-1/2 bottom-0 z-20 -translate-x-1/2 object-contain"
+              style={{ height: "97.6%", width: "auto", opacity: m }}
+            />
+
+            {/* Four category buttons — staggered reveal */}
+            {buttons.map((item, i) => {
+              const bp = btnProgress(i);
+              return (
+                <a
+                  key={item.label}
+                  href="#"
+                  aria-label={item.label}
+                  className="absolute z-30 block transition-transform hover:-translate-y-1 hover:drop-shadow-xl"
+                  style={{
+                    left: item.left,
+                    top: "59.5%",
+                    width: "17.45%",
+                    opacity: bp,
+                    transform: `translateY(${(1 - bp) * 24}px)`,
+                    pointerEvents: bp > 0.9 ? "auto" : "none",
+                  }}
+                >
+                  <img src={item.src} alt="" aria-hidden className="w-full select-none" draggable={false} />
+                </a>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 
 const PROCESS_STEPS = [
   { n: "01", t: "Immersion & Intent", b: "Before I design anything, I immerse myself in your world. I study the brand beyond the visuals — the ambition behind it, the people it speaks to, the feeling it should leave behind. Every decision starts with understanding the deeper intent, because great design is never decoration; it's clarity with purpose. I ask difficult questions, challenge assumptions, and uncover the details others usually miss. That foundation is what allows the work to feel inevitable, not accidental." },
