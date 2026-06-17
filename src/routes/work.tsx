@@ -123,10 +123,10 @@ function WorkPage() {
         <section aria-label="Oichii color palette" className="w-full py-8 md:py-12">
           <div className="grid grid-cols-4 gap-4 md:gap-6">
             {[
-              { color: "#FBF7DC", label: "Cream" },
               { color: "#D1EBE8", label: "Light Blue" },
               { color: "#EFE0D1", label: "Beige" },
               { color: "#E31E24", label: "Red" },
+              { color: "#FBF7DC", label: "Cream" },
             ].map((s) => (
               <div
                 key={s.label}
@@ -261,7 +261,7 @@ function WorkPage() {
       </div>
 
       {/* Credits section */}
-      <section aria-label="Credits" className="w-full" style={{ backgroundColor: "#0060CE" }}>
+      <section aria-label="Credits" className="w-full mt-16" style={{ backgroundColor: "#0060CE" }}>
         <div className="max-w-[1400px] mx-auto px-8 md:px-16 pt-20 pb-0">
           <h2 className="font-bold" style={{ color: "#FFE600", fontSize: "44px", lineHeight: 1 }}>
             Credits
@@ -280,7 +280,7 @@ function WorkPage() {
           </p>
         </div>
 
-        <div className="max-w-[1400px] mx-auto px-8 md:px-16 mt-10">
+        <div className="max-w-[1400px] mx-auto px-8 md:px-16 mt-10 pb-20">
           {[
             { name: "Ministry of Commerce and Industry", to: "/work" },
             { name: "Arista Vault", to: "/work" },
