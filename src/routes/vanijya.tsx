@@ -3,6 +3,7 @@ import logo from "@/assets/nisha-logo.png.asset.json";
 import heroImg from "@/assets/vanijya-hero.png.asset.json";
 import g20Intro from "@/assets/vanijya-g20-intro.png.asset.json";
 import detailsImg from "@/assets/vanijya-details.png.asset.json";
+import socialHeading from "@/assets/vanijya-social-heading.png.asset.json";
 
 const BLUE = "#1352ec";
 const YELLOW = "#ffe600";
@@ -80,6 +81,15 @@ function VanijyaPage() {
             src={detailsImg.url}
             alt="The Challenge, The Outcome, Delivered, Year"
             className="block h-auto w-full"
+          />
+        </section>
+
+        {/* SOCIAL MEDIA HEADING */}
+        <section className="w-full pt-8 md:pt-12">
+          <img
+            src={socialHeading.url}
+            alt="Social Media"
+            className="block h-auto w-auto max-w-[260px] md:max-w-[340px]"
           />
         </section>
       </div>
