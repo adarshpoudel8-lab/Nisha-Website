@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import logo from "@/assets/nisha-logo.png.asset.json";
+import heroImg from "@/assets/vanijya-hero.png.asset.json";
 
 const BLUE = "#1352ec";
 const YELLOW = "#ffe600";
