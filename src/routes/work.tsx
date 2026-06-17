@@ -65,8 +65,15 @@ function WorkPage() {
           </ul>
         </nav>
 
-        {/* Work page sections will be built step-by-step below */}
-      </div>
+        {/* OICHII Lightbox hero */}
+        <section aria-label="Oichii — The Ramen Bar" className="w-full">
+          <img
+            src={oichiiLightbox.url}
+            alt="OICHII — The Ramen Bar lightbox sign"
+            className="block w-full h-auto"
+          />
+        </section>
+
     </main>
   );
 }
