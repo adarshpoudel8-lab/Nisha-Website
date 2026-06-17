@@ -233,6 +233,15 @@ function WorkPage() {
           />
         </section>
 
+        {/* OICHII Flag Design photo — printed noren curtain at the storefront */}
+        <section aria-label="Oichii flag design photo" className="w-full">
+          <img
+            src={oichiiFlagPhoto.url}
+            alt="OICHII The Ramen Bar storefront with the illustrated noren curtain hanging at the entrance"
+            className="block w-full h-auto"
+          />
+        </section>
+
 
       </div>
     </main>
