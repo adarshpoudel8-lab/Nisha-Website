@@ -81,13 +81,12 @@ function Index() {
 
 
         {/* ABOUT — exact frame */}
-        <section id="about" aria-label="About Nisha" className="relative w-full">
+        <section id="about" aria-label="About Nisha" className="w-full">
           <img
             src={aboutFrame}
             alt="Hi, I'm Nisha — About, Experience and Skills"
             className="block w-full h-auto"
           />
-          <RotatingConcept />
         </section>
 
 
@@ -336,51 +335,6 @@ function HeroMorph() {
   );
 }
 
-
-const ROTATING_WORDS = [
-  "Conceptualize",
-  "Design",
-  "Create",
-  "Strategize",
-  "Visualize",
-  "Craft",
-];
-
-function RotatingConcept() {
-  const [index, setIndex] = useState(0);
-  const [isExiting, setIsExiting] = useState(false);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setIsExiting(true);
-      setTimeout(() => {
-        setIndex((prev) => (prev + 1) % ROTATING_WORDS.length);
-        setIsExiting(false);
-      }, 300);
-    }, 1000);
-    return () => clearInterval(timer);
-  }, []);
-
-  return (
-    <div
-      className="absolute pointer-events-none"
-      style={{ left: "10.5%", top: "20%" }}
-    >
-      <span
-        className="block whitespace-nowrap text-4xl font-black md:text-5xl"
-        style={{
-          color: "#cfd6e6",
-          fontFamily: "'Manrope', 'Helvetica Neue', Arial, sans-serif",
-          opacity: isExiting ? 0 : 1,
-          transform: isExiting ? "translateY(-8px)" : "translateY(0)",
-          transition: "opacity 300ms ease, transform 300ms ease",
-        }}
-      >
-        {ROTATING_WORDS[index]}
-      </span>
-    </div>
-  );
-}
 
 const PROCESS_STEPS = [
   { n: "01", t: "Immersion & Intent", b: "Before I design anything, I immerse myself in your world. I study the brand beyond the visuals — the ambition behind it, the people it speaks to, the feeling it should leave behind. Every decision starts with understanding the deeper intent, because great design is never decoration; it's clarity with purpose. I ask difficult questions, challenge assumptions, and uncover the details others usually miss. That foundation is what allows the work to feel inevitable, not accidental." },
