@@ -1,0 +1,65 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import logo from "@/assets/nisha-logo.png.asset.json";
+
+const BLUE = "#1352ec";
+const YELLOW = "#ffe600";
+
+export const Route = createFileRoute("/arista-vault")({
+  head: () => ({
+    meta: [
+      { title: "Arista Vault — Nisha | Portfolio 2025" },
+      { name: "description", content: "Social media and communication design for Arista Vault." },
+      { property: "og:title", content: "Arista Vault — Nisha | Portfolio 2025" },
+      { property: "og:description", content: "Social media and communication design for Arista Vault." },
+    ],
+  }),
+  component: AristaVaultPage,
+});
+
+function AristaVaultPage() {
+  return (
+    <main className="min-h-screen bg-white px-4 py-4 md:px-8 md:py-6">
+      <div className="mx-auto flex max-w-[1400px] flex-col gap-6">
+        {/* NAV */}
+        <nav
+          className="flex items-center justify-between rounded-full px-6 py-3 md:px-8"
+          style={{ backgroundColor: YELLOW, border: `2px solid ${BLUE}` }}
+        >
+          <Link to="/" className="flex items-center" aria-label="Nisha — Home">
+            <img src={logo.url} alt="Nisha logo" className="h-10 w-auto md:h-12" />
+          </Link>
+          <ul
+            className="flex items-center gap-4 text-base font-medium md:gap-10"
+            style={{ color: "#111" }}
+          >
+            <li>
+              <Link to="/" className="px-2 py-1 hover:opacity-70">About</Link>
+            </li>
+            <li>
+              <Link to="/work" className="px-2 py-1 hover:opacity-70">Work</Link>
+            </li>
+            <li>
+              <Link
+                to="/"
+                hash="contact"
+                className="rounded-full px-6 py-2.5 font-medium text-white transition-opacity hover:opacity-90"
+                style={{ backgroundColor: BLUE }}
+              >
+                Contact
+              </Link>
+            </li>
+          </ul>
+        </nav>
+
+        {/* HERO — image will be added here */}
+        <section aria-label="Arista Vault hero" className="w-full">
+          <div className="flex items-center justify-center rounded-2xl bg-[#ededed] py-32 md:py-48">
+            <p className="text-lg font-medium text-neutral-400" style={{ fontFamily: "'Manrope', sans-serif" }}>
+              Hero image coming next
+            </p>
+          </div>
+        </section>
+      </div>
+    </main>
+  );
+}
