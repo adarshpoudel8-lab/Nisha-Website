@@ -15,8 +15,8 @@ import aboutFrame from "@/assets/about-frame-local.png";
 import selectWorkFrame from "@/assets/select-work-frame.svg";
 import workOichii from "@/assets/work-oichii.png.asset.json";
 import workVanijya from "@/assets/work-vanijya.svg.asset.json";
-import workArista from "@/assets/work-arista.svg.asset.json";
-import workMaavatar from "@/assets/work-maavatar.svg.asset.json";
+import workArista from "@/assets/work-arista-clean.svg.asset.json";
+import workMaavatar from "@/assets/work-maavatar-clean.svg.asset.json";
 import servicesFrame from "@/assets/services-frame.svg";
 
 
@@ -438,8 +438,8 @@ function ProcessSection() {
 const WORK_ITEMS = [
   { n: "01", name: "OICHII", desc: "Brand  & Visual\nExperience Design", img: workOichii.url, hasBakedText: true, bg: "#3a1a14" },
   { n: "02", name: "VANIJYA", desc: "Editorial &\nMarketing Design", img: workVanijya.url, hasBakedText: false, bg: "#1e3a5f" },
-  { n: "03", name: "ARISTA VAULT", desc: "Social Media &\nCommunication Design", img: workArista.url, hasBakedText: true, bg: "#0f2a4a" },
-  { n: "04", name: "MAAVATAR", desc: "Brand, Marketing &\nVisual Design", img: workMaavatar.url, hasBakedText: true, bg: "#0a1530" },
+  { n: "03", name: "ARISTA VAULT", desc: "Social Media &\nCommunication Design", img: workArista.url, hasBakedText: false, bg: "#0f2a4a" },
+  { n: "04", name: "MAAVATAR", desc: "Brand, Marketing &\nVisual Design", img: workMaavatar.url, hasBakedText: false, bg: "#0a1530" },
 ];
 
 function SelectWork() {
@@ -511,13 +511,25 @@ function SelectWork() {
                 >
                   <span
                     className="font-black leading-none"
-                    style={{ color: "#ffffff", fontSize: "clamp(2.5rem, 6vw, 4.5rem)", fontFamily: "'Inter', 'Helvetica Neue', Arial, sans-serif", letterSpacing: "-0.02em" }}
+                    style={{
+                      color: "#ffffff",
+                      fontSize: "clamp(2rem, 4.5vw, 3.25rem)",
+                      fontFamily: "'Inter', 'Helvetica Neue', Arial, sans-serif",
+                      fontWeight: 900,
+                      letterSpacing: "0.01em",
+                    }}
                   >
                     {item.n}
                   </span>
                   <span
                     className="mt-3 font-black"
-                    style={{ color: "#FFEF28", fontSize: "clamp(1.75rem, 4vw, 3rem)", fontFamily: "'Inter', 'Helvetica Neue', Arial, sans-serif", letterSpacing: "0.02em" }}
+                    style={{
+                      color: "#FFEF28",
+                      fontSize: "clamp(1.5rem, 3.2vw, 2.25rem)",
+                      fontFamily: "'Inter', 'Helvetica Neue', Arial, sans-serif",
+                      fontWeight: 900,
+                      letterSpacing: "0.02em",
+                    }}
                   >
                     {item.name}
                   </span>
