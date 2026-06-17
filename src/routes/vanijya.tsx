@@ -202,6 +202,14 @@ function VanijyaPage() {
               className="block h-auto w-full rounded-[8px]"
             />
           </div>
+          <div className="mt-8 md:mt-12">
+            <img
+              src={bookSpreads.url}
+              alt="9 Years of Achievements book inner spreads — Table of Contents, Trade Policy, Export Promotion Schemes, Ease of Doing Trade, Engineering and Brand India sections"
+              loading="lazy"
+              className="block h-auto w-full rounded-[8px]"
+            />
+          </div>
         </section>
 
       </div>
