@@ -75,6 +75,15 @@ function WorkPage() {
             className="block w-full h-auto"
           />
         </section>
+
+        {/* OICHII intro — logo + process paragraph */}
+        <section aria-label="Oichii process" className="w-full py-8 md:py-12">
+          <img
+            src={oichiiIntro.url}
+            alt="OICHII logo with process description: For Oichii The Ramen Bar, I kept chasing one thought — how simple can this get while still feeling like ramen."
+            className="block w-full h-auto"
+          />
+        </section>
       </div>
     </main>
 
