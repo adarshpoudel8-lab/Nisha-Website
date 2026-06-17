@@ -50,28 +50,28 @@ const INK = "#0a1f5c";
 
 function Index() {
   return (
-    <main className="min-h-screen bg-white px-4 py-4 md:px-8 md:py-6">
-      <div className="mx-auto flex max-w-[1400px] flex-col gap-6">
+    <main className="min-h-screen bg-white px-2 py-2 sm:px-4 sm:py-4 md:px-8 md:py-6">
+      <div className="mx-auto flex max-w-[1400px] flex-col gap-3 sm:gap-6">
         {/* NAV */}
         <nav
-          className="flex items-center justify-between rounded-full px-4 py-2.5 sm:px-6 sm:py-3 md:px-8"
+          className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-2 rounded-full px-3 py-2 sm:flex sm:justify-between sm:px-6 sm:py-3 md:px-8"
           style={{ backgroundColor: YELLOW }}
         >
-          <a href="#top" className="flex items-center" aria-label="Nisha — Home">
-            <img src={logo.url} alt="Nisha logo" className="h-8 w-auto sm:h-10 md:h-12" />
+          <a href="#top" className="flex min-w-0 items-center" aria-label="Nisha — Home">
+            <img src={logo.url} alt="Nisha logo" className="h-7 w-auto shrink-0 sm:h-10 md:h-12" />
           </a>
           <ul
-            className="flex items-center gap-2 text-sm font-medium sm:gap-4 sm:text-base md:gap-10"
+            className="flex min-w-0 items-center justify-end gap-1 text-[12px] font-medium sm:gap-4 sm:text-base md:gap-10"
             style={{ color: "#111" }}
           >
-            <li><a href="#about" className="px-1.5 py-1 hover:opacity-70 sm:px-2">About</a></li>
+            <li><a href="#about" className="px-1 py-1 hover:opacity-70 sm:px-2">About</a></li>
             <li>
-              <Link to="/work" className="px-1.5 py-1 hover:opacity-70 sm:px-2">Work</Link>
+              <Link to="/work" className="px-1 py-1 hover:opacity-70 sm:px-2">Work</Link>
             </li>
             <li>
               <a
                 href="#contact"
-                className="rounded-full px-4 py-2 font-medium text-white transition-opacity hover:opacity-90 sm:px-6 sm:py-2.5"
+                className="rounded-full px-3 py-1.5 font-medium text-white transition-opacity hover:opacity-90 sm:px-6 sm:py-2.5"
                 style={{ backgroundColor: BLUE }}
               >
                 Contact
@@ -114,11 +114,11 @@ function Index() {
         {/* YELLOW QUOTE — hover ? to reveal "sense" */}
         <section
           aria-label="I design for the moment things start to make sense"
-          className="flex min-h-[320px] items-center justify-center rounded-3xl border px-6 py-16 md:min-h-[480px]"
+          className="flex min-h-[260px] items-center justify-center rounded-2xl border px-4 py-12 sm:rounded-3xl sm:px-6 sm:py-16 md:min-h-[480px]"
           style={{ backgroundColor: YELLOW, borderColor: BLUE }}
         >
           <p
-            className="font-sans font-bold leading-[1.15] tracking-tight text-3xl md:text-5xl lg:text-6xl text-left"
+            className="font-sans text-[clamp(1.75rem,8vw,3rem)] font-bold leading-[1.12] tracking-normal md:text-5xl lg:text-6xl text-left"
             style={{ color: BLUE }}
           >
             I design for the moment<br />
@@ -145,10 +145,10 @@ function Index() {
         {/* CONTACT */}
         <section
           id="contact"
-          className="rounded-3xl px-8 py-10 md:px-14 md:py-12 lg:px-16 lg:py-14"
+          className="rounded-2xl px-5 py-8 sm:rounded-3xl sm:px-8 sm:py-10 md:px-14 md:py-12 lg:px-16 lg:py-14"
           style={{ backgroundColor: BLUE }}
         >
-          <h2 className="font-sans text-5xl font-black leading-[0.9] tracking-tight text-white md:text-6xl lg:text-7xl">
+          <h2 className="font-sans text-[clamp(2.5rem,12vw,3.75rem)] font-black leading-[0.95] tracking-normal text-white md:text-6xl lg:text-7xl">
             LET'S WORK<br />
             <span style={{ color: YELLOW }}>TOGETHER!</span>
           </h2>
