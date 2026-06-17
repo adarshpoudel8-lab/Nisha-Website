@@ -453,7 +453,7 @@ function SelectWork() {
             Select Work
           </h2>
         </div>
-        <div className="flex w-full gap-4 px-6 py-10 md:gap-5 md:px-10 md:py-14" style={{ height: "min(62vh, 560px)" }}>
+        <div className="flex w-full flex-col gap-3 px-4 py-6 sm:px-6 sm:py-8 md:flex-row md:gap-5 md:px-10 md:py-14 md:h-[min(62vh,560px)]">
 
         {WORK_ITEMS.map((item, i) => {
           const isActive = active === i;
