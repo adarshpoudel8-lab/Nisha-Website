@@ -537,7 +537,9 @@ function SelectWork() {
             </button>
           );
         })}
+        </div>
       </div>
     </section>
+
   );
 }
