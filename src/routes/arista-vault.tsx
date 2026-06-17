@@ -137,25 +137,25 @@ function AristaVaultPage() {
 
         {/* Credits / Footer */}
         <section aria-label="Credits" className="w-full mt-6" style={{ backgroundColor: "#0060CE" }}>
-          <div className="max-w-[1400px] mx-auto px-8 md:px-16 pt-20 pb-0">
-            <h2 className="font-bold" style={{ color: "#FFE600", fontSize: "44px", lineHeight: 1, fontFamily: "'Manrope', sans-serif" }}>
+          <div className="max-w-[1400px] mx-auto px-5 sm:px-8 md:px-16 pt-12 md:pt-20 pb-0">
+            <h2 className="font-bold" style={{ color: "#FFE600", fontSize: "clamp(28px, 6vw, 44px)", lineHeight: 1, fontFamily: "'Manrope', sans-serif" }}>
               Credits
             </h2>
             <p
-              className="mt-10 max-w-[760px] font-normal"
-              style={{ color: "#ffffff", fontSize: "20px", lineHeight: 1.5, fontFamily: "'Manrope', sans-serif" }}
+              className="mt-6 md:mt-10 max-w-[760px] font-normal"
+              style={{ color: "#ffffff", fontSize: "clamp(15px, 3.6vw, 20px)", lineHeight: 1.5, fontFamily: "'Manrope', sans-serif" }}
             >
               For Arista Vault, I led the creative direction across social media, product photography, and visual branding. The work included designing Instagram campaigns, lifestyle and product shoots, and digital assets that positioned India's first smart luggage brand with a modern, confident identity. From conceptualising the Wallet Bot campaign to crafting image manipulations that merged tech with craft, every piece was built to tell a cohesive story of innovation and heritage.
             </p>
             <p
-              className="mt-12 font-bold tracking-wide"
-              style={{ color: "#FFE600", fontSize: "18px", letterSpacing: "0.05em", fontFamily: "'Manrope', sans-serif" }}
+              className="mt-8 md:mt-12 font-bold tracking-wide"
+              style={{ color: "#FFE600", fontSize: "clamp(14px, 2.5vw, 18px)", letterSpacing: "0.05em", fontFamily: "'Manrope', sans-serif" }}
             >
               VIEW ANOTHER PROJECT
             </p>
           </div>
 
-          <div className="max-w-[1400px] mx-auto px-8 md:px-16 mt-10 pb-20">
+          <div className="max-w-[1400px] mx-auto px-5 sm:px-8 md:px-16 mt-6 md:mt-10 pb-12 md:pb-20">
             {[
               { name: "Oichii-The Ramen Bar", to: "/work" },
               { name: "Ministry of Commerce and Industry", to: "/vanijya" },
@@ -164,8 +164,8 @@ function AristaVaultPage() {
               <Link
                 key={p.name}
                 to={p.to}
-                className="block border-t border-white/30 py-10 font-bold hover:opacity-80 transition-opacity"
-                style={{ color: "#ffffff", fontSize: "56px", lineHeight: 1.1, fontFamily: "'Manrope', sans-serif" }}
+                className="block border-t border-white/30 py-6 md:py-10 font-bold hover:opacity-80 transition-opacity"
+                style={{ color: "#ffffff", fontSize: "clamp(26px, 7vw, 56px)", lineHeight: 1.1, fontFamily: "'Manrope', sans-serif" }}
               >
                 {p.name}
               </Link>
