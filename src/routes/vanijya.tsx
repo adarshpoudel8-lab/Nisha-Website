@@ -13,6 +13,7 @@ import newsletterHeading from "@/assets/vanijya-newsletter-heading.png.asset.jso
 import newsletterMockup from "@/assets/vanijya-newsletter-mockup.png.asset.json";
 import newsletterSpread from "@/assets/vanijya-newsletter-spread.png.asset.json";
 import newsletterCoverContent from "@/assets/vanijya-newsletter-cover-content.png.asset.json";
+import bookHeading from "@/assets/vanijya-book-heading.png.asset.json";
 import socialJaipurDayOne from "@/assets/vanijya-social-jaipur-day-1.png.asset.json";
 import socialJaipurDayTwo from "@/assets/vanijya-social-jaipur-day-2.png.asset.json";
 import socialJaipurCulture from "@/assets/vanijya-social-jaipur-culture.png.asset.json";
@@ -183,6 +184,14 @@ function VanijyaPage() {
               className="block h-auto w-full rounded-[8px]"
             />
           </div>
+        </section>
+
+        <section className="w-full pt-8 md:pt-12">
+          <img
+            src={bookHeading.url}
+            alt="Book — 58-page, 9-year achievement booklet designed for the Department of Commerce showcasing milestones, statistical data and export metrics"
+            className="block h-auto w-full"
+          />
         </section>
 
       </div>
