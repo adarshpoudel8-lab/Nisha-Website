@@ -216,7 +216,7 @@ function HeroMorph() {
       ref={wrapperRef}
       id="top"
       aria-label="Portfolio"
-      style={{ height: "200vh" }}
+      style={{ height: "300vh" }}
       className="relative"
     >
       <div className="sticky top-4 md:top-6">
