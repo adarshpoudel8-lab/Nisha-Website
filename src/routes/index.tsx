@@ -250,16 +250,22 @@ function Index() {
           >
             I design for the moment<br />
             things start to make{" "}
-            <span className="group relative inline-block align-baseline cursor-default">
+            <span className="group relative inline-block cursor-default align-baseline">
+              {/* Invisible width-setter so container always fits "sense" */}
+              <span aria-hidden="true" className="opacity-0" style={{ color: BLUE }}>
+                sense
+              </span>
+              {/* Visible ? centered in the same footprint */}
               <span
                 aria-hidden="true"
-                className="inline-block transition-opacity duration-150 group-hover:opacity-0"
+                className="absolute inset-0 flex items-center justify-center transition-opacity duration-150 group-hover:opacity-0"
                 style={{ color: "#ffffff" }}
               >
                 ?
               </span>
+              {/* Visible sense on hover */}
               <span
-                className="pointer-events-none absolute left-0 top-0 whitespace-nowrap opacity-0 transition-opacity duration-150 group-hover:opacity-100"
+                className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-150 group-hover:opacity-100"
                 style={{ color: BLUE }}
               >
                 sense
