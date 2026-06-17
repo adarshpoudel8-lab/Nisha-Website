@@ -51,6 +51,17 @@ function VanijyaPage() {
             </li>
           </ul>
         </nav>
+
+        {/* HERO IMAGE */}
+        <section className="w-full">
+          <div className="overflow-hidden rounded-2xl bg-[#ededed]">
+            <img
+              src={heroImg.url}
+              alt="Vanijya newsletter — International Trade News, Edition 1"
+              className="block h-auto w-full"
+            />
+          </div>
+        </section>
       </div>
     </main>
   );
