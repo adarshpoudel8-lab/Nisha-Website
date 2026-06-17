@@ -406,7 +406,7 @@ function ProcessSection() {
         >
           <div
             ref={trackRef}
-            className="flex h-full items-center gap-16 px-12 will-change-transform md:gap-24 md:px-20"
+            className="flex h-full items-center gap-10 px-6 will-change-transform sm:gap-16 sm:px-12 md:gap-24 md:px-20"
             style={{
               width: "max-content",
               transform: `translate3d(${translateX}px, 0, 0)`,
