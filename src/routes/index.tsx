@@ -612,15 +612,14 @@ function ServicesAccordion() {
         {/* Left vertical "Services" */}
         <div
           className="flex shrink-0 items-center justify-center"
-          style={{ width: "clamp(100px, 18vw, 260px)", borderRight: "2px solid rgba(255,255,255,0.85)" }}
+          style={{ width: "clamp(72px, 18vw, 260px)", borderRight: "2px solid rgba(255,255,255,0.85)" }}
         >
           <span
-            className="whitespace-nowrap text-[clamp(3rem,7vw,7rem)]"
+            className="whitespace-nowrap text-[clamp(2.2rem,7vw,7rem)]"
             style={{
               color: "#ffffff",
               fontFamily: "'Manrope', 'Helvetica Neue', Arial, sans-serif",
               fontWeight: 800,
-              letterSpacing: "-0.03em",
               writingMode: "vertical-rl",
               transform: "rotate(180deg)",
               lineHeight: 1,
@@ -644,7 +643,7 @@ function ServicesAccordion() {
                 <button
                   type="button"
                   onClick={() => setOpen(isOpen ? null : i)}
-                  className="flex w-full items-baseline gap-3 md:gap-5 px-6 md:px-12 py-7 md:py-10 text-left"
+                  className="flex w-full items-start gap-2 px-4 py-6 text-left sm:gap-3 sm:px-6 md:gap-5 md:px-12 md:py-10"
                   aria-expanded={isOpen}
                   style={{
                     color: "#ffffff",
@@ -657,13 +656,14 @@ function ServicesAccordion() {
                     {s.n}
                   </span>
                   <span
-                    style={{ fontWeight: 800, letterSpacing: "-0.025em", lineHeight: 1, fontSize: "clamp(1.75rem, 3.4vw, 3rem)" }}
+                    className="min-w-0"
+                    style={{ fontWeight: 800, lineHeight: 1.05, fontSize: "clamp(1.28rem, 5.8vw, 3rem)" }}
                   >
                     {s.t}
                   </span>
                 </button>
                 {isOpen ? (
-                  <div className="px-6 md:px-12 pb-8 md:pb-10 -mt-2">
+                  <div className="px-4 pb-8 sm:px-6 md:px-12 md:pb-10 -mt-2">
                     <ul
                       className="max-w-lg"
                       style={{
