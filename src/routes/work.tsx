@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import oichiiLightbox from "@/assets/oichii-lightbox.png.asset.json";
 import oichiiIntro from "@/assets/oichii-intro.png.asset.json";
+import oichiiDetails from "@/assets/oichii-details.png.asset.json";
 
 
 import workOichii from "@/assets/oichii-menu.png.asset.json";
@@ -86,40 +87,12 @@ function WorkPage() {
         </section>
 
         {/* OICHII details — Challenge / Outcome / Delivered / Year */}
-        <section
-          aria-label="Oichii project details"
-          className="w-full py-8 md:py-12 grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-8 items-start"
-          style={{ color: "#0a0a0a" }}
-        >
-          <div className="md:col-span-3 self-start">
-            <h3 className="text-2xl font-bold mb-5">The Challenge</h3>
-            <p className="text-base leading-relaxed">
-              Creating a brand identity for Oichii that felt simple yet full of character. The goal was to capture the warmth and authenticity of a ramen bar while avoiding overused, cliché Japanese visuals. It needed to feel inviting, modern, and memorable across everything— from the logo to the in-store elements.
-            </p>
-          </div>
-          <div className="md:col-span-3 self-start">
-            <h3 className="text-2xl font-bold mb-5">The Outcome</h3>
-            <p className="text-base leading-relaxed">
-              A cohesive and distinctive brand system that brings Oichii to life. From a minimal yet expressive logo to playful, self-made illustrations, every element works together to create a warm and recognizable identity. The brand feels balanced—rooted in Japanese inspiration but interpreted in a fresh, contemporary way.
-            </p>
-          </div>
-          <div className="md:col-span-4 self-start">
-            <h3 className="text-2xl font-bold mb-5">Delivered</h3>
-            <ul className="text-base leading-relaxed space-y-1">
-              <li>Logo Design</li>
-              <li>Menu Design</li>
-              <li>Custom Illustrations</li>
-              <li>“Make Your Own Ramen” Pamphlet</li>
-              <li>Packaging Design</li>
-              <li>Japanese Hanging Flag</li>
-              <li>Loyalty Card</li>
-              <li>Canvas &amp; In-store Graphics</li>
-            </ul>
-          </div>
-          <div className="md:col-span-2 self-start">
-            <h3 className="text-2xl font-bold mb-5">Year</h3>
-            <p className="text-base leading-relaxed">2026</p>
-          </div>
+        <section aria-label="Oichii project details" className="w-full py-8 md:py-12">
+          <img
+            src={oichiiDetails.url}
+            alt="Oichii project details: The Challenge, The Outcome, Delivered, Year 2026"
+            className="block w-full h-auto"
+          />
         </section>
 
       </div>
