@@ -191,12 +191,13 @@ function HeroMorph() {
     };
   }, []);
 
-  // 0 -> 0.5 : morph card 1 into card 2 background/character
-  // 0.5 -> 1 : staggered button reveal
-  const morph = Math.min(1, p / 0.5);
   const ease = (x: number) => 1 - Math.pow(1 - x, 3);
-  const m = ease(morph);
 
+  // Phase 1 (0.00-0.30): morph card 1 into card 2 background/character/text
+  const morphRaw = Math.min(1, Math.max(0, p / 0.30));
+  const m = ease(morphRaw);
+
+  // Phase 2-5 (0.30-0.85): staggered button reveal, each gets 0.13 scroll window
   const buttons = [
     { label: "Menu", src: categoryMenu, left: "5.8%" },
     { label: "Brand Book", src: categoryBrand, left: "29.4%" },
@@ -205,8 +206,8 @@ function HeroMorph() {
   ];
 
   const btnProgress = (i: number) => {
-    const start = 0.5 + i * 0.11;
-    const end = start + 0.14;
+    const start = 0.30 + i * 0.13;
+    const end = start + 0.12;
     return ease(Math.min(1, Math.max(0, (p - start) / (end - start))));
   };
 
@@ -215,7 +216,7 @@ function HeroMorph() {
       ref={wrapperRef}
       id="top"
       aria-label="Portfolio"
-      style={{ height: "200vh" }}
+      style={{ height: "300vh" }}
       className="relative"
     >
       <div className="sticky top-4 md:top-6">
