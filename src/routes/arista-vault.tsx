@@ -105,7 +105,7 @@ function AristaVaultPage() {
             <div className="flex justify-center md:justify-end">
               <img
                 src={photographyBookImg.url}
-                alt="Arista Vault Photography book cover featuring black and white product photography on a beach"
+                alt="Arista Vault lifestyle product photography on a beach with models showcasing leather bags and briefcases"
                 className="w-full max-w-md object-contain shadow-2xl"
               />
             </div>
