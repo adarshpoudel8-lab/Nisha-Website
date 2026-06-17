@@ -80,14 +80,9 @@ function Index() {
 
 
 
-        {/* ABOUT — exact frame */}
-        <section id="about" aria-label="About Nisha" className="w-full">
-          <img
-            src={aboutFrame}
-            alt="Hi, I'm Nisha — About, Experience and Skills"
-            className="block w-full h-auto"
-          />
-        </section>
+        {/* ABOUT — rebuilt as HTML so the grey keyword can animate */}
+        <AboutSection />
+
 
 
 
