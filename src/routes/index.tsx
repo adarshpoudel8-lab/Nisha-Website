@@ -50,28 +50,28 @@ const INK = "#0a1f5c";
 
 function Index() {
   return (
-    <main className="min-h-screen bg-white px-4 py-4 md:px-8 md:py-6">
-      <div className="mx-auto flex max-w-[1400px] flex-col gap-6">
+    <main className="min-h-screen bg-white px-2 py-2 sm:px-4 sm:py-4 md:px-8 md:py-6">
+      <div className="mx-auto flex max-w-[1400px] flex-col gap-3 sm:gap-6">
         {/* NAV */}
         <nav
-          className="flex items-center justify-between rounded-full px-4 py-2.5 sm:px-6 sm:py-3 md:px-8"
+          className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-2 rounded-full px-3 py-2 sm:flex sm:justify-between sm:px-6 sm:py-3 md:px-8"
           style={{ backgroundColor: YELLOW }}
         >
-          <a href="#top" className="flex items-center" aria-label="Nisha — Home">
-            <img src={logo.url} alt="Nisha logo" className="h-8 w-auto sm:h-10 md:h-12" />
+          <a href="#top" className="flex min-w-0 items-center" aria-label="Nisha — Home">
+            <img src={logo.url} alt="Nisha logo" className="h-7 w-auto shrink-0 sm:h-10 md:h-12" />
           </a>
           <ul
-            className="flex items-center gap-2 text-sm font-medium sm:gap-4 sm:text-base md:gap-10"
+            className="flex min-w-0 items-center justify-end gap-1 text-[13px] font-medium sm:gap-4 sm:text-base md:gap-10"
             style={{ color: "#111" }}
           >
-            <li><a href="#about" className="px-1.5 py-1 hover:opacity-70 sm:px-2">About</a></li>
+            <li><a href="#about" className="px-1 py-1 hover:opacity-70 sm:px-2">About</a></li>
             <li>
-              <Link to="/work" className="px-1.5 py-1 hover:opacity-70 sm:px-2">Work</Link>
+              <Link to="/work" className="px-1 py-1 hover:opacity-70 sm:px-2">Work</Link>
             </li>
             <li>
               <a
                 href="#contact"
-                className="rounded-full px-4 py-2 font-medium text-white transition-opacity hover:opacity-90 sm:px-6 sm:py-2.5"
+                className="rounded-full px-3 py-1.5 font-medium text-white transition-opacity hover:opacity-90 sm:px-6 sm:py-2.5"
                 style={{ backgroundColor: BLUE }}
               >
                 Contact
@@ -114,11 +114,11 @@ function Index() {
         {/* YELLOW QUOTE — hover ? to reveal "sense" */}
         <section
           aria-label="I design for the moment things start to make sense"
-          className="flex min-h-[320px] items-center justify-center rounded-3xl border px-6 py-16 md:min-h-[480px]"
+          className="flex min-h-[260px] items-center justify-center rounded-2xl border px-4 py-12 sm:rounded-3xl sm:px-6 sm:py-16 md:min-h-[480px]"
           style={{ backgroundColor: YELLOW, borderColor: BLUE }}
         >
           <p
-            className="font-sans font-bold leading-[1.15] tracking-tight text-3xl md:text-5xl lg:text-6xl text-left"
+            className="font-sans text-[clamp(1.75rem,8vw,3rem)] font-bold leading-[1.12] tracking-normal md:text-5xl lg:text-6xl text-left"
             style={{ color: BLUE }}
           >
             I design for the moment<br />
@@ -145,10 +145,10 @@ function Index() {
         {/* CONTACT */}
         <section
           id="contact"
-          className="rounded-3xl px-8 py-10 md:px-14 md:py-12 lg:px-16 lg:py-14"
+          className="rounded-2xl px-5 py-8 sm:rounded-3xl sm:px-8 sm:py-10 md:px-14 md:py-12 lg:px-16 lg:py-14"
           style={{ backgroundColor: BLUE }}
         >
-          <h2 className="font-sans text-5xl font-black leading-[0.9] tracking-tight text-white md:text-6xl lg:text-7xl">
+          <h2 className="font-sans text-[clamp(2.5rem,12vw,3.75rem)] font-black leading-[0.95] tracking-normal text-white md:text-6xl lg:text-7xl">
             LET'S WORK<br />
             <span style={{ color: YELLOW }}>TOGETHER!</span>
           </h2>
@@ -219,9 +219,9 @@ function HeroMorph() {
       style={{ height: "300vh" }}
       className="relative"
     >
-      <div className="sticky top-4 md:top-6">
+      <div className="sticky top-2 sm:top-4 md:top-6">
         <div
-          className="relative overflow-hidden rounded-[28px] border-2 bg-white md:rounded-[44px]"
+          className="relative overflow-hidden rounded-[20px] border-2 bg-white sm:rounded-[28px] md:rounded-[44px]"
           style={{ borderColor: BLUE }}
         >
           <div className="relative w-full" style={{ aspectRatio: "1920 / 898" }}>
@@ -395,42 +395,61 @@ function ProcessSection() {
     <section
       ref={wrapperRef}
       aria-label="The process"
-      style={{ height: `calc(min(72vh, 560px) + ${extra}px)` }}
       className="relative"
     >
-      <div className="sticky top-0 flex items-start" style={{ height: "min(72vh, 560px)" }}>
+      <div className="rounded-2xl border-2 bg-white px-4 py-8 md:hidden" style={{ borderColor: BLUE }}>
+        <h2 className="text-4xl font-black leading-[0.9] tracking-normal" style={{ color: BLUE }}>
+          THE<br />PROCESS
+        </h2>
+        <div className="mt-6 space-y-6">
+          {PROCESS_STEPS.map((s) => (
+            <article key={s.n} className="border-t pt-5" style={{ borderColor: BLUE }}>
+              <p className="text-sm font-bold" style={{ color: BLUE }}>{s.n}</p>
+              <h3 className="mt-2 text-2xl font-black leading-[1.08] tracking-normal" style={{ color: BLUE }}>
+                {s.t}
+              </h3>
+              <p className="mt-3 text-[13px] font-semibold leading-[1.6]" style={{ color: BLUE }}>
+                {s.b}
+              </p>
+            </article>
+          ))}
+        </div>
+      </div>
+      <div className="relative hidden md:block" style={{ height: `calc(min(78vh, 600px) + ${extra}px)` }}>
+      <div className="sticky top-0 flex items-start" style={{ height: "min(78vh, 600px)" }}>
         <div
           ref={boxRef}
-          className="relative w-full overflow-hidden rounded-[44px] border-2 bg-white"
-          style={{ borderColor: BLUE, height: "min(72vh, 560px)" }}
+          className="relative w-full overflow-hidden rounded-[24px] border-2 bg-white sm:rounded-[44px]"
+          style={{ borderColor: BLUE, height: "min(78vh, 600px)" }}
         >
           <div
             ref={trackRef}
-            className="flex h-full items-center gap-10 px-6 will-change-transform sm:gap-16 sm:px-12 md:gap-24 md:px-20"
+            className="flex h-full items-center gap-8 px-4 will-change-transform sm:gap-16 sm:px-12 md:gap-24 md:px-20"
             style={{
               width: "max-content",
               transform: `translate3d(${translateX}px, 0, 0)`,
             }}
           >
             <h2
-              className="shrink-0 text-[14vw] font-black leading-[0.85] tracking-tight md:text-[8vw]"
+              className="shrink-0 text-[13vw] font-black leading-[0.9] tracking-normal md:text-[8vw]"
               style={{ color: BLUE }}
             >
               THE<br />PROCESS
             </h2>
             {PROCESS_STEPS.map((s) => (
-              <article key={s.n} className="shrink-0" style={{ width: "clamp(260px, 78vw, 360px)" }}>
-                <p className="text-base font-bold" style={{ color: BLUE }}>{s.n}</p>
-                <h3 className="mt-3 text-2xl font-black leading-[1.05] sm:text-3xl md:text-4xl" style={{ color: BLUE }}>
+              <article key={s.n} className="shrink-0" style={{ width: "clamp(250px, 76vw, 360px)" }}>
+                <p className="text-sm font-bold sm:text-base" style={{ color: BLUE }}>{s.n}</p>
+                <h3 className="mt-2 text-[clamp(1.35rem,6vw,2rem)] font-black leading-[1.08] tracking-normal sm:mt-3 md:text-4xl" style={{ color: BLUE }}>
                   {s.t}
                 </h3>
-                <p className="mt-5 text-[13px] font-semibold leading-relaxed" style={{ color: BLUE }}>
+                <p className="mt-4 text-[12px] font-semibold leading-[1.55] sm:mt-5 sm:text-[13px]" style={{ color: BLUE }}>
                   {s.b}
                 </p>
               </article>
             ))}
           </div>
         </div>
+      </div>
       </div>
     </section>
   );
@@ -448,12 +467,12 @@ function SelectWork() {
   return (
     <section id="work" aria-label="Select Work" className="w-full">
       <div className="overflow-hidden rounded-2xl border-2" style={{ borderColor: BLUE, backgroundColor: "#ffffff" }}>
-        <div className="flex items-center justify-center py-5 md:py-6" style={{ backgroundColor: BLUE }}>
-          <h2 className="text-3xl font-bold tracking-tight md:text-[44px]" style={{ color: "#ffffff", fontFamily: "'Inter', 'Helvetica Neue', Arial, sans-serif", fontWeight: 700, letterSpacing: "-0.01em" }}>
+        <div className="flex items-center justify-center py-4 md:py-6" style={{ backgroundColor: BLUE }}>
+          <h2 className="text-[clamp(1.75rem,8vw,2.75rem)] font-bold tracking-normal" style={{ color: "#ffffff", fontFamily: "'Inter', 'Helvetica Neue', Arial, sans-serif", fontWeight: 700 }}>
             Select Work
           </h2>
         </div>
-        <div className="flex w-full flex-col gap-3 px-4 py-6 sm:px-6 sm:py-8 md:flex-row md:gap-5 md:px-10 md:py-14 md:h-[min(62vh,560px)]">
+        <div className="flex w-full flex-col gap-3 px-3 py-5 sm:px-6 sm:py-8 md:flex-row md:gap-5 md:px-10 md:py-14 md:h-[min(62vh,560px)]">
 
         {WORK_ITEMS.map((item, i) => {
           const isActive = active === i;
@@ -465,14 +484,14 @@ function SelectWork() {
               onFocus={() => setActive(i)}
               onClick={() => setActive(i)}
               aria-label={`${item.n} ${item.name}`}
-              className="group relative overflow-hidden rounded-3xl border-2 transition-[flex-grow,border-radius,min-height] duration-700 ease-[cubic-bezier(0.65,0,0.35,1)] focus:outline-none md:rounded-full"
+              className="group relative overflow-hidden rounded-2xl border-2 transition-[flex-grow,border-radius,min-height] duration-700 ease-[cubic-bezier(0.65,0,0.35,1)] focus:outline-none sm:rounded-3xl md:rounded-full"
               style={{
                 borderColor: BLUE,
                 flexGrow: isActive ? 6 : 1,
                 flexBasis: 0,
-                borderRadius: isActive ? 32 : undefined,
+                borderRadius: isActive ? 24 : undefined,
                 backgroundColor: isActive ? item.bg : "#ffffff",
-                minHeight: isActive ? 260 : 72,
+                minHeight: isActive ? 230 : 66,
               }}
             >
               {/* Image background — only where the artwork already belongs */}
@@ -498,8 +517,8 @@ function SelectWork() {
                 className="absolute inset-0 flex flex-col items-center justify-center px-3 text-center transition-opacity duration-500"
                 style={{ opacity: isActive ? 0 : 1, color: BLUE, pointerEvents: isActive ? "none" : "auto", fontFamily: "'Inter', 'Helvetica Neue', Arial, sans-serif" }}
               >
-                <span style={{ fontSize: "clamp(2rem, 3.4vw, 2.75rem)", fontWeight: 700, letterSpacing: "-0.01em", lineHeight: 1 }}>{item.n}</span>
-                <span className="mt-5 whitespace-pre-line" style={{ fontSize: "clamp(0.8rem, 0.95vw, 0.95rem)", fontWeight: 700, lineHeight: 1.25, letterSpacing: "0.005em" }}>
+                <span style={{ fontSize: "clamp(1.55rem, 7vw, 2.75rem)", fontWeight: 700, lineHeight: 1 }}>{item.n}</span>
+                <span className="mt-3 whitespace-pre-line sm:mt-5" style={{ fontSize: "clamp(0.82rem, 3.4vw, 0.95rem)", fontWeight: 700, lineHeight: 1.25 }}>
                   {item.desc}
                 </span>
               </div>
@@ -524,13 +543,13 @@ function SelectWork() {
                     {item.n}
                   </span>
                   <span
-                    className="mt-3 font-black"
+                    className="mt-2 font-black sm:mt-3"
                     style={{
                       color: "#FFEF28",
-                      fontSize: "clamp(1.5rem, 3.2vw, 2.25rem)",
+                      fontSize: "clamp(1.25rem, 7vw, 2.25rem)",
                       fontFamily: "'Inter', 'Helvetica Neue', Arial, sans-serif",
                       fontWeight: 900,
-                      letterSpacing: "0.02em",
+                      lineHeight: 1.05,
                     }}
                   >
                     {item.name}
@@ -612,15 +631,14 @@ function ServicesAccordion() {
         {/* Left vertical "Services" */}
         <div
           className="flex shrink-0 items-center justify-center"
-          style={{ width: "clamp(100px, 18vw, 260px)", borderRight: "2px solid rgba(255,255,255,0.85)" }}
+          style={{ width: "clamp(72px, 18vw, 260px)", borderRight: "2px solid rgba(255,255,255,0.85)" }}
         >
           <span
-            className="whitespace-nowrap text-[clamp(3rem,7vw,7rem)]"
+            className="whitespace-nowrap text-[clamp(2.2rem,7vw,7rem)]"
             style={{
               color: "#ffffff",
               fontFamily: "'Manrope', 'Helvetica Neue', Arial, sans-serif",
               fontWeight: 800,
-              letterSpacing: "-0.03em",
               writingMode: "vertical-rl",
               transform: "rotate(180deg)",
               lineHeight: 1,
@@ -644,7 +662,7 @@ function ServicesAccordion() {
                 <button
                   type="button"
                   onClick={() => setOpen(isOpen ? null : i)}
-                  className="flex w-full items-baseline gap-3 md:gap-5 px-6 md:px-12 py-7 md:py-10 text-left"
+                  className="flex w-full items-start gap-2 px-4 py-6 text-left sm:gap-3 sm:px-6 md:gap-5 md:px-12 md:py-10"
                   aria-expanded={isOpen}
                   style={{
                     color: "#ffffff",
@@ -657,13 +675,14 @@ function ServicesAccordion() {
                     {s.n}
                   </span>
                   <span
-                    style={{ fontWeight: 800, letterSpacing: "-0.025em", lineHeight: 1, fontSize: "clamp(1.75rem, 3.4vw, 3rem)" }}
+                    className="min-w-0"
+                    style={{ fontWeight: 800, lineHeight: 1.05, fontSize: "clamp(1.28rem, 5.8vw, 3rem)" }}
                   >
                     {s.t}
                   </span>
                 </button>
                 {isOpen ? (
-                  <div className="px-6 md:px-12 pb-8 md:pb-10 -mt-2">
+                  <div className="px-4 pb-8 sm:px-6 md:px-12 md:pb-10 -mt-2">
                     <ul
                       className="max-w-lg"
                       style={{
