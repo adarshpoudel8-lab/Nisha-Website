@@ -413,15 +413,15 @@ function ProcessSection() {
             }}
           >
             <h2
-              className="shrink-0 text-[12vw] font-black leading-[0.85] tracking-tight md:text-[8vw]"
+              className="shrink-0 text-[14vw] font-black leading-[0.85] tracking-tight md:text-[8vw]"
               style={{ color: BLUE }}
             >
               THE<br />PROCESS
             </h2>
             {PROCESS_STEPS.map((s) => (
-              <article key={s.n} className="shrink-0" style={{ width: "min(360px, 26vw)" }}>
+              <article key={s.n} className="shrink-0" style={{ width: "clamp(260px, 78vw, 360px)" }}>
                 <p className="text-base font-bold" style={{ color: BLUE }}>{s.n}</p>
-                <h3 className="mt-3 text-3xl font-black leading-[1.05] md:text-4xl" style={{ color: BLUE }}>
+                <h3 className="mt-3 text-2xl font-black leading-[1.05] sm:text-3xl md:text-4xl" style={{ color: BLUE }}>
                   {s.t}
                 </h3>
                 <p className="mt-5 text-[13px] font-semibold leading-relaxed" style={{ color: BLUE }}>
