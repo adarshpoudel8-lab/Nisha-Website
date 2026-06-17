@@ -96,6 +96,15 @@ function WorkPage() {
           />
         </section>
 
+        {/* OICHII logo sketches */}
+        <section aria-label="Oichii logo sketches" className="w-full">
+          <img
+            src={oichiiSketches.url}
+            alt="OICHII logo exploration sketches on craft paper"
+            className="block w-full h-auto"
+          />
+        </section>
+
       </div>
     </main>
 
