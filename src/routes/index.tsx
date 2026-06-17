@@ -15,8 +15,8 @@ import aboutFrame from "@/assets/about-frame-local.png";
 import selectWorkFrame from "@/assets/select-work-frame.svg";
 import workOichii from "@/assets/work-oichii.png.asset.json";
 import workVanijya from "@/assets/work-vanijya.svg.asset.json";
-import workArista from "@/assets/work-arista.svg.asset.json";
-import workMaavatar from "@/assets/work-maavatar.svg.asset.json";
+import workArista from "@/assets/work-arista-clean.svg.asset.json";
+import workMaavatar from "@/assets/work-maavatar-clean.svg.asset.json";
 import servicesFrame from "@/assets/services-frame.svg";
 
 
@@ -438,8 +438,8 @@ function ProcessSection() {
 const WORK_ITEMS = [
   { n: "01", name: "OICHII", desc: "Brand  & Visual\nExperience Design", img: workOichii.url, hasBakedText: true, bg: "#3a1a14" },
   { n: "02", name: "VANIJYA", desc: "Editorial &\nMarketing Design", img: workVanijya.url, hasBakedText: false, bg: "#1e3a5f" },
-  { n: "03", name: "ARISTA VAULT", desc: "Social Media &\nCommunication Design", img: workArista.url, hasBakedText: true, bg: "#0f2a4a" },
-  { n: "04", name: "MAAVATAR", desc: "Brand, Marketing &\nVisual Design", img: workMaavatar.url, hasBakedText: true, bg: "#0a1530" },
+  { n: "03", name: "ARISTA VAULT", desc: "Social Media &\nCommunication Design", img: workArista.url, hasBakedText: false, bg: "#0f2a4a" },
+  { n: "04", name: "MAAVATAR", desc: "Brand, Marketing &\nVisual Design", img: workMaavatar.url, hasBakedText: false, bg: "#0a1530" },
 ];
 
 function SelectWork() {
