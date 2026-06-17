@@ -39,7 +39,7 @@ function AristaVaultPage() {
             <img src={logo.url} alt="Nisha logo" className="h-7 w-auto shrink-0 sm:h-10 md:h-12" />
           </Link>
           <ul
-            className="flex min-w-0 items-center justify-end gap-1 text-[12px] font-medium sm:gap-4 sm:text-base md:gap-10"
+            className="flex min-w-0 items-center justify-end gap-1 text-[13px] font-medium sm:gap-4 sm:text-base md:gap-10"
             style={{ color: "#111" }}
           >
             <li>
