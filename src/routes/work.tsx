@@ -265,14 +265,14 @@ function WorkPage() {
       </div>
 
       {/* Credits section */}
-      <section aria-label="Credits" className="w-full mt-10 md:mt-16" style={{ backgroundColor: "#0060CE" }}>
-        <div className="max-w-[1400px] mx-auto px-5 sm:px-8 md:px-16 pt-12 md:pt-20 pb-0">
-          <h2 className="font-bold" style={{ color: "#FFE600", fontSize: "clamp(28px, 6vw, 44px)", lineHeight: 1, fontFamily: "'Manrope', sans-serif" }}>
+      <section aria-label="Credits" className="w-full mt-6 md:mt-16" style={{ backgroundColor: "#0060CE" }}>
+        <div className="max-w-[1400px] mx-auto px-4 sm:px-8 md:px-16 pt-10 md:pt-20 pb-0">
+          <h2 className="font-bold" style={{ color: "#FFE600", fontSize: "clamp(26px, 7vw, 44px)", lineHeight: 1, fontFamily: "'Manrope', sans-serif" }}>
             Credits
           </h2>
           <p
             className="mt-6 md:mt-10 max-w-[760px] font-normal"
-            style={{ color: "#ffffff", fontSize: "clamp(15px, 3.6vw, 20px)", lineHeight: 1.5, fontFamily: "'Manrope', sans-serif" }}
+            style={{ color: "#ffffff", fontSize: "clamp(14px, 3.7vw, 20px)", lineHeight: 1.55, fontFamily: "'Manrope', sans-serif" }}
           >
             For Oichii The Ramen Bar, I kept chasing one thought how simple can this get while still feeling like ramen. I explored chopsticks, noodle lines, and different type styles, repeating the same idea in multiple ways to see what actually sticks. Most of these were part of the process, not the answer. Each version helped me remove the extra and get closer to something that felt natural. The final one worked because it felt effortless, clear, balanced, and still rooted in the idea without trying too hard.
           </p>
@@ -284,7 +284,7 @@ function WorkPage() {
           </p>
         </div>
 
-        <div className="max-w-[1400px] mx-auto px-5 sm:px-8 md:px-16 mt-6 md:mt-10 pb-12 md:pb-20">
+        <div className="max-w-[1400px] mx-auto px-4 sm:px-8 md:px-16 mt-6 md:mt-10 pb-10 md:pb-20">
           {[
             { name: "Ministry of Commerce and Industry", to: "/vanijya" },
             { name: "Arista Vault", to: "/arista-vault" },
@@ -293,8 +293,8 @@ function WorkPage() {
             <Link
               key={p.name}
               to={p.to}
-              className="block border-t border-white/30 py-6 md:py-10 font-bold hover:opacity-80 transition-opacity"
-              style={{ color: "#ffffff", fontSize: "clamp(26px, 7vw, 56px)", lineHeight: 1.1, fontFamily: "'Manrope', sans-serif" }}
+              className="block overflow-wrap-anywhere border-t border-white/30 py-5 font-bold transition-opacity hover:opacity-80 md:py-10"
+              style={{ color: "#ffffff", fontSize: "clamp(23px, 6.2vw, 56px)", lineHeight: 1.12, fontFamily: "'Manrope', sans-serif", overflowWrap: "anywhere" }}
             >
               {p.name}
             </Link>
