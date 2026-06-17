@@ -1,7 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import logo from "@/assets/nisha-logo.png.asset.json";
 import heroImg from "@/assets/arista-hero.png.asset.json";
-import section2 from "@/assets/arista-section2.png.asset.json";
 
 const BLUE = "#1352ec";
 const YELLOW = "#ffe600";
@@ -58,15 +57,6 @@ function AristaVaultPage() {
           <img
             src={heroImg.url}
             alt="Arista Vault — leather wallet on Arduino board surrounded by electronic components"
-            className="w-full rounded-2xl object-cover"
-          />
-        </section>
-
-        {/* SECTION 2 */}
-        <section aria-label="Arista Vault section 2" className="w-full">
-          <img
-            src={section2.url}
-            alt="Arista Vault design showcase"
             className="w-full rounded-2xl object-cover"
           />
         </section>
