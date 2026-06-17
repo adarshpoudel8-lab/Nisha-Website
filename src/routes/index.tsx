@@ -101,7 +101,7 @@ function Index() {
         <ProcessSection />
 
 
-        {/* SERVICES — accordion */}
+        {/* SERVICES — accordion with original frame layout */}
         <ServicesAccordion />
 
 
@@ -595,68 +595,96 @@ const SERVICES: { n: string; t: string; items: string[] }[] = [
 ];
 
 function ServicesAccordion() {
-  const [open, setOpen] = useState<number | null>(0);
+  const [open, setOpen] = useState<number | null>(null);
   return (
     <section id="services" aria-label="Services" className="w-full">
-      <div className="overflow-hidden rounded-2xl" style={{ backgroundColor: BLUE }}>
-        {SERVICES.map((s, i) => {
-          const isOpen = open === i;
-          return (
-            <div
-              key={s.n}
-              className={i > 0 ? "border-t" : ""}
-              style={{ borderColor: "rgba(255,255,255,0.85)" }}
-            >
-              <button
-                type="button"
-                onClick={() => setOpen(isOpen ? null : i)}
-                className="flex w-full items-baseline gap-3 md:gap-4 px-6 md:px-10 py-7 md:py-9 text-left"
-                aria-expanded={isOpen}
+      <div
+        className="flex w-full overflow-hidden rounded-2xl"
+        style={{ backgroundColor: BLUE }}
+      >
+        {/* Left vertical "Services" */}
+        <div
+          className="flex shrink-0 items-center justify-center"
+          style={{ width: "clamp(100px, 18vw, 260px)", borderRight: "2px solid rgba(255,255,255,0.85)" }}
+        >
+          <span
+            className="whitespace-nowrap text-[clamp(3rem,7vw,7rem)]"
+            style={{
+              color: "#ffffff",
+              fontFamily: "'Inter', 'Helvetica Neue', Arial, sans-serif",
+              fontWeight: 700,
+              letterSpacing: "-0.02em",
+              writingMode: "vertical-rl",
+              transform: "rotate(180deg)",
+              lineHeight: 1,
+            }}
+          >
+            Services
+          </span>
+        </div>
+
+        {/* Right rows */}
+        <div className="flex-1">
+          {SERVICES.map((s, i) => {
+            const isOpen = open === i;
+            return (
+              <div
+                key={s.n}
                 style={{
-                  color: "#ffffff",
-                  fontFamily: "'Inter', 'Helvetica Neue', Arial, sans-serif",
+                  borderBottom: i < SERVICES.length - 1 ? "2px solid rgba(255,255,255,0.85)" : "none",
                 }}
               >
-                <span
-                  className="text-xl md:text-2xl"
-                  style={{ fontWeight: 500, opacity: 0.95 }}
+                <button
+                  type="button"
+                  onClick={() => setOpen(isOpen ? null : i)}
+                  className="flex w-full items-baseline gap-3 md:gap-5 px-6 md:px-12 py-7 md:py-10 text-left"
+                  aria-expanded={isOpen}
+                  style={{
+                    color: "#ffffff",
+                    fontFamily: "'Inter', 'Helvetica Neue', Arial, sans-serif",
+                  }}
                 >
-                  {s.n}
-                </span>
-                <span
-                  className="text-3xl md:text-5xl"
-                  style={{ fontWeight: 700, letterSpacing: "-0.02em", lineHeight: 1 }}
-                >
-                  {s.t}
-                </span>
-              </button>
-              {isOpen ? (
-                <div className="px-6 md:px-10 pb-8 md:pb-10 -mt-2">
-                  <ul
-                    className="max-w-md"
-                    style={{
-                      color: "#ffffff",
-                      fontFamily: "'Inter', 'Helvetica Neue', Arial, sans-serif",
-                    }}
+                  <span
+                    className="text-xl md:text-3xl"
+                    style={{ fontWeight: 500, opacity: 0.95 }}
                   >
-                    {s.items.map((item, idx) => (
-                      <li
-                        key={idx}
-                        className="py-2.5 text-sm md:text-base"
-                        style={{
-                          fontWeight: 500,
-                          borderBottom: "1px solid rgba(255,255,255,0.35)",
-                        }}
-                      >
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ) : null}
-            </div>
-          );
-        })}
+                    {s.n}
+                  </span>
+                  <span
+                    className="text-3xl md:text-[3.5rem] lg:text-[4.25rem]"
+                    style={{ fontWeight: 700, letterSpacing: "-0.02em", lineHeight: 1 }}
+                  >
+                    {s.t}
+                  </span>
+                </button>
+                {isOpen ? (
+                  <div className="px-6 md:px-12 pb-8 md:pb-10 -mt-2">
+                    <ul
+                      className="max-w-lg"
+                      style={{
+                        color: "#ffffff",
+                        fontFamily: "'Inter', 'Helvetica Neue', Arial, sans-serif",
+                      }}
+                    >
+                      {s.items.map((item, idx) => (
+                        <li
+                          key={idx}
+                          className="py-2.5 text-sm md:text-base"
+                          style={{
+                            fontWeight: 500,
+                            borderBottom: "1px solid rgba(255,255,255,0.35)",
+                          }}
+                        >
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : null}
+              </div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
