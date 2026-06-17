@@ -434,9 +434,9 @@ function ProcessSection() {
 
 const WORK_ITEMS = [
   { n: "01", name: "OICHII", desc: "Brand  & Visual\nExperience Design", img: workOichii.url, bg: "#3a1a14" },
-  { n: "02", name: "VANIJYA", desc: "Editorial &\nMarketing Design", img: workOichii.url, bg: "#1e3a5f" },
-  { n: "03", name: "ARISTA VAULT", desc: "Social Media &\nCommunication Design", img: workOichii.url, bg: "#0f2a4a" },
-  { n: "04", name: "MAAVATAR", desc: "Brand, Marketing &\nVisual Design", img: workOichii.url, bg: "#0a1530" },
+  { n: "02", name: "VANIJYA", desc: "Editorial &\nMarketing Design", bg: "#1e3a5f" },
+  { n: "03", name: "ARISTA VAULT", desc: "Social Media &\nCommunication Design", bg: "#0f2a4a" },
+  { n: "04", name: "MAAVATAR", desc: "Brand, Marketing &\nVisual Design", bg: "#0a1530" },
 ];
 
 function SelectWork() {
@@ -471,13 +471,15 @@ function SelectWork() {
                 backgroundColor: isActive ? item.bg : "#ffffff",
               }}
             >
-              {/* Image background — fades in/out */}
-              <img
-                src={item.img}
-                alt=""
-                className="absolute inset-0 h-full w-full object-cover transition-opacity duration-500"
-                style={{ opacity: isActive ? 1 : 0 }}
-              />
+              {/* Image background — only where the artwork already belongs */}
+              {item.img ? (
+                <img
+                  src={item.img}
+                  alt=""
+                  className="absolute inset-0 h-full w-full object-cover transition-opacity duration-500"
+                  style={{ opacity: isActive ? 1 : 0 }}
+                />
+              ) : null}
               <div
                 className="absolute inset-0 transition-opacity duration-500"
                 style={{
@@ -498,18 +500,20 @@ function SelectWork() {
                 </span>
               </div>
 
-              {/* Active content (image card) — hidden when inactive */}
-              <div
-                className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center transition-opacity duration-500"
-                style={{ opacity: isActive ? 1 : 0, pointerEvents: isActive ? "auto" : "none" }}
-              >
-                <span
-                  className="text-2xl font-black tracking-wide md:text-3xl lg:text-4xl"
-                  style={{ color: YELLOW }}
+              {/* Active content — don't duplicate text baked into supplied artwork */}
+              {!item.img ? (
+                <div
+                  className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center transition-opacity duration-500"
+                  style={{ opacity: isActive ? 1 : 0, pointerEvents: isActive ? "auto" : "none" }}
                 >
-                  {item.name}
-                </span>
-              </div>
+                  <span className="text-7xl font-black leading-none md:text-8xl" style={{ color: "rgba(255,255,255,0.84)" }}>
+                    {item.n}
+                  </span>
+                  <span className="mt-3 text-3xl font-black tracking-wide md:text-4xl lg:text-5xl" style={{ color: YELLOW }}>
+                    {item.name}
+                  </span>
+                </div>
+              ) : null}
             </button>
           );
         })}
