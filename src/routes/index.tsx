@@ -511,13 +511,25 @@ function SelectWork() {
                 >
                   <span
                     className="font-black leading-none"
-                    style={{ color: "#ffffff", fontSize: "clamp(2.5rem, 6vw, 4.5rem)", fontFamily: "'Inter', 'Helvetica Neue', Arial, sans-serif", letterSpacing: "-0.02em" }}
+                    style={{
+                      color: "#ffffff",
+                      fontSize: "clamp(2rem, 4.5vw, 3.25rem)",
+                      fontFamily: "'Inter', 'Helvetica Neue', Arial, sans-serif",
+                      fontWeight: 900,
+                      letterSpacing: "0.01em",
+                    }}
                   >
                     {item.n}
                   </span>
                   <span
                     className="mt-3 font-black"
-                    style={{ color: "#FFEF28", fontSize: "clamp(1.75rem, 4vw, 3rem)", fontFamily: "'Inter', 'Helvetica Neue', Arial, sans-serif", letterSpacing: "0.02em" }}
+                    style={{
+                      color: "#FFEF28",
+                      fontSize: "clamp(1.5rem, 3.2vw, 2.25rem)",
+                      fontFamily: "'Inter', 'Helvetica Neue', Arial, sans-serif",
+                      fontWeight: 900,
+                      letterSpacing: "0.02em",
+                    }}
                   >
                     {item.name}
                   </span>
