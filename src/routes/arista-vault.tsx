@@ -3,6 +3,7 @@ import logo from "@/assets/nisha-logo.png.asset.json";
 import heroImg from "@/assets/arista-hero.png.asset.json";
 import walletBotImg from "@/assets/arista-wallet-bot.png.asset.json";
 import detailsImg from "@/assets/arista-details.png.asset.json";
+import socialImg from "@/assets/arista-social-media.png.asset.json";
 
 const BLUE = "#1352ec";
 const YELLOW = "#ffe600";
@@ -78,6 +79,15 @@ function AristaVaultPage() {
             src={detailsImg.url}
             alt="The Challenge, The Outcome, Delivered, Year — 2021"
             className="w-full object-contain"
+          />
+        </section>
+
+        {/* SOCIAL MEDIA */}
+        <section aria-label="Social Media" className="w-full">
+          <img
+            src={socialImg.url}
+            alt="Social Media — Instagram profile @aristavault: 54 posts, 20.1k followers, India's first smart luggage brand, as seen on Shark Tank India, with a 3x3 feed grid of product photography"
+            className="w-full rounded-2xl object-cover"
           />
         </section>
       </div>
