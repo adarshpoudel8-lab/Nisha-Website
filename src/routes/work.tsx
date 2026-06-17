@@ -165,6 +165,15 @@ function WorkPage() {
           />
         </section>
 
+        {/* OICHII pamphlet heading + description */}
+        <section aria-label="Oichii pamphlet intro" className="w-full py-8 md:py-12">
+          <img
+            src={oichiiPamphletHeading.url}
+            alt="Pamphlet — This pamphlet was designed to make the process of customising ramen feel simple and enjoyable."
+            className="block w-full h-auto"
+          />
+        </section>
+
       </div>
     </main>
 
