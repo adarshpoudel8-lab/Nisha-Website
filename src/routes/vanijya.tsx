@@ -245,26 +245,26 @@ function VanijyaPage() {
         </section>
 
         {/* Credits section */}
-        <section aria-label="Credits" className="w-full mt-16" style={{ backgroundColor: "#0060CE" }}>
-          <div className="max-w-[1400px] mx-auto px-8 md:px-16 pt-20 pb-0">
-            <h2 className="font-bold" style={{ color: "#FFE600", fontSize: "44px", lineHeight: 1, fontFamily: "'Manrope', sans-serif" }}>
+        <section aria-label="Credits" className="w-full mt-10 md:mt-16" style={{ backgroundColor: "#0060CE" }}>
+          <div className="max-w-[1400px] mx-auto px-5 sm:px-8 md:px-16 pt-12 md:pt-20 pb-0">
+            <h2 className="font-bold" style={{ color: "#FFE600", fontSize: "clamp(28px, 6vw, 44px)", lineHeight: 1, fontFamily: "'Manrope', sans-serif" }}>
               Credits
             </h2>
             <p
-              className="mt-10 max-w-[760px] font-normal"
-              style={{ color: "#ffffff", fontSize: "20px", lineHeight: 1.5, fontFamily: "'Manrope', sans-serif" }}
+              className="mt-6 md:mt-10 max-w-[760px] font-normal"
+              style={{ color: "#ffffff", fontSize: "clamp(15px, 3.6vw, 20px)", lineHeight: 1.5, fontFamily: "'Manrope', sans-serif" }}
             >
               For Vanijya, I designed editorial and marketing materials for the Ministry of Commerce and Industry. The work included a weekly international trade newsletter, a 58-page achievements booklet, a 2024 wall calendar, and social media creatives for the G20 Trade and Investment Ministerial Meeting in Jaipur. Each piece was crafted to communicate complex trade information with clarity, while maintaining a consistent visual language that reflected the dignity and scale of the Government of India.
             </p>
             <p
-              className="mt-12 font-bold tracking-wide"
-              style={{ color: "#FFE600", fontSize: "18px", letterSpacing: "0.05em", fontFamily: "'Manrope', sans-serif" }}
+              className="mt-8 md:mt-12 font-bold tracking-wide"
+              style={{ color: "#FFE600", fontSize: "clamp(14px, 2.5vw, 18px)", letterSpacing: "0.05em", fontFamily: "'Manrope', sans-serif" }}
             >
               VIEW ANOTHER PROJECT
             </p>
           </div>
 
-          <div className="max-w-[1400px] mx-auto px-8 md:px-16 mt-10 pb-20">
+          <div className="max-w-[1400px] mx-auto px-5 sm:px-8 md:px-16 mt-6 md:mt-10 pb-12 md:pb-20">
             {[
               { name: "Oichii-The Ramen Bar\n", to: "/work" },
               { name: "Arista Vault", to: "/work" },
@@ -273,8 +273,8 @@ function VanijyaPage() {
               <Link
                 key={p.name}
                 to={p.to}
-                className="block border-t border-white/30 py-10 font-bold hover:opacity-80 transition-opacity"
-                style={{ color: "#ffffff", fontSize: "56px", lineHeight: 1.1, fontFamily: "'Manrope', sans-serif" }}
+                className="block border-t border-white/30 py-6 md:py-10 font-bold hover:opacity-80 transition-opacity"
+                style={{ color: "#ffffff", fontSize: "clamp(26px, 7vw, 56px)", lineHeight: 1.1, fontFamily: "'Manrope', sans-serif" }}
               >
                 {p.name}
               </Link>
