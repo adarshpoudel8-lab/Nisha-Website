@@ -3,6 +3,7 @@ import oichiiLightbox from "@/assets/oichii-lightbox.png.asset.json";
 import oichiiIntro from "@/assets/oichii-intro.png.asset.json";
 import oichiiDetails from "@/assets/oichii-details.png.asset.json";
 import oichiiSketches from "@/assets/oichii-sketches.png.asset.json";
+import oichiiLogoBanner from "@/assets/oichii-logo-banner.png.asset.json";
 
 
 import workOichii from "@/assets/oichii-menu.png.asset.json";
@@ -122,6 +123,15 @@ function WorkPage() {
               />
             ))}
           </div>
+        </section>
+
+        {/* OICHII logo banner */}
+        <section aria-label="Oichii logo banner" className="w-full">
+          <img
+            src={oichiiLogoBanner.url}
+            alt="OICHII — The Ramen Bar logo banner"
+            className="block w-full h-auto"
+          />
         </section>
 
       </div>
