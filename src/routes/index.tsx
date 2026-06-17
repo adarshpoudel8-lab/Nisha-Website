@@ -61,7 +61,7 @@ function Index() {
             <img src={logo.url} alt="Nisha logo" className="h-7 w-auto shrink-0 sm:h-10 md:h-12" />
           </a>
           <ul
-            className="flex min-w-0 items-center justify-end gap-1 text-[12px] font-medium sm:gap-4 sm:text-base md:gap-10"
+            className="flex min-w-0 items-center justify-end gap-1 text-[13px] font-medium sm:gap-4 sm:text-base md:gap-10"
             style={{ color: "#111" }}
           >
             <li><a href="#about" className="px-1 py-1 hover:opacity-70 sm:px-2">About</a></li>
@@ -395,9 +395,27 @@ function ProcessSection() {
     <section
       ref={wrapperRef}
       aria-label="The process"
-      style={{ height: `calc(min(78vh, 600px) + ${extra}px)` }}
       className="relative"
     >
+      <div className="rounded-2xl border-2 bg-white px-4 py-8 md:hidden" style={{ borderColor: BLUE }}>
+        <h2 className="text-4xl font-black leading-[0.9] tracking-normal" style={{ color: BLUE }}>
+          THE<br />PROCESS
+        </h2>
+        <div className="mt-6 space-y-6">
+          {PROCESS_STEPS.map((s) => (
+            <article key={s.n} className="border-t pt-5" style={{ borderColor: BLUE }}>
+              <p className="text-sm font-bold" style={{ color: BLUE }}>{s.n}</p>
+              <h3 className="mt-2 text-2xl font-black leading-[1.08] tracking-normal" style={{ color: BLUE }}>
+                {s.t}
+              </h3>
+              <p className="mt-3 text-[13px] font-semibold leading-[1.6]" style={{ color: BLUE }}>
+                {s.b}
+              </p>
+            </article>
+          ))}
+        </div>
+      </div>
+      <div className="relative hidden md:block" style={{ height: `calc(min(78vh, 600px) + ${extra}px)` }}>
       <div className="sticky top-0 flex items-start" style={{ height: "min(78vh, 600px)" }}>
         <div
           ref={boxRef}
@@ -431,6 +449,7 @@ function ProcessSection() {
             ))}
           </div>
         </div>
+      </div>
       </div>
     </section>
   );
@@ -499,7 +518,7 @@ function SelectWork() {
                 style={{ opacity: isActive ? 0 : 1, color: BLUE, pointerEvents: isActive ? "none" : "auto", fontFamily: "'Inter', 'Helvetica Neue', Arial, sans-serif" }}
               >
                 <span style={{ fontSize: "clamp(1.55rem, 7vw, 2.75rem)", fontWeight: 700, lineHeight: 1 }}>{item.n}</span>
-                <span className="mt-3 whitespace-pre-line sm:mt-5" style={{ fontSize: "clamp(0.72rem, 3vw, 0.95rem)", fontWeight: 700, lineHeight: 1.25 }}>
+                <span className="mt-3 whitespace-pre-line sm:mt-5" style={{ fontSize: "clamp(0.82rem, 3.4vw, 0.95rem)", fontWeight: 700, lineHeight: 1.25 }}>
                   {item.desc}
                 </span>
               </div>
