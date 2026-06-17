@@ -67,73 +67,8 @@ function WorkPage() {
         </div>
       </div>
 
-      {/* PAGE HEADER */}
-      <div className="mx-auto max-w-[1400px] px-4 md:px-8">
-        <div className="mt-10 md:mt-14">
-          <h1
-            className="text-5xl font-black leading-[0.9] tracking-tight md:text-7xl lg:text-8xl"
-            style={{ color: BLUE, fontFamily: "'Manrope', 'Helvetica Neue', Arial, sans-serif", fontWeight: 800, letterSpacing: "-0.03em" }}
-          >
-            SELECT<br />WORK
-          </h1>
-        </div>
-      </div>
+      {/* Work page sections will be built step-by-step below */}
 
-      {/* OICHII CASE STUDY — full case study image */}
-      <section className="mx-auto mt-10 max-w-[1400px] px-4 pb-16 md:mt-14 md:px-8 md:pb-24">
-        <div
-          className="overflow-hidden rounded-[28px] border-2 md:rounded-[44px]"
-          style={{ borderColor: BLUE }}
-        >
-          <img
-            src={oichiiCaseStudy.url}
-            alt="Oichii Brand Case Study — Logo, strategy, sketches, color palette, menu design, pamphlet, social media, flag design, loyalty card, and packaging sticker"
-            className="block w-full h-auto"
-            loading="lazy"
-          />
-        </div>
-      </section>
-
-      {/* OTHER PROJECTS */}
-      <section className="mx-auto max-w-[1400px] px-4 pb-20 md:px-8 md:pb-28">
-        <h2
-          className="mb-8 text-2xl font-bold md:mb-12 md:text-3xl"
-          style={{ color: BLUE, fontFamily: "'Manrope', 'Helvetica Neue', Arial, sans-serif", fontWeight: 700, letterSpacing: "-0.02em" }}
-        >
-          More Projects
-        </h2>
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {PROJECTS.map((project) => (
-            <div
-              key={project.id}
-              className="group overflow-hidden rounded-2xl border-2 transition-transform hover:-translate-y-1"
-              style={{ borderColor: BLUE }}
-            >
-              <div
-                className="flex items-center justify-center p-8 md:p-10"
-                style={{ backgroundColor: project.bg }}
-              >
-                <img
-                  src={project.img}
-                  alt={project.name}
-                  className="max-h-40 w-auto object-contain transition-transform group-hover:scale-105"
-                />
-              </div>
-              <div className="p-5">
-                <h3
-                  className="text-lg font-bold md:text-xl"
-                  style={{ color: BLUE, fontFamily: "'Manrope', 'Helvetica Neue', Arial, sans-serif", fontWeight: 700 }}
-                >
-                  {project.name}
-                </h3>
-                <p className="mt-1 text-sm font-medium leading-snug" style={{ color: INK, opacity: 0.7 }}>
-                  {project.desc}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
     </main>
   );
 }
