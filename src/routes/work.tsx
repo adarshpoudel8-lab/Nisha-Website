@@ -1,5 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import oichiiLightbox from "@/assets/oichii-lightbox.png.asset.json";
+import oichiiIntro from "@/assets/oichii-intro.png.asset.json";
+
 
 import workOichii from "@/assets/oichii-menu.png.asset.json";
 import workVanijya from "@/assets/work-vanijya.svg.asset.json";
@@ -70,6 +72,15 @@ function WorkPage() {
           <img
             src={oichiiLightbox.url}
             alt="OICHII — The Ramen Bar lightbox sign"
+            className="block w-full h-auto"
+          />
+        </section>
+
+        {/* OICHII intro — logo + process paragraph */}
+        <section aria-label="Oichii process" className="w-full py-8 md:py-12">
+          <img
+            src={oichiiIntro.url}
+            alt="OICHII logo with process description: For Oichii The Ramen Bar, I kept chasing one thought — how simple can this get while still feeling like ramen."
             className="block w-full h-auto"
           />
         </section>
