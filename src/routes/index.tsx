@@ -13,7 +13,7 @@ import categorySocial from "@/assets/category-social-local.png";
 import categoryPhotography from "@/assets/category-photography-local.png";
 import aboutFrame from "@/assets/about-frame-local.png";
 import selectWorkFrame from "@/assets/select-work-frame.svg";
-import workOichii from "@/assets/work-oichii.png.asset.json";
+import workOichii from "@/assets/oichii-menu.png.asset.json";
 import workVanijya from "@/assets/work-vanijya.svg.asset.json";
 import workArista from "@/assets/work-arista-clean.svg.asset.json";
 import workMaavatar from "@/assets/work-maavatar-clean.svg.asset.json";
