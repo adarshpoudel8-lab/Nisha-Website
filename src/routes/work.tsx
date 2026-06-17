@@ -6,6 +6,7 @@ import oichiiSketches from "@/assets/oichii-sketches.png.asset.json";
 import oichiiLogoBanner from "@/assets/oichii-logo-banner.png.asset.json";
 import oichiiMenuHeading from "@/assets/oichii-menu-heading.png.asset.json";
 import oichiiMenuPoster from "@/assets/oichii-menu-poster.png.asset.json";
+import oichiiMenuMockup from "@/assets/oichii-menu-mockup.png.asset.json";
 
 
 import workOichii from "@/assets/oichii-menu.png.asset.json";
