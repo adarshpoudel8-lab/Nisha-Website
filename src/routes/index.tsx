@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import character from "@/assets/nisha-character-local.png";
 import photo from "@/assets/nisha-photo.jpg";
@@ -61,7 +61,14 @@ function Index() {
             style={{ color: "#111" }}
           >
             <li><a href="#about" className="px-2 py-1 hover:opacity-70">About</a></li>
-            <li><a href="#work" className="px-2 py-1 hover:opacity-70">Work</a></li>
+            <li>
+              <Link
+                to="/work"
+                className="px-2 py-1 hover:opacity-70"
+              >
+                Work
+              </Link>
+            </li>
             <li>
               <a
                 href="#contact"
