@@ -448,12 +448,12 @@ function SelectWork() {
   return (
     <section id="work" aria-label="Select Work" className="w-full">
       <div className="overflow-hidden rounded-2xl border-2" style={{ borderColor: BLUE, backgroundColor: "#ffffff" }}>
-        <div className="flex items-center justify-center py-5 md:py-6" style={{ backgroundColor: BLUE }}>
-          <h2 className="text-3xl font-bold tracking-tight md:text-[44px]" style={{ color: "#ffffff", fontFamily: "'Inter', 'Helvetica Neue', Arial, sans-serif", fontWeight: 700, letterSpacing: "-0.01em" }}>
+        <div className="flex items-center justify-center py-4 md:py-6" style={{ backgroundColor: BLUE }}>
+          <h2 className="text-[clamp(1.75rem,8vw,2.75rem)] font-bold tracking-normal" style={{ color: "#ffffff", fontFamily: "'Inter', 'Helvetica Neue', Arial, sans-serif", fontWeight: 700 }}>
             Select Work
           </h2>
         </div>
-        <div className="flex w-full flex-col gap-3 px-4 py-6 sm:px-6 sm:py-8 md:flex-row md:gap-5 md:px-10 md:py-14 md:h-[min(62vh,560px)]">
+        <div className="flex w-full flex-col gap-3 px-3 py-5 sm:px-6 sm:py-8 md:flex-row md:gap-5 md:px-10 md:py-14 md:h-[min(62vh,560px)]">
 
         {WORK_ITEMS.map((item, i) => {
           const isActive = active === i;
@@ -465,14 +465,14 @@ function SelectWork() {
               onFocus={() => setActive(i)}
               onClick={() => setActive(i)}
               aria-label={`${item.n} ${item.name}`}
-              className="group relative overflow-hidden rounded-3xl border-2 transition-[flex-grow,border-radius,min-height] duration-700 ease-[cubic-bezier(0.65,0,0.35,1)] focus:outline-none md:rounded-full"
+              className="group relative overflow-hidden rounded-2xl border-2 transition-[flex-grow,border-radius,min-height] duration-700 ease-[cubic-bezier(0.65,0,0.35,1)] focus:outline-none sm:rounded-3xl md:rounded-full"
               style={{
                 borderColor: BLUE,
                 flexGrow: isActive ? 6 : 1,
                 flexBasis: 0,
-                borderRadius: isActive ? 32 : undefined,
+                borderRadius: isActive ? 24 : undefined,
                 backgroundColor: isActive ? item.bg : "#ffffff",
-                minHeight: isActive ? 260 : 72,
+                minHeight: isActive ? 230 : 66,
               }}
             >
               {/* Image background — only where the artwork already belongs */}
@@ -498,8 +498,8 @@ function SelectWork() {
                 className="absolute inset-0 flex flex-col items-center justify-center px-3 text-center transition-opacity duration-500"
                 style={{ opacity: isActive ? 0 : 1, color: BLUE, pointerEvents: isActive ? "none" : "auto", fontFamily: "'Inter', 'Helvetica Neue', Arial, sans-serif" }}
               >
-                <span style={{ fontSize: "clamp(2rem, 3.4vw, 2.75rem)", fontWeight: 700, letterSpacing: "-0.01em", lineHeight: 1 }}>{item.n}</span>
-                <span className="mt-5 whitespace-pre-line" style={{ fontSize: "clamp(0.8rem, 0.95vw, 0.95rem)", fontWeight: 700, lineHeight: 1.25, letterSpacing: "0.005em" }}>
+                <span style={{ fontSize: "clamp(1.55rem, 7vw, 2.75rem)", fontWeight: 700, lineHeight: 1 }}>{item.n}</span>
+                <span className="mt-3 whitespace-pre-line sm:mt-5" style={{ fontSize: "clamp(0.72rem, 3vw, 0.95rem)", fontWeight: 700, lineHeight: 1.25 }}>
                   {item.desc}
                 </span>
               </div>
@@ -524,13 +524,13 @@ function SelectWork() {
                     {item.n}
                   </span>
                   <span
-                    className="mt-3 font-black"
+                    className="mt-2 font-black sm:mt-3"
                     style={{
                       color: "#FFEF28",
-                      fontSize: "clamp(1.5rem, 3.2vw, 2.25rem)",
+                      fontSize: "clamp(1.25rem, 7vw, 2.25rem)",
                       fontFamily: "'Inter', 'Helvetica Neue', Arial, sans-serif",
                       fontWeight: 900,
-                      letterSpacing: "0.02em",
+                      lineHeight: 1.05,
                     }}
                   >
                     {item.name}
