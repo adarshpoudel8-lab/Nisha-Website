@@ -80,6 +80,7 @@ function AristaVaultPage() {
             className="w-full object-contain"
           />
         </section>
+      </div>
     </main>
   );
 }
