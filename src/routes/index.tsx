@@ -611,9 +611,9 @@ function ServicesAccordion() {
             className="whitespace-nowrap text-[clamp(3rem,7vw,7rem)]"
             style={{
               color: "#ffffff",
-              fontFamily: "'Inter', 'Helvetica Neue', Arial, sans-serif",
-              fontWeight: 700,
-              letterSpacing: "-0.02em",
+              fontFamily: "'Manrope', 'Helvetica Neue', Arial, sans-serif",
+              fontWeight: 800,
+              letterSpacing: "-0.03em",
               writingMode: "vertical-rl",
               transform: "rotate(180deg)",
               lineHeight: 1,
@@ -641,18 +641,18 @@ function ServicesAccordion() {
                   aria-expanded={isOpen}
                   style={{
                     color: "#ffffff",
-                    fontFamily: "'Inter', 'Helvetica Neue', Arial, sans-serif",
+                    fontFamily: "'Manrope', 'Helvetica Neue', Arial, sans-serif",
                   }}
                 >
                   <span
-                    className="text-xl md:text-3xl"
-                    style={{ fontWeight: 500, opacity: 0.95 }}
+                    className="text-base md:text-xl"
+                    style={{ fontWeight: 500, opacity: 1 }}
                   >
                     {s.n}
                   </span>
                   <span
-                    className="text-3xl md:text-[3.5rem] lg:text-[4.25rem]"
-                    style={{ fontWeight: 700, letterSpacing: "-0.02em", lineHeight: 1 }}
+                    className="text-3xl md:text-[3.25rem] lg:text-[3.75rem]"
+                    style={{ fontWeight: 800, letterSpacing: "-0.025em", lineHeight: 1 }}
                   >
                     {s.t}
                   </span>
@@ -663,7 +663,7 @@ function ServicesAccordion() {
                       className="max-w-lg"
                       style={{
                         color: "#ffffff",
-                        fontFamily: "'Inter', 'Helvetica Neue', Arial, sans-serif",
+                        fontFamily: "'Manrope', 'Helvetica Neue', Arial, sans-serif",
                       }}
                     >
                       {s.items.map((item, idx) => (
