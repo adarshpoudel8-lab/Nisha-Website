@@ -261,7 +261,7 @@ function WorkPage() {
       </div>
 
       {/* Credits section */}
-      <section aria-label="Credits" className="w-full" style={{ backgroundColor: "#0060CE" }}>
+      <section aria-label="Credits" className="w-full mt-16" style={{ backgroundColor: "#0060CE" }}>
         <div className="max-w-[1400px] mx-auto px-8 md:px-16 pt-20 pb-0">
           <h2 className="font-bold" style={{ color: "#FFE600", fontSize: "44px", lineHeight: 1 }}>
             Credits
@@ -280,7 +280,7 @@ function WorkPage() {
           </p>
         </div>
 
-        <div className="max-w-[1400px] mx-auto px-8 md:px-16 mt-10">
+        <div className="max-w-[1400px] mx-auto px-8 md:px-16 mt-10 pb-20">
           {[
             { name: "Ministry of Commerce and Industry", to: "/work" },
             { name: "Arista Vault", to: "/work" },
