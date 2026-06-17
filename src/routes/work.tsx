@@ -223,6 +223,15 @@ function WorkPage() {
           />
         </section>
 
+        {/* OICHII Flag Design heading + description */}
+        <section aria-label="Oichii flag design" className="w-full">
+          <img
+            src={oichiiFlagHeading.url}
+            alt="Flag Design — A digitally illustrated flag design created for Oichii Ramen Bar's interior space, printed on canvas and used as hanging decor."
+            className="block w-full h-auto"
+          />
+        </section>
+
 
       </div>
     </main>
