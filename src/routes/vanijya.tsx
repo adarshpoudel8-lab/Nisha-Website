@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import logo from "@/assets/nisha-logo.png.asset.json";
 import heroImg from "@/assets/vanijya-hero.png.asset.json";
+import g20Intro from "@/assets/vanijya-g20-intro.png.asset.json";
 
 const BLUE = "#1352ec";
 const YELLOW = "#ffe600";
@@ -61,6 +62,15 @@ function VanijyaPage() {
               className="block h-auto w-full"
             />
           </div>
+        </section>
+
+        {/* G20 INTRO */}
+        <section className="w-full pt-8 md:pt-12">
+          <img
+            src={g20Intro.url}
+            alt="G20 India 2023 — role description at the Ministry of Commerce and Industry"
+            className="block h-auto w-full"
+          />
         </section>
       </div>
     </main>
