@@ -3,8 +3,6 @@ import {
   Carousel,
   CarouselContent,
   CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
 } from "@/components/ui/carousel";
 import logo from "@/assets/nisha-logo.png.asset.json";
 import heroImg from "@/assets/vanijya-hero.png.asset.json";
