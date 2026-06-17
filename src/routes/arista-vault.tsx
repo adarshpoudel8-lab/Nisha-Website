@@ -97,8 +97,8 @@ function AristaVaultPage() {
         <section aria-label="Photography" className="w-full overflow-hidden rounded-2xl bg-[#1a1a1a] px-6 py-12 md:px-16 md:py-20">
           <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-2 md:gap-12">
             <div className="text-center text-white md:text-left">
-              <h2 className="mb-6 text-6xl font-extrabold md:text-7xl lg:text-8xl">Photography</h2>
-              <p className="mx-auto max-w-xl text-base leading-relaxed text-white/90 md:mx-0 md:text-lg lg:text-xl">
+              <h2 className="mb-6 text-4xl font-bold md:text-5xl lg:text-6xl">Photography</h2>
+              <p className="mx-auto max-w-md text-sm leading-relaxed text-white/90 md:mx-0 md:text-base">
                 This section includes my photography projects, where I showcase the versatility and beauty of smart products in various themes. From the ruggedness of adventure to the sophistication of fashion, this project showcases the timeless appeal of the product through the camera lens. Each image captures the uniqueness and character of leather, showcasing product versatility.
               </p>
             </div>
@@ -114,11 +114,11 @@ function AristaVaultPage() {
 
         {/* IMAGE MANIPULATION */}
         <section aria-label="Image Manipulation" className="w-full overflow-hidden rounded-2xl bg-[#1a1a1a] px-6 pt-12 md:px-16 md:pt-20">
-          <div className="max-w-4xl">
-            <h2 className="text-6xl font-extrabold text-white md:text-7xl lg:text-8xl">
+          <div className="max-w-3xl">
+            <h2 className="text-4xl font-bold text-white md:text-5xl lg:text-6xl">
               Image<br />Manipulation
             </h2>
-            <p className="mt-8 max-w-xl text-base leading-relaxed text-white/80 md:text-lg lg:text-xl">
+            <p className="mt-8 text-sm leading-relaxed text-white/80 md:text-base">
               This section includes my photography projects, where I showcase the versatility and beauty of smart products in various themes. From the ruggedness of adventure to the sophistication of fashion, this project showcases the timeless appeal of the product through the camera lens. Each image captures the uniqueness and character of leather, showcasing product versatility.
             </p>
           </div>
