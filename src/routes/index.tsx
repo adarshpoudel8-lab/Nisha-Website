@@ -80,9 +80,14 @@ function Index() {
 
 
 
-        {/* ABOUT — rebuilt as HTML so the grey keyword can animate */}
-        <AboutSection />
-
+        {/* ABOUT — exact frame */}
+        <section id="about" aria-label="About Nisha" className="w-full">
+          <img
+            src={aboutFrame}
+            alt="Hi, I'm Nisha — About, Experience and Skills"
+            className="block w-full h-auto"
+          />
+        </section>
 
 
 
@@ -682,167 +687,4 @@ function ServicesAccordion() {
     </section>
   );
 }
-
-function AboutSection() {
-  const words = ["Conceptualize", "Illustrate", "Direct", "Visualize", "Retouch"];
-  const [wordIndex, setWordIndex] = useState(0);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setWordIndex((i) => (i + 1) % words.length);
-    }, 1000);
-    return () => clearInterval(timer);
-  }, []);
-
-  return (
-    <section
-      id="about"
-      aria-label="About Nisha"
-      className="w-full rounded-3xl border border-gray-200 bg-white px-6 py-8 md:px-12 md:py-12 lg:px-16 lg:py-14"
-    >
-      <div className="flex flex-col gap-10 lg:flex-row lg:gap-16">
-        {/* LEFT COLUMN */}
-        <div className="flex-1">
-          <h2
-            className="text-5xl font-black leading-[1.05] tracking-tight md:text-6xl lg:text-[4.5rem]"
-            style={{ color: INK, fontFamily: "'Manrope', 'Helvetica Neue', Arial, sans-serif" }}
-          >
-            Hi, I'm Nisha.
-          </h2>
-
-          <p
-            className="mt-4 text-3xl font-bold leading-[1.1] tracking-tight md:text-5xl lg:text-[3.5rem]"
-            style={{ color: INK, fontFamily: "'Manrope', 'Helvetica Neue', Arial, sans-serif" }}
-          >
-            I{" "}
-            <span
-              className="inline-block"
-              style={{ color: "#9ca3af" }}
-            >
-              {words[wordIndex]}
-            </span>
-          </p>
-
-          <p
-            className="mt-5 max-w-xl text-base leading-relaxed md:text-lg"
-            style={{ color: INK, fontFamily: "'Manrope', 'Helvetica Neue', Arial, sans-serif" }}
-          >
-            A passionate visual designer specializing in brand identity, marketing materials, and digital experiences.
-            With a keen eye for detail and a love for bold typography, I craft visuals that tell stories and leave lasting impressions.
-          </p>
-
-          <div className="mt-10">
-            <h3
-              className="text-xl font-bold tracking-tight md:text-2xl"
-              style={{ color: INK, fontFamily: "'Manrope', 'Helvetica Neue', Arial, sans-serif" }}
-            >
-              Experience
-            </h3>
-            <div className="mt-5 space-y-5">
-              <div>
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <span className="text-base font-semibold" style={{ color: INK, fontFamily: "'Manrope', 'Helvetica Neue', Arial, sans-serif" }}>Publicis Sapient</span>
-                  <span className="text-sm font-medium text-gray-500" style={{ fontFamily: "'Manrope', 'Helvetica Neue', Arial, sans-serif" }}>Jan 2026 – Feb 2026</span>
-                </div>
-                <p className="mt-1 text-sm leading-relaxed text-gray-600" style={{ fontFamily: "'Manrope', 'Helvetica Neue', Arial, sans-serif" }}>
-                  Managed website product listings and fashion merchandising visuals, producing content aligned with brand positioning and conversion goals.
-                </p>
-              </div>
-              <div>
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <span className="text-base font-semibold" style={{ color: INK, fontFamily: "'Manrope', 'Helvetica Neue', Arial, sans-serif" }}>MaAvatar</span>
-                  <span className="text-sm font-medium text-gray-500" style={{ fontFamily: "'Manrope', 'Helvetica Neue', Arial, sans-serif" }}>Apr 2023 – Dec 2025</span>
-                </div>
-                <p className="mt-1 text-sm leading-relaxed text-gray-600" style={{ fontFamily: "'Manrope', 'Helvetica Neue', Arial, sans-serif" }}>
-                  Managed website product listings and fashion merchandising visuals, producing content aligned with brand positioning and conversion goals.
-                </p>
-              </div>
-              <div>
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <span className="text-base font-semibold" style={{ color: INK, fontFamily: "'Manrope', 'Helvetica Neue', Arial, sans-serif" }}>Aakhya India</span>
-                  <span className="text-sm font-medium text-gray-500" style={{ fontFamily: "'Manrope', 'Helvetica Neue', Arial, sans-serif" }}>Mar 2023 – Oct 2024</span>
-                </div>
-                <p className="mt-1 text-sm leading-relaxed text-gray-600" style={{ fontFamily: "'Manrope', 'Helvetica Neue', Arial, sans-serif" }}>
-                  Designed graphics and communication materials for government organizations (G20, WAPCOS, MSME, NSDC, Department of Commerce & Industry).
-                </p>
-              </div>
-              <div className="flex flex-col gap-5 sm:flex-row sm:gap-8">
-                <div className="flex-1">
-                  <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <span className="text-base font-semibold" style={{ color: INK, fontFamily: "'Manrope', 'Helvetica Neue', Arial, sans-serif" }}>Arista Vault</span>
-                    <span className="text-sm font-medium text-gray-500" style={{ fontFamily: "'Manrope', 'Helvetica Neue', Arial, sans-serif" }}>Nov 2021 – Feb 2023</span>
-                  </div>
-                  <p className="mt-1 text-sm leading-relaxed text-gray-600" style={{ fontFamily: "'Manrope', 'Helvetica Neue', Arial, sans-serif" }}>
-                    Led design team to deliver branding and marketing assets and brand manuals; designed high-impact visuals for social media, brochures and collateral.
-                  </p>
-                </div>
-                <div className="flex-1">
-                  <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <span className="text-base font-semibold" style={{ color: INK, fontFamily: "'Manrope', 'Helvetica Neue', Arial, sans-serif" }}>Andaaz Fashion</span>
-                    <span className="text-sm font-medium text-gray-500" style={{ fontFamily: "'Manrope', 'Helvetica Neue', Arial, sans-serif" }}>Feb 2021 – Oct 2021</span>
-                  </div>
-                  <p className="mt-1 text-sm leading-relaxed text-gray-600" style={{ fontFamily: "'Manrope', 'Helvetica Neue', Arial, sans-serif" }}>
-                    Led creative team for branding, marketing campaigns, and community content; created vectors, infographics, social media publications, and community posts.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* RIGHT COLUMN */}
-        <div className="lg:w-[380px] xl:w-[420px]">
-          <h3
-            className="text-xl font-bold tracking-tight md:text-2xl"
-            style={{ color: INK, fontFamily: "'Manrope', 'Helvetica Neue', Arial, sans-serif" }}
-          >
-            About Me
-          </h3>
-          <p
-            className="mt-4 text-sm leading-relaxed text-gray-600 md:text-base"
-            style={{ fontFamily: "'Manrope', 'Helvetica Neue', Arial, sans-serif" }}
-          >
-            I'm Nisha, a visual designer driven by curiosity and creativity. I thrive on transforming ideas into compelling visuals that resonate with audiences. Whether it's building a brand from scratch or refining an existing identity, I bring dedication and fresh perspective to every project.
-          </p>
-
-          <div className="mt-10">
-            <h3
-              className="text-xl font-bold tracking-tight md:text-2xl"
-              style={{ color: INK, fontFamily: "'Manrope', 'Helvetica Neue', Arial, sans-serif" }}
-            >
-              Skills
-            </h3>
-            <div className="mt-5 space-y-3">
-              {[
-                { label: "Branding & Visual Design", pct: 95 },
-                { label: "UX / UI Design", pct: 90 },
-                { label: "Illustration & Infographics", pct: 88 },
-                { label: "Social Media & Motion", pct: 85 },
-                { label: "Photography & Retouching", pct: 82 },
-              ].map((skill) => (
-                <div key={skill.label}>
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm font-medium" style={{ color: INK, fontFamily: "'Manrope', 'Helvetica Neue', Arial, sans-serif" }}>
-                      {skill.label}
-                    </span>
-                    <span className="text-xs font-semibold text-gray-500" style={{ fontFamily: "'Manrope', 'Helvetica Neue', Arial, sans-serif" }}>
-                      {skill.pct}%
-                    </span>
-                  </div>
-                  <div className="mt-1.5 h-1.5 w-full rounded-full bg-gray-100">
-                    <div
-                      className="h-1.5 rounded-full"
-                      style={{ width: `${skill.pct}%`, backgroundColor: BLUE }}
-                    />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 
