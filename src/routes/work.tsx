@@ -14,6 +14,7 @@ import oichiiPamphletMockup from "@/assets/oichii-pamphlet-mockup.png.asset.json
 import oichiiSocialHeading from "@/assets/oichii-social-heading.png.asset.json";
 import oichiiSocialPost from "@/assets/oichii-social-post.png.asset.json";
 import oichiiFlagHeading from "@/assets/oichii-flag-heading.png.asset.json";
+import oichiiFlagPhoto from "@/assets/oichii-flag-photo.png.asset.json";
 
 
 import workOichii from "@/assets/oichii-menu.png.asset.json";
@@ -228,6 +229,15 @@ function WorkPage() {
           <img
             src={oichiiFlagHeading.url}
             alt="Flag Design — A digitally illustrated flag design created for Oichii Ramen Bar's interior space, printed on canvas and used as hanging decor."
+            className="block w-full h-auto"
+          />
+        </section>
+
+        {/* OICHII Flag Design photo — printed noren curtain at the storefront */}
+        <section aria-label="Oichii flag design photo" className="w-full">
+          <img
+            src={oichiiFlagPhoto.url}
+            alt="OICHII The Ramen Bar storefront with the illustrated noren curtain hanging at the entrance"
             className="block w-full h-auto"
           />
         </section>
