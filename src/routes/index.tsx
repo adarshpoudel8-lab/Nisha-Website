@@ -471,15 +471,15 @@ function SelectWork() {
                 backgroundColor: isActive ? item.bg : "#ffffff",
               }}
             >
-              {/* Active: image background */}
+              {/* Image background — fades in/out */}
               <img
                 src={item.img}
                 alt=""
-                className="absolute inset-0 h-full w-full object-cover transition-opacity duration-700"
+                className="absolute inset-0 h-full w-full object-cover transition-opacity duration-500"
                 style={{ opacity: isActive ? 1 : 0 }}
               />
               <div
-                className="absolute inset-0 transition-opacity duration-700"
+                className="absolute inset-0 transition-opacity duration-500"
                 style={{
                   background:
                     "linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.55) 100%)",
@@ -487,10 +487,10 @@ function SelectWork() {
                 }}
               />
 
-              {/* Inactive content (pill) */}
+              {/* Inactive content (pill) — hidden when active */}
               <div
-                className="absolute inset-0 flex flex-col items-center justify-center px-3 text-center transition-opacity duration-300"
-                style={{ opacity: isActive ? 0 : 1, color: BLUE }}
+                className="absolute inset-0 flex flex-col items-center justify-center px-3 text-center transition-opacity duration-500"
+                style={{ opacity: isActive ? 0 : 1, color: BLUE, pointerEvents: isActive ? "none" : "auto" }}
               >
                 <span className="text-3xl font-black md:text-4xl">{item.n}</span>
                 <span className="mt-6 whitespace-pre-line text-[11px] font-bold leading-tight md:text-xs">
@@ -498,16 +498,13 @@ function SelectWork() {
                 </span>
               </div>
 
-              {/* Active content (image card) */}
+              {/* Active content (image card) — hidden when inactive */}
               <div
                 className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center transition-opacity duration-500"
-                style={{ opacity: isActive ? 1 : 0 }}
+                style={{ opacity: isActive ? 1 : 0, pointerEvents: isActive ? "auto" : "none" }}
               >
-                <span className="text-5xl font-black text-white md:text-6xl lg:text-7xl">
-                  {item.n}
-                </span>
                 <span
-                  className="mt-4 text-2xl font-black tracking-wide md:text-3xl lg:text-4xl"
+                  className="text-2xl font-black tracking-wide md:text-3xl lg:text-4xl"
                   style={{ color: YELLOW }}
                 >
                   {item.name}
