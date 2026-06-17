@@ -446,15 +446,14 @@ function SelectWork() {
   const [active, setActive] = useState(0);
   return (
     <section id="work" aria-label="Select Work" className="w-full">
-      <div className="mb-8 flex items-end justify-between md:mb-10">
-        <h2
-          className="text-5xl font-black leading-[0.9] tracking-tight md:text-7xl lg:text-8xl"
-          style={{ color: BLUE }}
-        >
-          SELECT<br />WORK
-        </h2>
-      </div>
-      <div className="flex w-full gap-4 md:gap-5" style={{ height: "min(58vh, 520px)" }}>
+      <div className="overflow-hidden rounded-2xl border-2" style={{ borderColor: BLUE, backgroundColor: "#ffffff" }}>
+        <div className="flex items-center justify-center py-5 md:py-6" style={{ backgroundColor: BLUE }}>
+          <h2 className="text-3xl font-black tracking-tight md:text-5xl" style={{ color: "#ffffff" }}>
+            Select Work
+          </h2>
+        </div>
+        <div className="flex w-full gap-4 px-6 py-10 md:gap-5 md:px-10 md:py-14" style={{ height: "min(62vh, 560px)" }}>
+
         {WORK_ITEMS.map((item, i) => {
           const isActive = active === i;
           return (
