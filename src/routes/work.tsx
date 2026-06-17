@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import oichiiLightbox from "@/assets/oichii-lightbox.png.asset.json";
 import oichiiIntro from "@/assets/oichii-intro.png.asset.json";
 import oichiiDetails from "@/assets/oichii-details.png.asset.json";
+import oichiiSketches from "@/assets/oichii-sketches.png.asset.json";
 
 
 import workOichii from "@/assets/oichii-menu.png.asset.json";
@@ -91,6 +92,15 @@ function WorkPage() {
           <img
             src={oichiiDetails.url}
             alt="Oichii project details: The Challenge, The Outcome, Delivered, Year 2026"
+            className="block w-full h-auto"
+          />
+        </section>
+
+        {/* OICHII logo sketches */}
+        <section aria-label="Oichii logo sketches" className="w-full">
+          <img
+            src={oichiiSketches.url}
+            alt="OICHII logo exploration sketches on craft paper"
             className="block w-full h-auto"
           />
         </section>
