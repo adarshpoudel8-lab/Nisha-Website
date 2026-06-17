@@ -1,12 +1,47 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
 import logo from "@/assets/nisha-logo.png.asset.json";
 import heroImg from "@/assets/vanijya-hero.png.asset.json";
 import g20Intro from "@/assets/vanijya-g20-intro.png.asset.json";
 import detailsImg from "@/assets/vanijya-details.png.asset.json";
 import socialHeading from "@/assets/vanijya-social-heading.png.asset.json";
+import socialJaipurDayOne from "@/assets/vanijya-social-jaipur-day-1.png.asset.json";
+import socialJaipurDayTwo from "@/assets/vanijya-social-jaipur-day-2.png.asset.json";
+import socialJaipurCulture from "@/assets/vanijya-social-jaipur-culture.png.asset.json";
+import socialSessionOne from "@/assets/vanijya-social-session-1.png.asset.json";
+import socialJaipurMeeting from "@/assets/vanijya-social-jaipur-meeting.png.asset.json";
 
 const BLUE = "#1352ec";
 const YELLOW = "#ffe600";
+
+const socialPosts = [
+  {
+    src: socialJaipurDayOne.url,
+    alt: "Trade and Investment Ministerial Meeting Jaipur one day to go social media post",
+  },
+  {
+    src: socialJaipurDayTwo.url,
+    alt: "Trade and Investment Ministerial Meeting Jaipur two days to go social media post",
+  },
+  {
+    src: socialJaipurCulture.url,
+    alt: "Jaipur culture themed social media post for the Trade and Investment Ministerial Meeting",
+  },
+  {
+    src: socialSessionOne.url,
+    alt: "Session 1 social media creative for the Ministry of Commerce and Industry event",
+  },
+  {
+    src: socialJaipurMeeting.url,
+    alt: "Jaipur trade and investment working group meeting social media post",
+  },
+];
 
 export const Route = createFileRoute("/vanijya")({
   head: () => ({
@@ -24,7 +59,6 @@ function VanijyaPage() {
   return (
     <main className="min-h-screen bg-white px-4 py-4 md:px-8 md:py-6">
       <div className="mx-auto flex max-w-[1400px] flex-col gap-6">
-        {/* NAV */}
         <nav
           className="flex items-center justify-between rounded-full px-6 py-3 md:px-8"
           style={{ backgroundColor: YELLOW, border: `2px solid ${BLUE}` }}
@@ -55,7 +89,6 @@ function VanijyaPage() {
           </ul>
         </nav>
 
-        {/* HERO IMAGE */}
         <section className="w-full">
           <div className="overflow-hidden rounded-2xl bg-[#ededed]">
             <img
@@ -66,7 +99,6 @@ function VanijyaPage() {
           </div>
         </section>
 
-        {/* G20 INTRO */}
         <section className="w-full pt-8 md:pt-12">
           <img
             src={g20Intro.url}
@@ -75,7 +107,6 @@ function VanijyaPage() {
           />
         </section>
 
-        {/* PROJECT DETAILS */}
         <section className="w-full pt-8 md:pt-12">
           <img
             src={detailsImg.url}
@@ -84,13 +115,46 @@ function VanijyaPage() {
           />
         </section>
 
-        {/* SOCIAL MEDIA HEADING */}
         <section className="w-full pt-8 md:pt-12">
           <img
             src={socialHeading.url}
             alt="Social Media"
             className="block h-auto w-auto max-w-[260px] md:max-w-[340px]"
           />
+        </section>
+
+        <section className="w-full pb-6 md:pb-10">
+          <div className="mx-auto max-w-[1320px] px-12 md:px-16">
+            <Carousel
+              opts={{ align: "start", loop: false }}
+              className="w-full"
+              aria-label="Vanijya social media posts"
+            >
+              <CarouselContent className="-ml-4 md:-ml-6">
+                {socialPosts.map((post) => (
+                  <CarouselItem
+                    key={post.src}
+                    className="basis-[78%] pl-4 sm:basis-[46%] md:basis-[32%] md:pl-6 lg:basis-[22%]"
+                  >
+                    <div className="overflow-hidden rounded-[8px] bg-[#f4f4f4]">
+                      <img
+                        src={post.src}
+                        alt={post.alt}
+                        loading="lazy"
+                        className="block h-auto w-full"
+                      />
+                    </div>
+                  </CarouselItem>
+                ))}
+              </CarouselContent>
+              <CarouselPrevious
+                className="left-0 top-1/2 h-10 w-10 -translate-x-1/2 -translate-y-1/2 border-0 bg-white text-black shadow-md hover:bg-white"
+              />
+              <CarouselNext
+                className="right-0 top-1/2 h-10 w-10 translate-x-1/2 -translate-y-1/2 border-0 bg-white text-black shadow-md hover:bg-white"
+              />
+            </Carousel>
+          </div>
         </section>
       </div>
     </main>
