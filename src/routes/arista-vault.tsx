@@ -61,6 +61,15 @@ function AristaVaultPage() {
             className="w-full rounded-2xl object-cover"
           />
         </section>
+
+        {/* SECTION 2 */}
+        <section aria-label="Arista Vault section 2" className="w-full">
+          <img
+            src={section2.url}
+            alt="Arista Vault design showcase"
+            className="w-full rounded-2xl object-cover"
+          />
+        </section>
       </div>
     </main>
   );
