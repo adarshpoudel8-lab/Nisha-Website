@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import oichiiCaseStudy from "@/assets/oichii-brand-case-study.png.asset.json";
+import oichiiLightbox from "@/assets/oichii-lightbox.png.asset.json";
+
 import workOichii from "@/assets/oichii-menu.png.asset.json";
 import workVanijya from "@/assets/work-vanijya.svg.asset.json";
 import workArista from "@/assets/work-arista-clean.svg.asset.json";
@@ -64,8 +65,16 @@ function WorkPage() {
           </ul>
         </nav>
 
-        {/* Work page sections will be built step-by-step below */}
+        {/* OICHII Lightbox hero */}
+        <section aria-label="Oichii — The Ramen Bar" className="w-full">
+          <img
+            src={oichiiLightbox.url}
+            alt="OICHII — The Ramen Bar lightbox sign"
+            className="block w-full h-auto"
+          />
+        </section>
       </div>
     </main>
+
   );
 }
