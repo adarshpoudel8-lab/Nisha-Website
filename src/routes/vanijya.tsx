@@ -72,6 +72,41 @@ function VanijyaPage() {
             className="block h-auto w-full"
           />
         </section>
+
+        {/* PROJECT DETAILS GRID */}
+        <section className="w-full pt-8 md:pt-12">
+          <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_auto] lg:gap-16">
+            <div>
+              <h3 className="mb-4 text-2xl font-bold text-black">The Challenge</h3>
+              <p className="text-base leading-relaxed text-black">
+                Wallet-bot is a new age wallet with tech enabled features like anti lost/anti-theft, inbuilt 3000 Mah power charging, separation alarm, selfie button and it is RFID protected.
+              </p>
+            </div>
+            <div>
+              <h3 className="mb-4 text-2xl font-bold text-black">The Outcome</h3>
+              <p className="text-base leading-relaxed text-black">
+                Wallet-bot is a new age wallet with tech enabled features like anti lost/anti-theft, inbuilt 3000 Mah power charging, separation alarm, selfie button and it is RFID protected.
+              </p>
+            </div>
+            <div>
+              <h3 className="mb-4 text-2xl font-bold text-black">Delivered</h3>
+              <ul className="space-y-1 text-base leading-relaxed text-black">
+                <li>Graphic Designing</li>
+                <li>Art Direction</li>
+                <li>Copy Writing</li>
+                <li>Photography</li>
+                <li>Social Media Marketing</li>
+                <li>Illustrations</li>
+                <li>Campaigns Designing</li>
+                <li>Presentations</li>
+              </ul>
+            </div>
+            <div>
+              <h3 className="mb-4 text-2xl font-bold text-black">Year</h3>
+              <p className="text-base leading-relaxed text-black">2021</p>
+            </div>
+          </div>
+        </section>
       </div>
     </main>
   );
