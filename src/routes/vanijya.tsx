@@ -175,6 +175,14 @@ function VanijyaPage() {
               className="block h-auto w-full rounded-[8px]"
             />
           </div>
+          <div className="mt-8 md:mt-12">
+            <img
+              src={newsletterCoverContent.url}
+              alt="Vanijya newsletter cover and contents page spread — Edition 2, Week of Jan 29"
+              loading="lazy"
+              className="block h-auto w-full rounded-[8px]"
+            />
+          </div>
         </section>
 
       </div>
