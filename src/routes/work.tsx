@@ -282,7 +282,7 @@ function WorkPage() {
 
         <div className="max-w-[1400px] mx-auto px-8 md:px-16 mt-10 pb-20">
           {[
-            { name: "Ministry of Commerce and Industry", to: "/work" },
+            { name: "Ministry of Commerce and Industry", to: "/vanijya" },
             { name: "Arista Vault", to: "/work" },
             { name: "MaAvatar", to: "/work" },
           ].map((p) => (
