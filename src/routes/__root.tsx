@@ -77,12 +77,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Nisha — Visual & Brand Designer" },
-      { name: "description", content: "Portfolio of Nisha, a visual designer crafting brand identities, digital experiences, and marketing design." },
-      { name: "author", content: "Nisha" },
-      { property: "og:site_name", content: "Nisha" },
+      { title: "Lovable App" },
+      { name: "description", content: "Converts Figma designs into functional websites, enabling direct generation from design files." },
+      { name: "author", content: "Lovable" },
+      { property: "og:title", content: "Lovable App" },
+      { property: "og:description", content: "Converts Figma designs into functional websites, enabling direct generation from design files." },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:card", content: "summary" },
+      { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:title", content: "Lovable App" },
+      { name: "twitter:description", content: "Converts Figma designs into functional websites, enabling direct generation from design files." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/9e67e69d-daa9-4a56-9105-6cfa9fd2ddac/id-preview-7db2188f--40a3bd54-eb42-43f3-8e3d-0cf95007eb29.lovable.app-1781713133332.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/9e67e69d-daa9-4a56-9105-6cfa9fd2ddac/id-preview-7db2188f--40a3bd54-eb42-43f3-8e3d-0cf95007eb29.lovable.app-1781713133332.png" },
     ],
     links: [
       {
