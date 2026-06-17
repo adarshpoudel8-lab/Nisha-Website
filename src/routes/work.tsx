@@ -11,6 +11,7 @@ import oichiiPamphletHeading from "@/assets/oichii-pamphlet-heading.png.asset.js
 import oichiiPamphlet01 from "@/assets/oichii-pamphlet-01.png.asset.json";
 import oichiiPamphlet02 from "@/assets/oichii-pamphlet-02.png.asset.json";
 import oichiiPamphletMockup from "@/assets/oichii-pamphlet-mockup.png.asset.json";
+import oichiiSocialHeading from "@/assets/oichii-social-heading.png.asset.json";
 
 
 import workOichii from "@/assets/oichii-menu.png.asset.json";
@@ -198,6 +199,15 @@ function WorkPage() {
           <img
             src={oichiiPamphletMockup.url}
             alt="OICHII Build Your Own Ramen pamphlet displayed on a stand beside a red vase with berry branches"
+            className="block w-full h-auto"
+          />
+        </section>
+
+        {/* OICHII Social Media heading + description */}
+        <section aria-label="Oichii social media" className="w-full">
+          <img
+            src={oichiiSocialHeading.url}
+            alt="Social Media — Oichii has an active presence on social media, where genuine customer feedback played an important role in building trust and relatability."
             className="block w-full h-auto"
           />
         </section>
