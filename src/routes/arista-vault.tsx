@@ -4,6 +4,7 @@ import heroImg from "@/assets/arista-hero.png.asset.json";
 import walletBotImg from "@/assets/arista-wallet-bot.png.asset.json";
 import detailsImg from "@/assets/arista-details.png.asset.json";
 import socialImg from "@/assets/arista-social-media.png.asset.json";
+import photographyBookImg from "@/assets/arista-photography-book.png.asset.json";
 
 const BLUE = "#1352ec";
 const YELLOW = "#ffe600";
@@ -89,6 +90,25 @@ function AristaVaultPage() {
             alt="Social Media — Instagram profile @aristavault: 54 posts, 20.1k followers, India's first smart luggage brand, as seen on Shark Tank India, with a 3x3 feed grid of product photography"
             className="w-full rounded-2xl object-cover"
           />
+        </section>
+
+        {/* PHOTOGRAPHY */}
+        <section aria-label="Photography" className="w-full overflow-hidden rounded-2xl bg-[#1a1a1a] px-6 py-12 md:px-16 md:py-20">
+          <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-2 md:gap-12">
+            <div className="text-center text-white md:text-left">
+              <h2 className="mb-6 text-4xl font-bold md:text-5xl lg:text-6xl">Photography</h2>
+              <p className="mx-auto max-w-md text-sm leading-relaxed text-white/90 md:mx-0 md:text-base">
+                This section includes my photography projects, where I showcase the versatility and beauty of smart products in various themes. From the ruggedness of adventure to the sophistication of fashion, this project showcases the timeless appeal of the product through the camera lens. Each image captures the uniqueness and character of leather, showcasing product versatility.
+              </p>
+            </div>
+            <div className="flex justify-center md:justify-end">
+              <img
+                src={photographyBookImg.url}
+                alt="Arista Vault Photography book cover featuring black and white product photography on a beach"
+                className="w-full max-w-md object-contain shadow-2xl"
+              />
+            </div>
+          </div>
         </section>
       </div>
     </main>
