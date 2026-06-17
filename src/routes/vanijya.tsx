@@ -83,6 +83,15 @@ function VanijyaPage() {
             className="block h-auto w-full"
           />
         </section>
+
+        {/* SOCIAL MEDIA HEADING */}
+        <section className="w-full pt-8 md:pt-12">
+          <img
+            src={socialHeading.url}
+            alt="Social Media"
+            className="block h-auto w-auto max-w-[260px] md:max-w-[340px]"
+          />
+        </section>
       </div>
     </main>
   );
