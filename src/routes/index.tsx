@@ -88,14 +88,9 @@ function Index() {
 
 
 
-        {/* SELECT WORK — exact frame */}
-        <section id="work" aria-label="Select Work" className="w-full">
-          <img
-            src={selectWorkFrame}
-            alt="Select Work — Brand & Visual Experience, Editorial & Marketing, Social Media & Communication, Brand Marketing & Visual Design"
-            className="block w-full h-auto"
-          />
-        </section>
+        {/* SELECT WORK — interactive hover-expand pills */}
+        <SelectWork />
+
 
 
         {/* THE PROCESS — pinned horizontal scroll */}
