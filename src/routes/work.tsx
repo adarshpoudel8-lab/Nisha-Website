@@ -88,22 +88,22 @@ function WorkPage() {
         {/* OICHII details — Challenge / Outcome / Delivered / Year */}
         <section
           aria-label="Oichii project details"
-          className="w-full py-8 md:py-12 grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-8"
+          className="w-full py-8 md:py-12 grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-8 items-start"
           style={{ color: "#0a0a0a" }}
         >
-          <div className="md:col-span-3">
+          <div className="md:col-span-3 self-start">
             <h3 className="text-2xl font-bold mb-5">The Challenge</h3>
             <p className="text-base leading-relaxed">
               Creating a brand identity for Oichii that felt simple yet full of character. The goal was to capture the warmth and authenticity of a ramen bar while avoiding overused, cliché Japanese visuals. It needed to feel inviting, modern, and memorable across everything— from the logo to the in-store elements.
             </p>
           </div>
-          <div className="md:col-span-3">
+          <div className="md:col-span-3 self-start">
             <h3 className="text-2xl font-bold mb-5">The Outcome</h3>
             <p className="text-base leading-relaxed">
               A cohesive and distinctive brand system that brings Oichii to life. From a minimal yet expressive logo to playful, self-made illustrations, every element works together to create a warm and recognizable identity. The brand feels balanced—rooted in Japanese inspiration but interpreted in a fresh, contemporary way.
             </p>
           </div>
-          <div className="md:col-span-4">
+          <div className="md:col-span-4 self-start">
             <h3 className="text-2xl font-bold mb-5">Delivered</h3>
             <ul className="text-base leading-relaxed space-y-1">
               <li>Logo Design</li>
@@ -116,7 +116,7 @@ function WorkPage() {
               <li>Canvas &amp; In-store Graphics</li>
             </ul>
           </div>
-          <div className="md:col-span-2">
+          <div className="md:col-span-2 self-start">
             <h3 className="text-2xl font-bold mb-5">Year</h3>
             <p className="text-base leading-relaxed">2026</p>
           </div>
