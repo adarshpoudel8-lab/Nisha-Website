@@ -8,6 +8,8 @@ import oichiiMenuHeading from "@/assets/oichii-menu-heading.png.asset.json";
 import oichiiMenuPoster from "@/assets/oichii-menu-poster.png.asset.json";
 import oichiiMenuMockup from "@/assets/oichii-menu-mockup.png.asset.json";
 import oichiiPamphletHeading from "@/assets/oichii-pamphlet-heading.png.asset.json";
+import oichiiPamphlet01 from "@/assets/oichii-pamphlet-01.png.asset.json";
+import oichiiPamphlet02 from "@/assets/oichii-pamphlet-02.png.asset.json";
 
 
 import workOichii from "@/assets/oichii-menu.png.asset.json";
