@@ -123,10 +123,10 @@ function WorkPage() {
         <section aria-label="Oichii color palette" className="w-full py-8 md:py-12">
           <div className="grid grid-cols-4 gap-4 md:gap-6">
             {[
-              { color: "#FBF7DC", label: "Cream" },
               { color: "#D1EBE8", label: "Light Blue" },
               { color: "#EFE0D1", label: "Beige" },
               { color: "#E31E24", label: "Red" },
+              { color: "#FBF7DC", label: "Cream" },
             ].map((s) => (
               <div
                 key={s.label}
