@@ -5,6 +5,7 @@ import oichiiDetails from "@/assets/oichii-details.png.asset.json";
 import oichiiSketches from "@/assets/oichii-sketches.png.asset.json";
 import oichiiLogoBanner from "@/assets/oichii-logo-banner.png.asset.json";
 import oichiiMenuHeading from "@/assets/oichii-menu-heading.png.asset.json";
+import oichiiMenuPoster from "@/assets/oichii-menu-poster.png.asset.json";
 
 
 import workOichii from "@/assets/oichii-menu.png.asset.json";
@@ -140,6 +141,15 @@ function WorkPage() {
           <img
             src={oichiiMenuHeading.url}
             alt="MENU — For Oichii Ramen Bar, I designed a self-illustrated menu that made the ordering experience feel warm, playful and visually inviting."
+            className="block w-full h-auto"
+          />
+        </section>
+
+        {/* OICHII menu poster */}
+        <section aria-label="Oichii menu poster" className="w-full">
+          <img
+            src={oichiiMenuPoster.url}
+            alt="OICHII menu poster with illustrated ramen bowl"
             className="block w-full h-auto"
           />
         </section>
