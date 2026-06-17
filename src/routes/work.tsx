@@ -6,6 +6,7 @@ import oichiiSketches from "@/assets/oichii-sketches.png.asset.json";
 import oichiiLogoBanner from "@/assets/oichii-logo-banner.png.asset.json";
 import oichiiMenuHeading from "@/assets/oichii-menu-heading.png.asset.json";
 import oichiiMenuPoster from "@/assets/oichii-menu-poster.png.asset.json";
+import oichiiMenuMockup from "@/assets/oichii-menu-mockup.png.asset.json";
 
 
 import workOichii from "@/assets/oichii-menu.png.asset.json";
@@ -150,6 +151,15 @@ function WorkPage() {
           <img
             src={oichiiMenuPoster.url}
             alt="OICHII menu poster with illustrated ramen bowl"
+            className="block w-full h-auto"
+          />
+        </section>
+
+        {/* OICHII menu mockup — open booklet on table */}
+        <section aria-label="Oichii menu mockup" className="w-full">
+          <img
+            src={oichiiMenuMockup.url}
+            alt="OICHII menu booklet open on a wooden table showing Shirunashi Tantanmen and Oichii Special Ramen pages"
             className="block w-full h-auto"
           />
         </section>
