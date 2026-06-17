@@ -5,6 +5,7 @@ import walletBotImg from "@/assets/arista-wallet-bot.png.asset.json";
 import detailsImg from "@/assets/arista-details.png.asset.json";
 import socialImg from "@/assets/arista-social-media.png.asset.json";
 import photographyBookImg from "@/assets/arista-photography-book.png.asset.json";
+import manipulationImg from "@/assets/arista-manipulation.png.asset.json";
 
 const BLUE = "#1352ec";
 const YELLOW = "#ffe600";
@@ -108,6 +109,25 @@ function AristaVaultPage() {
                 className="w-full max-w-md object-contain shadow-2xl"
               />
             </div>
+          </div>
+        </section>
+
+        {/* IMAGE MANIPULATION */}
+        <section aria-label="Image Manipulation" className="w-full overflow-hidden rounded-2xl bg-[#1a1a1a] px-6 pt-12 md:px-16 md:pt-20">
+          <div className="max-w-3xl">
+            <h2 className="text-4xl font-bold text-white md:text-5xl lg:text-6xl">
+              Image<br />Manipulation
+            </h2>
+            <p className="mt-8 text-sm leading-relaxed text-white/80 md:text-base">
+              This section includes my photography projects, where I showcase the versatility and beauty of smart products in various themes. From the ruggedness of adventure to the sophistication of fashion, this project showcases the timeless appeal of the product through the camera lens. Each image captures the uniqueness and character of leather, showcasing product versatility.
+            </p>
+          </div>
+          <div className="mt-12 -mx-6 md:-mx-16">
+            <img
+              src={manipulationImg.url}
+              alt="Close-up photo manipulation of the Arista Vault wallet revealing a glowing circuit board interior"
+              className="w-full object-cover"
+            />
           </div>
         </section>
       </div>
