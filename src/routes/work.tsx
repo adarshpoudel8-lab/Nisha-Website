@@ -8,6 +8,8 @@ import oichiiMenuHeading from "@/assets/oichii-menu-heading.png.asset.json";
 import oichiiMenuPoster from "@/assets/oichii-menu-poster.png.asset.json";
 import oichiiMenuMockup from "@/assets/oichii-menu-mockup.png.asset.json";
 import oichiiPamphletHeading from "@/assets/oichii-pamphlet-heading.png.asset.json";
+import oichiiPamphlet01 from "@/assets/oichii-pamphlet-01.png.asset.json";
+import oichiiPamphlet02 from "@/assets/oichii-pamphlet-02.png.asset.json";
 
 
 import workOichii from "@/assets/oichii-menu.png.asset.json";
@@ -172,6 +174,22 @@ function WorkPage() {
             alt="Pamphlet — This pamphlet was designed to make the process of customising ramen feel simple and enjoyable."
             className="block w-full h-auto"
           />
+        </section>
+
+        {/* OICHII pamphlet spreads — two pages side by side */}
+        <section aria-label="Oichii pamphlet pages" className="w-full">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+            <img
+              src={oichiiPamphlet01.url}
+              alt="OICHII Build Your Own Ramen pamphlet page 1 — Circle Your Preference"
+              className="block w-full h-auto"
+            />
+            <img
+              src={oichiiPamphlet02.url}
+              alt="OICHII Build Your Own Ramen pamphlet page 2 — Broth, Noodles, Add Ons and Toppings"
+              className="block w-full h-auto"
+            />
+          </div>
         </section>
 
       </div>
