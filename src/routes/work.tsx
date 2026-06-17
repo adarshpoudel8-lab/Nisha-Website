@@ -13,6 +13,7 @@ import oichiiPamphlet02 from "@/assets/oichii-pamphlet-02.png.asset.json";
 import oichiiPamphletMockup from "@/assets/oichii-pamphlet-mockup.png.asset.json";
 import oichiiSocialHeading from "@/assets/oichii-social-heading.png.asset.json";
 import oichiiSocialPost from "@/assets/oichii-social-post.png.asset.json";
+import oichiiFlagHeading from "@/assets/oichii-flag-heading.png.asset.json";
 
 
 import workOichii from "@/assets/oichii-menu.png.asset.json";
@@ -218,6 +219,15 @@ function WorkPage() {
           <img
             src={oichiiSocialPost.url}
             alt="Instagram post from reetikarajpaswan tagging oichiitheramenbar with photo of the menu and customer testimonials"
+            className="block w-full h-auto"
+          />
+        </section>
+
+        {/* OICHII Flag Design heading + description */}
+        <section aria-label="Oichii flag design" className="w-full">
+          <img
+            src={oichiiFlagHeading.url}
+            alt="Flag Design — A digitally illustrated flag design created for Oichii Ramen Bar's interior space, printed on canvas and used as hanging decor."
             className="block w-full h-auto"
           />
         </section>
