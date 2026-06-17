@@ -54,29 +54,24 @@ function Index() {
       <div className="mx-auto flex max-w-[1400px] flex-col gap-6">
         {/* NAV */}
         <nav
-          className="flex items-center justify-between rounded-full px-6 py-3 md:px-8"
+          className="flex items-center justify-between rounded-full px-4 py-2.5 sm:px-6 sm:py-3 md:px-8"
           style={{ backgroundColor: YELLOW }}
         >
           <a href="#top" className="flex items-center" aria-label="Nisha — Home">
-            <img src={logo.url} alt="Nisha logo" className="h-10 w-auto md:h-12" />
+            <img src={logo.url} alt="Nisha logo" className="h-8 w-auto sm:h-10 md:h-12" />
           </a>
           <ul
-            className="flex items-center gap-4 text-base font-medium md:gap-10"
+            className="flex items-center gap-2 text-sm font-medium sm:gap-4 sm:text-base md:gap-10"
             style={{ color: "#111" }}
           >
-            <li><a href="#about" className="px-2 py-1 hover:opacity-70">About</a></li>
+            <li><a href="#about" className="px-1.5 py-1 hover:opacity-70 sm:px-2">About</a></li>
             <li>
-              <Link
-                to="/work"
-                className="px-2 py-1 hover:opacity-70"
-              >
-                Work
-              </Link>
+              <Link to="/work" className="px-1.5 py-1 hover:opacity-70 sm:px-2">Work</Link>
             </li>
             <li>
               <a
                 href="#contact"
-                className="rounded-full px-6 py-2.5 font-medium text-white transition-opacity hover:opacity-90"
+                className="rounded-full px-4 py-2 font-medium text-white transition-opacity hover:opacity-90 sm:px-6 sm:py-2.5"
                 style={{ backgroundColor: BLUE }}
               >
                 Contact
@@ -411,22 +406,22 @@ function ProcessSection() {
         >
           <div
             ref={trackRef}
-            className="flex h-full items-center gap-16 px-12 will-change-transform md:gap-24 md:px-20"
+            className="flex h-full items-center gap-10 px-6 will-change-transform sm:gap-16 sm:px-12 md:gap-24 md:px-20"
             style={{
               width: "max-content",
               transform: `translate3d(${translateX}px, 0, 0)`,
             }}
           >
             <h2
-              className="shrink-0 text-[12vw] font-black leading-[0.85] tracking-tight md:text-[8vw]"
+              className="shrink-0 text-[14vw] font-black leading-[0.85] tracking-tight md:text-[8vw]"
               style={{ color: BLUE }}
             >
               THE<br />PROCESS
             </h2>
             {PROCESS_STEPS.map((s) => (
-              <article key={s.n} className="shrink-0" style={{ width: "min(360px, 26vw)" }}>
+              <article key={s.n} className="shrink-0" style={{ width: "clamp(260px, 78vw, 360px)" }}>
                 <p className="text-base font-bold" style={{ color: BLUE }}>{s.n}</p>
-                <h3 className="mt-3 text-3xl font-black leading-[1.05] md:text-4xl" style={{ color: BLUE }}>
+                <h3 className="mt-3 text-2xl font-black leading-[1.05] sm:text-3xl md:text-4xl" style={{ color: BLUE }}>
                   {s.t}
                 </h3>
                 <p className="mt-5 text-[13px] font-semibold leading-relaxed" style={{ color: BLUE }}>
@@ -458,7 +453,7 @@ function SelectWork() {
             Select Work
           </h2>
         </div>
-        <div className="flex w-full gap-4 px-6 py-10 md:gap-5 md:px-10 md:py-14" style={{ height: "min(62vh, 560px)" }}>
+        <div className="flex w-full flex-col gap-3 px-4 py-6 sm:px-6 sm:py-8 md:flex-row md:gap-5 md:px-10 md:py-14 md:h-[min(62vh,560px)]">
 
         {WORK_ITEMS.map((item, i) => {
           const isActive = active === i;
@@ -470,13 +465,14 @@ function SelectWork() {
               onFocus={() => setActive(i)}
               onClick={() => setActive(i)}
               aria-label={`${item.n} ${item.name}`}
-              className="group relative overflow-hidden rounded-full border-2 transition-[flex-grow,border-radius] duration-700 ease-[cubic-bezier(0.65,0,0.35,1)] focus:outline-none"
+              className="group relative overflow-hidden rounded-3xl border-2 transition-[flex-grow,border-radius,min-height] duration-700 ease-[cubic-bezier(0.65,0,0.35,1)] focus:outline-none md:rounded-full"
               style={{
                 borderColor: BLUE,
                 flexGrow: isActive ? 6 : 1,
                 flexBasis: 0,
-                borderRadius: isActive ? 40 : 9999,
+                borderRadius: isActive ? 32 : undefined,
                 backgroundColor: isActive ? item.bg : "#ffffff",
+                minHeight: isActive ? 260 : 72,
               }}
             >
               {/* Image background — only where the artwork already belongs */}

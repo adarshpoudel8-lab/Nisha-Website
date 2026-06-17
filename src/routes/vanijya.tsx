@@ -72,27 +72,27 @@ function VanijyaPage() {
     <main className="min-h-screen bg-white px-4 py-4 md:px-8 md:py-6">
       <div className="mx-auto flex max-w-[1400px] flex-col gap-6">
         <nav
-          className="flex items-center justify-between rounded-full px-6 py-3 md:px-8"
+          className="flex items-center justify-between rounded-full px-4 py-2.5 sm:px-6 sm:py-3 md:px-8"
           style={{ backgroundColor: YELLOW, border: `2px solid ${BLUE}` }}
         >
           <Link to="/" className="flex items-center" aria-label="Nisha — Home">
-            <img src={logo.url} alt="Nisha logo" className="h-10 w-auto md:h-12" />
+            <img src={logo.url} alt="Nisha logo" className="h-8 w-auto sm:h-10 md:h-12" />
           </Link>
           <ul
-            className="flex items-center gap-4 text-base font-medium md:gap-10"
+            className="flex items-center gap-2 text-sm font-medium sm:gap-4 sm:text-base md:gap-10"
             style={{ color: "#111" }}
           >
             <li>
-              <Link to="/" className="px-2 py-1 hover:opacity-70">About</Link>
+              <Link to="/" className="px-1.5 py-1 hover:opacity-70 sm:px-2">About</Link>
             </li>
             <li>
-              <Link to="/work" className="px-2 py-1 hover:opacity-70">Work</Link>
+              <Link to="/work" className="px-1.5 py-1 hover:opacity-70 sm:px-2">Work</Link>
             </li>
             <li>
               <Link
                 to="/"
                 hash="contact"
-                className="rounded-full px-6 py-2.5 font-medium text-white transition-opacity hover:opacity-90"
+                className="rounded-full px-4 py-2 font-medium text-white transition-opacity hover:opacity-90 sm:px-6 sm:py-2.5"
                 style={{ backgroundColor: BLUE }}
               >
                 Contact
@@ -245,26 +245,26 @@ function VanijyaPage() {
         </section>
 
         {/* Credits section */}
-        <section aria-label="Credits" className="w-full mt-16" style={{ backgroundColor: "#0060CE" }}>
-          <div className="max-w-[1400px] mx-auto px-8 md:px-16 pt-20 pb-0">
-            <h2 className="font-bold" style={{ color: "#FFE600", fontSize: "44px", lineHeight: 1, fontFamily: "'Manrope', sans-serif" }}>
+        <section aria-label="Credits" className="w-full mt-10 md:mt-16" style={{ backgroundColor: "#0060CE" }}>
+          <div className="max-w-[1400px] mx-auto px-5 sm:px-8 md:px-16 pt-12 md:pt-20 pb-0">
+            <h2 className="font-bold" style={{ color: "#FFE600", fontSize: "clamp(28px, 6vw, 44px)", lineHeight: 1, fontFamily: "'Manrope', sans-serif" }}>
               Credits
             </h2>
             <p
-              className="mt-10 max-w-[760px] font-normal"
-              style={{ color: "#ffffff", fontSize: "20px", lineHeight: 1.5, fontFamily: "'Manrope', sans-serif" }}
+              className="mt-6 md:mt-10 max-w-[760px] font-normal"
+              style={{ color: "#ffffff", fontSize: "clamp(15px, 3.6vw, 20px)", lineHeight: 1.5, fontFamily: "'Manrope', sans-serif" }}
             >
               For Vanijya, I designed editorial and marketing materials for the Ministry of Commerce and Industry. The work included a weekly international trade newsletter, a 58-page achievements booklet, a 2024 wall calendar, and social media creatives for the G20 Trade and Investment Ministerial Meeting in Jaipur. Each piece was crafted to communicate complex trade information with clarity, while maintaining a consistent visual language that reflected the dignity and scale of the Government of India.
             </p>
             <p
-              className="mt-12 font-bold tracking-wide"
-              style={{ color: "#FFE600", fontSize: "18px", letterSpacing: "0.05em", fontFamily: "'Manrope', sans-serif" }}
+              className="mt-8 md:mt-12 font-bold tracking-wide"
+              style={{ color: "#FFE600", fontSize: "clamp(14px, 2.5vw, 18px)", letterSpacing: "0.05em", fontFamily: "'Manrope', sans-serif" }}
             >
               VIEW ANOTHER PROJECT
             </p>
           </div>
 
-          <div className="max-w-[1400px] mx-auto px-8 md:px-16 mt-10 pb-20">
+          <div className="max-w-[1400px] mx-auto px-5 sm:px-8 md:px-16 mt-6 md:mt-10 pb-12 md:pb-20">
             {[
               { name: "Oichii-The Ramen Bar\n", to: "/work" },
               { name: "Arista Vault", to: "/work" },
@@ -273,8 +273,8 @@ function VanijyaPage() {
               <Link
                 key={p.name}
                 to={p.to}
-                className="block border-t border-white/30 py-10 font-bold hover:opacity-80 transition-opacity"
-                style={{ color: "#ffffff", fontSize: "56px", lineHeight: 1.1, fontFamily: "'Manrope', sans-serif" }}
+                className="block border-t border-white/30 py-6 md:py-10 font-bold hover:opacity-80 transition-opacity"
+                style={{ color: "#ffffff", fontSize: "clamp(26px, 7vw, 56px)", lineHeight: 1.1, fontFamily: "'Manrope', sans-serif" }}
               >
                 {p.name}
               </Link>
