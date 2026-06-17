@@ -145,20 +145,20 @@ function Index() {
         {/* CONTACT */}
         <section
           id="contact"
-          className="rounded-3xl px-10 py-14 md:px-16 md:py-16"
-          style={{ backgroundColor: BLUE, aspectRatio: "1528 / 722" }}
+          className="rounded-3xl px-8 py-16 md:px-14 md:py-20 lg:px-16 lg:py-24"
+          style={{ backgroundColor: BLUE }}
         >
-          <h2 className="font-sans text-4xl font-black leading-[0.95] tracking-tight text-white md:text-6xl lg:text-7xl">
+          <h2 className="font-sans text-6xl font-black leading-[0.9] tracking-tight text-white md:text-8xl lg:text-9xl">
             LET'S WORK<br />
             <span style={{ color: YELLOW }}>TOGETHER!</span>
           </h2>
-          <p className="mt-8 max-w-xs text-sm leading-snug text-white">
+          <p className="mt-8 max-w-sm text-base leading-relaxed text-white md:text-lg">
             Ready to bring your creative vision to life? Let's collaborate and create something amazing.
           </p>
           <div className="mt-10 h-px w-full bg-white/40" />
           <a
             href="mailto:hello@nisha.design"
-            className="mt-6 inline-block rounded-full px-6 py-2.5 text-sm font-medium"
+            className="mt-6 inline-block rounded-full px-7 py-3 text-sm font-semibold"
             style={{ backgroundColor: YELLOW, color: "#000" }}
           >
             Get in Touch
