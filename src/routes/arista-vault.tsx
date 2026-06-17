@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import logo from "@/assets/nisha-logo.png.asset.json";
 import heroImg from "@/assets/arista-hero.png.asset.json";
 import walletBotImg from "@/assets/arista-wallet-bot.png.asset.json";
+import detailsImg from "@/assets/arista-details.png.asset.json";
 
 const BLUE = "#1352ec";
 const YELLOW = "#ffe600";
@@ -70,7 +71,15 @@ function AristaVaultPage() {
             className="w-full object-contain"
           />
         </section>
-      </div>
+
+        {/* DETAILS — Challenge / Outcome / Delivered / Year */}
+        <section aria-label="Project details" className="w-full pb-8">
+          <img
+            src={detailsImg.url}
+            alt="The Challenge, The Outcome, Delivered, Year — 2021"
+            className="w-full object-contain"
+          />
+        </section>
     </main>
   );
 }
