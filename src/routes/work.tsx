@@ -12,6 +12,7 @@ import oichiiPamphlet01 from "@/assets/oichii-pamphlet-01.png.asset.json";
 import oichiiPamphlet02 from "@/assets/oichii-pamphlet-02.png.asset.json";
 import oichiiPamphletMockup from "@/assets/oichii-pamphlet-mockup.png.asset.json";
 import oichiiSocialHeading from "@/assets/oichii-social-heading.png.asset.json";
+import oichiiSocialPost from "@/assets/oichii-social-post.png.asset.json";
 
 
 import workOichii from "@/assets/oichii-menu.png.asset.json";
@@ -208,6 +209,15 @@ function WorkPage() {
           <img
             src={oichiiSocialHeading.url}
             alt="Social Media — Oichii has an active presence on social media, where genuine customer feedback played an important role in building trust and relatability."
+            className="block w-full h-auto"
+          />
+        </section>
+
+        {/* OICHII Social Media post — Instagram screenshot */}
+        <section aria-label="Oichii social media post" className="w-full">
+          <img
+            src={oichiiSocialPost.url}
+            alt="Instagram post from reetikarajpaswan tagging oichiitheramenbar with photo of the menu and customer testimonials"
             className="block w-full h-auto"
           />
         </section>
