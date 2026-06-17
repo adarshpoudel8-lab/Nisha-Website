@@ -145,6 +145,15 @@ function WorkPage() {
           />
         </section>
 
+        {/* OICHII menu poster */}
+        <section aria-label="Oichii menu poster" className="w-full">
+          <img
+            src={oichiiMenuPoster.url}
+            alt="OICHII menu poster with illustrated ramen bowl"
+            className="block w-full h-auto"
+          />
+        </section>
+
       </div>
     </main>
 
