@@ -448,7 +448,7 @@ function SelectWork() {
     <section id="work" aria-label="Select Work" className="w-full">
       <div className="overflow-hidden rounded-2xl border-2" style={{ borderColor: BLUE, backgroundColor: "#ffffff" }}>
         <div className="flex items-center justify-center py-5 md:py-6" style={{ backgroundColor: BLUE }}>
-          <h2 className="text-3xl font-black tracking-tight md:text-5xl" style={{ color: "#ffffff" }}>
+          <h2 className="text-3xl font-bold tracking-tight md:text-[44px]" style={{ color: "#ffffff", fontFamily: "'Inter', 'Helvetica Neue', Arial, sans-serif", fontWeight: 700, letterSpacing: "-0.01em" }}>
             Select Work
           </h2>
         </div>
@@ -494,13 +494,14 @@ function SelectWork() {
               {/* Inactive content (pill) — hidden when active */}
               <div
                 className="absolute inset-0 flex flex-col items-center justify-center px-3 text-center transition-opacity duration-500"
-                style={{ opacity: isActive ? 0 : 1, color: BLUE, pointerEvents: isActive ? "none" : "auto" }}
+                style={{ opacity: isActive ? 0 : 1, color: BLUE, pointerEvents: isActive ? "none" : "auto", fontFamily: "'Inter', 'Helvetica Neue', Arial, sans-serif" }}
               >
-                <span className="text-3xl font-black md:text-4xl">{item.n}</span>
-                <span className="mt-6 whitespace-pre-line text-[11px] font-bold leading-tight md:text-xs">
+                <span style={{ fontSize: "clamp(2rem, 3.4vw, 2.75rem)", fontWeight: 700, letterSpacing: "-0.01em", lineHeight: 1 }}>{item.n}</span>
+                <span className="mt-5 whitespace-pre-line" style={{ fontSize: "clamp(0.8rem, 0.95vw, 0.95rem)", fontWeight: 700, lineHeight: 1.25, letterSpacing: "0.005em" }}>
                   {item.desc}
                 </span>
               </div>
+
 
               {/* Active content — only when artwork doesn't have baked text */}
               {!item.hasBakedText ? (
