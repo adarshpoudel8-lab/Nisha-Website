@@ -11,6 +11,7 @@ import detailsImg from "@/assets/vanijya-details.png.asset.json";
 import socialHeading from "@/assets/vanijya-social-heading.png.asset.json";
 import newsletterHeading from "@/assets/vanijya-newsletter-heading.png.asset.json";
 import newsletterMockup from "@/assets/vanijya-newsletter-mockup.png.asset.json";
+import newsletterSpread from "@/assets/vanijya-newsletter-spread.png.asset.json";
 import socialJaipurDayOne from "@/assets/vanijya-social-jaipur-day-1.png.asset.json";
 import socialJaipurDayTwo from "@/assets/vanijya-social-jaipur-day-2.png.asset.json";
 import socialJaipurCulture from "@/assets/vanijya-social-jaipur-culture.png.asset.json";
@@ -161,6 +162,14 @@ function VanijyaPage() {
             <img
               src={newsletterMockup.url}
               alt="Vanijya newsletter Edition 1 print mockup held over a wooden cafe table with laptop and phone"
+              loading="lazy"
+              className="block h-auto w-full rounded-[8px]"
+            />
+          </div>
+          <div className="mt-8 md:mt-12">
+            <img
+              src={newsletterSpread.url}
+              alt="Vanijya newsletter India-centric News inner spread showing trade and economy articles"
               loading="lazy"
               className="block h-auto w-full rounded-[8px]"
             />
