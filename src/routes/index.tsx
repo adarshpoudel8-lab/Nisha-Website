@@ -645,14 +645,12 @@ function ServicesAccordion() {
                   }}
                 >
                   <span
-                    className="text-base md:text-xl"
-                    style={{ fontWeight: 500, opacity: 1 }}
+                    style={{ fontWeight: 500, fontSize: "clamp(0.9rem, 1.35vw, 1.25rem)", lineHeight: 1 }}
                   >
                     {s.n}
                   </span>
                   <span
-                    className="text-3xl md:text-[3.25rem] lg:text-[3.75rem]"
-                    style={{ fontWeight: 800, letterSpacing: "-0.025em", lineHeight: 1 }}
+                    style={{ fontWeight: 800, letterSpacing: "-0.025em", lineHeight: 1, fontSize: "clamp(1.75rem, 3.4vw, 3rem)" }}
                   >
                     {s.t}
                   </span>
