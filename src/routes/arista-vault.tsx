@@ -98,10 +98,10 @@ function AristaVaultPage() {
         </section>
 
         {/* PHOTOGRAPHY */}
-        <section aria-label="Photography" className="w-full overflow-hidden rounded-2xl bg-[#1a1a1a] px-6 py-12 md:px-16 md:py-20">
-          <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-2 md:gap-12">
+        <section aria-label="Photography" className="w-full overflow-hidden rounded-2xl bg-[#1a1a1a] px-5 py-10 sm:px-8 sm:py-12 md:px-16 md:py-20">
+          <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-2 md:gap-12">
             <div className="text-center text-white md:text-left">
-              <h2 className="mb-6 text-4xl font-bold md:text-5xl lg:text-6xl">Photography</h2>
+              <h2 className="mb-4 text-3xl font-bold sm:mb-6 sm:text-4xl md:text-5xl lg:text-6xl">Photography</h2>
               <p className="mx-auto max-w-md text-sm leading-relaxed text-white/90 md:mx-0 md:text-base">
                 This section includes my photography projects, where I showcase the versatility and beauty of smart products in various themes. From the ruggedness of adventure to the sophistication of fashion, this project showcases the timeless appeal of the product through the camera lens. Each image captures the uniqueness and character of leather, showcasing product versatility.
               </p>
@@ -117,16 +117,16 @@ function AristaVaultPage() {
         </section>
 
         {/* IMAGE MANIPULATION */}
-        <section aria-label="Image Manipulation" className="w-full overflow-hidden rounded-2xl bg-[#1a1a1a] px-6 pt-12 md:px-16 md:pt-20">
+        <section aria-label="Image Manipulation" className="w-full overflow-hidden rounded-2xl bg-[#1a1a1a] px-5 pt-10 sm:px-8 sm:pt-12 md:px-16 md:pt-20">
           <div className="max-w-3xl">
-            <h2 className="text-4xl font-bold text-white md:text-5xl lg:text-6xl">
+            <h2 className="text-3xl font-bold text-white sm:text-4xl md:text-5xl lg:text-6xl">
               Image<br />Manipulation
             </h2>
-            <p className="mt-8 text-sm leading-relaxed text-white/80 md:text-base">
+            <p className="mt-6 text-sm leading-relaxed text-white/80 sm:mt-8 md:text-base">
               This section includes my photography projects, where I showcase the versatility and beauty of smart products in various themes. From the ruggedness of adventure to the sophistication of fashion, this project showcases the timeless appeal of the product through the camera lens. Each image captures the uniqueness and character of leather, showcasing product versatility.
             </p>
           </div>
-          <div className="mt-12 -mx-6 md:-mx-16">
+          <div className="mt-10 -mx-5 sm:mt-12 sm:-mx-8 md:-mx-16">
             <img
               src={manipulationImg.url}
               alt="Close-up photo manipulation of the Arista Vault wallet revealing a glowing circuit board interior"
