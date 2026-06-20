@@ -57,21 +57,21 @@ function Index() {
           className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-2 rounded-full px-3 py-2 sm:flex sm:justify-between sm:px-6 sm:py-3 md:px-8"
           style={{ backgroundColor: YELLOW }}
         >
-          <a href="#top" className="flex min-w-0 items-center" aria-label="Nisha — Home">
+          <a href="#top" className="flex min-w-0 items-center transition-transform duration-200 hover:scale-[1.03] cursor-pointer" aria-label="Nisha — Home">
             <img src={logo.url} alt="Nisha logo" className="h-7 w-auto shrink-0 sm:h-10 md:h-12" />
           </a>
           <ul
             className="flex min-w-0 items-center justify-end gap-1 text-[13px] font-medium sm:gap-4 sm:text-base md:gap-10"
             style={{ color: "#111" }}
           >
-            <li><a href="#about" className="px-1 py-1 hover:opacity-70 sm:px-2">About</a></li>
+            <li><a href="#about" className="px-1 py-1 transition-opacity duration-200 hover:opacity-70 cursor-pointer sm:px-2">About</a></li>
             <li>
-              <Link to="/work" className="px-1 py-1 hover:opacity-70 sm:px-2">Work</Link>
+              <Link to="/work" className="px-1 py-1 transition-opacity duration-200 hover:opacity-70 cursor-pointer sm:px-2">Work</Link>
             </li>
             <li>
               <a
                 href="#contact"
-                className="rounded-full px-3 py-1.5 font-medium text-white transition-opacity hover:opacity-90 sm:px-6 sm:py-2.5"
+                className="rounded-full px-3 py-1.5 font-medium text-white transition-all duration-200 hover:opacity-90 hover:scale-[1.03] cursor-pointer sm:px-6 sm:py-2.5"
                 style={{ backgroundColor: BLUE }}
               >
                 Contact
@@ -162,7 +162,7 @@ function Index() {
           >
             I design for the moment<br />
             things start to make{" "}
-            <span className="group relative inline-block cursor-default align-baseline">
+            <span className="group relative inline-block cursor-pointer align-baseline">
               <span className="transition-opacity duration-150 group-hover:opacity-0" style={{ color: "#ffffff" }}>
                 ?
               </span>
@@ -192,7 +192,7 @@ function Index() {
           <div className="mt-6 h-px w-full bg-white/40" />
           <a
             href="mailto:hello@nisha.design"
-            className="mt-5 inline-block rounded-full px-8 py-3.5 text-base font-semibold"
+            className="mt-5 inline-block rounded-full px-8 py-3.5 text-base font-semibold transition-all duration-200 hover:scale-[1.04] hover:shadow-lg cursor-pointer"
             style={{ backgroundColor: YELLOW, color: "#000" }}
           >
             Get in Touch
@@ -371,7 +371,7 @@ function HeroMorph() {
                   key={item.label}
                   href="#"
                   aria-label={item.label}
-                  className="absolute z-30 block transition-transform hover:-translate-y-1 hover:drop-shadow-xl"
+                  className="absolute z-30 block transition-all duration-200 hover:-translate-y-1 hover:drop-shadow-xl cursor-pointer"
                   style={{
                     left: item.left,
                     top: "59.5%",
@@ -538,8 +538,8 @@ function SelectWork() {
               onClick={() => setActive(i)}
               aria-label={`${item.n} ${item.name}`}
               className={[
-                "group relative overflow-hidden border-2 transition-[width,background-color] duration-700 ease-[cubic-bezier(0.65,0,0.35,1)] focus:outline-none md:h-full",
-                isActive ? "md:w-[535px] rounded-[1.35rem]" : "md:w-[185px] rounded-full",
+                "group relative overflow-hidden border-2 transition-[width,background-color] duration-700 ease-[cubic-bezier(0.65,0,0.35,1)] focus:outline-none md:h-full cursor-pointer hover:shadow-lg",
+                isActive ? "md:w-[535px] rounded-[1.35rem]" : "md:w-[185px] rounded-full hover:scale-[1.02]",
               ].join(" ")}
               style={{
                 borderColor: BLUE,
@@ -713,7 +713,7 @@ function ServicesAccordion() {
                 <button
                   type="button"
                   onClick={() => setOpen(isOpen ? null : i)}
-                  className="flex w-full items-start gap-2 px-4 py-6 text-left sm:gap-3 sm:px-6 md:gap-5 md:px-12 md:py-10"
+                  className="flex w-full items-start gap-2 px-4 py-6 text-left sm:gap-3 sm:px-6 md:gap-5 md:px-12 md:py-10 cursor-pointer transition-opacity duration-200 hover:opacity-80"
                   aria-expanded={isOpen}
                   style={{
                     color: "#ffffff",
