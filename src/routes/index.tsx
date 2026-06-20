@@ -379,7 +379,7 @@ function HeroMorph() {
                   key={item.label}
                   href="#"
                   aria-label={item.label}
-                  className="absolute z-30 block transition-transform hover:-translate-y-1 hover:drop-shadow-xl"
+                  className="btn-hover absolute z-30 block"
                   style={{
                     left: item.left,
                     top: "59.5%",
@@ -391,6 +391,7 @@ function HeroMorph() {
                 >
                   <img src={item.src} alt="" aria-hidden className="w-full select-none" draggable={false} />
                 </a>
+
               );
             })}
           </div>
