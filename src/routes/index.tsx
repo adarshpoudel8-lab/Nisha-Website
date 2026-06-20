@@ -57,21 +57,21 @@ function Index() {
           className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-2 rounded-full px-3 py-2 sm:flex sm:justify-between sm:px-6 sm:py-3 md:px-8"
           style={{ backgroundColor: YELLOW }}
         >
-          <a href="#top" className="flex min-w-0 items-center" aria-label="Nisha — Home">
+          <a href="#top" className="flex min-w-0 items-center transition-transform duration-200 hover:scale-[1.03] cursor-pointer" aria-label="Nisha — Home">
             <img src={logo.url} alt="Nisha logo" className="h-7 w-auto shrink-0 sm:h-10 md:h-12" />
           </a>
           <ul
             className="flex min-w-0 items-center justify-end gap-1 text-[13px] font-medium sm:gap-4 sm:text-base md:gap-10"
             style={{ color: "#111" }}
           >
-            <li><a href="#about" className="px-1 py-1 hover:opacity-70 sm:px-2">About</a></li>
+            <li><a href="#about" className="px-1 py-1 transition-opacity duration-200 hover:opacity-70 cursor-pointer sm:px-2">About</a></li>
             <li>
-              <Link to="/work" className="px-1 py-1 hover:opacity-70 sm:px-2">Work</Link>
+              <Link to="/work" className="px-1 py-1 transition-opacity duration-200 hover:opacity-70 cursor-pointer sm:px-2">Work</Link>
             </li>
             <li>
               <a
                 href="#contact"
-                className="rounded-full px-3 py-1.5 font-medium text-white transition-opacity hover:opacity-90 sm:px-6 sm:py-2.5"
+                className="rounded-full px-3 py-1.5 font-medium text-white transition-all duration-200 hover:opacity-90 hover:scale-[1.03] cursor-pointer sm:px-6 sm:py-2.5"
                 style={{ backgroundColor: BLUE }}
               >
                 Contact
