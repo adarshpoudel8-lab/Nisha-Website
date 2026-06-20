@@ -728,7 +728,7 @@ function ServicesAccordion() {
                 <button
                   type="button"
                   onClick={() => setOpen(isOpen ? null : i)}
-                  className="flex w-full items-start gap-2 px-4 py-6 text-left sm:gap-3 sm:px-6 md:gap-5 md:px-12 md:py-10"
+                  className="flex w-full items-start gap-2 px-4 py-6 text-left transition-colors hover:bg-white/10 sm:gap-3 sm:px-6 md:gap-5 md:px-12 md:py-10"
                   aria-expanded={isOpen}
                   style={{
                     color: "#ffffff",
