@@ -519,7 +519,7 @@ const WORK_ITEMS = [
 ];
 
 function SelectWork() {
-  const [active, setActive] = useState<number | null>(null);
+  const [active, setActive] = useState(0);
   return (
     <section id="work" aria-label="Select Work" className="w-full">
       <div className="overflow-hidden rounded-2xl border-2" style={{ borderColor: BLUE, backgroundColor: "#ffffff" }}>
@@ -528,7 +528,7 @@ function SelectWork() {
             Select Work
           </h2>
         </div>
-        <div className="flex w-full flex-col gap-3 px-3 py-5 sm:px-6 sm:py-8 md:flex-row md:items-center md:justify-center md:gap-5 md:px-10 md:py-14 md:h-[min(62vh,560px)]">
+        <div className="flex w-full flex-col gap-3 px-3 py-5 sm:px-6 sm:py-8 md:flex-row md:gap-5 md:px-10 md:py-14 md:h-[min(62vh,560px)]">
 
         {WORK_ITEMS.map((item, i) => {
           const isActive = active === i;
@@ -537,22 +537,22 @@ function SelectWork() {
               key={item.n}
               type="button"
               onMouseEnter={() => setActive(i)}
-              onMouseLeave={() => setActive(null)}
               onFocus={() => setActive(i)}
-              onBlur={() => setActive(null)}
+              onClick={() => setActive(i)}
               aria-label={`${item.n} ${item.name}`}
               className={[
-                "group relative overflow-hidden rounded-2xl border-2 transition-all duration-700 ease-[cubic-bezier(0.65,0,0.35,1)] focus:outline-none sm:rounded-3xl md:rounded-full",
+                "group relative overflow-hidden rounded-2xl border-2 transition-[flex-grow,border-radius,min-height] duration-700 ease-[cubic-bezier(0.65,0,0.35,1)] focus:outline-none sm:rounded-3xl md:rounded-full flex-1 !min-h-[110px]",
+                isActive ? "md:!min-h-[230px]" : "md:!min-h-[66px]",
                 isActive ? "md:flex-[6]" : "md:flex-1",
               ].join(" ")}
               style={{
                 borderColor: BLUE,
                 flexBasis: 0,
-                minHeight: 110,
+                borderRadius: isActive ? 24 : undefined,
                 backgroundColor: isActive ? item.bg : "#ffffff",
               }}
             >
-              {/* Image background */}
+              {/* Image background — only where the artwork already belongs */}
               {item.img ? (
                 <img
                   src={item.img}
@@ -570,7 +570,7 @@ function SelectWork() {
                 }}
               />
 
-              {/* Inactive content (pill) */}
+              {/* Inactive content (pill) — hidden when active */}
               <div
                 className="absolute inset-0 flex flex-col items-center justify-center px-3 text-center transition-opacity duration-500"
                 style={{ opacity: isActive ? 0 : 1, color: BLUE, pointerEvents: isActive ? "none" : "auto", fontFamily: "'Inter', 'Helvetica Neue', Arial, sans-serif" }}
@@ -581,7 +581,8 @@ function SelectWork() {
                 </span>
               </div>
 
-              {/* Active content */}
+
+              {/* Active content — only when artwork doesn't have baked text */}
               {!item.hasBakedText ? (
                 <div
                   className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center transition-opacity duration-500"
