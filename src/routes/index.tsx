@@ -538,8 +538,8 @@ function SelectWork() {
               onClick={() => setActive(i)}
               aria-label={`${item.n} ${item.name}`}
               className={[
-                "group relative overflow-hidden border-2 transition-all duration-700 ease-[cubic-bezier(0.65,0,0.35,1)] focus:outline-none md:h-full",
-                isActive ? "md:w-[520px] rounded-[2.25rem]" : "md:w-[170px] rounded-full",
+                "group relative overflow-hidden border-2 transition-[width,background-color,border-radius] duration-700 ease-[cubic-bezier(0.65,0,0.35,1)] focus:outline-none md:h-full",
+                isActive ? "md:w-[535px] rounded-[1.35rem]" : "md:w-[185px] rounded-full",
               ].join(" ")}
               style={{
                 borderColor: BLUE,
@@ -567,7 +567,7 @@ function SelectWork() {
 
               {/* Default content — visible when inactive */}
               <div
-                className="absolute inset-0 flex flex-col items-center justify-center px-3 text-center transition-opacity duration-500"
+                className="absolute inset-0 flex flex-col items-center justify-center px-5 text-center transition-opacity duration-500"
                 style={{ opacity: isActive ? 0 : 1, color: BLUE, pointerEvents: isActive ? "none" : "auto", fontFamily: "'Inter', 'Helvetica Neue', Arial, sans-serif" }}
               >
                 <span style={{ fontSize: "clamp(1.55rem, 7vw, 2.75rem)", fontWeight: 700, lineHeight: 1 }}>{item.n}</span>
