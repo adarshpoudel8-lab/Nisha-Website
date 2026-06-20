@@ -192,7 +192,7 @@ function Index() {
           <div className="mt-6 h-px w-full bg-white/40" />
           <a
             href="mailto:hello@nisha.design"
-            className="mt-5 inline-block rounded-full px-8 py-3.5 text-base font-semibold"
+            className="mt-5 inline-block rounded-full px-8 py-3.5 text-base font-semibold transition-all duration-200 hover:scale-[1.04] hover:shadow-lg cursor-pointer"
             style={{ backgroundColor: YELLOW, color: "#000" }}
           >
             Get in Touch
