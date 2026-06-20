@@ -222,26 +222,40 @@ function RotatingWord({ words, intervalMs }: { words: string[]; intervalMs: numb
 }
 
 function HeroMorph() {
-  const wrapperRef = useRef<HTMLDivElement>(null);
   const [p, setP] = useState(0);
 
   useEffect(() => {
-    const onScroll = () => {
-      const el = wrapperRef.current;
-      if (!el) return;
-      const rect = el.getBoundingClientRect();
-      const total = el.offsetHeight - window.innerHeight;
-      const scrolled = Math.min(Math.max(-rect.top, 0), total);
-      setP(total > 0 ? scrolled / total : 0);
+    // Lock page scroll while the intro animation plays
+    const html = document.documentElement;
+    const body = document.body;
+    const prevHtml = html.style.overflow;
+    const prevBody = body.style.overflow;
+    html.style.overflow = "hidden";
+    body.style.overflow = "hidden";
+    window.scrollTo(0, 0);
+
+    const DURATION = 2800; // ms — total animation length
+    const startT = performance.now();
+    let raf = 0;
+    const tick = (t: number) => {
+      const np = Math.min(1, (t - startT) / DURATION);
+      setP(np);
+      if (np < 1) {
+        raf = requestAnimationFrame(tick);
+      } else {
+        html.style.overflow = prevHtml;
+        body.style.overflow = prevBody;
+      }
     };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+    raf = requestAnimationFrame(tick);
+
     return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      cancelAnimationFrame(raf);
+      html.style.overflow = prevHtml;
+      body.style.overflow = prevBody;
     };
   }, []);
+
 
   const ease = (x: number) => 1 - Math.pow(1 - x, 3);
 
