@@ -484,14 +484,15 @@ function SelectWork() {
               onFocus={() => setActive(i)}
               onClick={() => setActive(i)}
               aria-label={`${item.n} ${item.name}`}
-              className="group relative overflow-hidden rounded-2xl border-2 transition-[flex-grow,border-radius,min-height] duration-700 ease-[cubic-bezier(0.65,0,0.35,1)] focus:outline-none sm:rounded-3xl md:rounded-full"
+              className={[
+                "group relative overflow-hidden rounded-2xl border-2 transition-[flex-grow,border-radius,min-height] duration-700 ease-[cubic-bezier(0.65,0,0.35,1)] focus:outline-none sm:rounded-3xl md:rounded-full flex-1 min-h-[110px]",
+                isActive ? "md:flex-[6] md:min-h-[230px]" : "md:flex-1 md:min-h-[66px]",
+              ].join(" ")}
               style={{
                 borderColor: BLUE,
-                flexGrow: isActive ? 6 : 1,
                 flexBasis: 0,
                 borderRadius: isActive ? 24 : undefined,
                 backgroundColor: isActive ? item.bg : "#ffffff",
-                minHeight: isActive ? 230 : 66,
               }}
             >
               {/* Image background — only where the artwork already belongs */}
