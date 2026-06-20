@@ -527,8 +527,9 @@ const WORK_ITEMS = [
 function SelectWork() {
   const [active, setActive] = useState(0);
   return (
-    <section id="work" aria-label="Select Work" className="w-full">
-      <div className="overflow-hidden rounded-2xl border-2" style={{ borderColor: BLUE, backgroundColor: "#ffffff" }}>
+    <section id="work" aria-label="Select Work" className="snap-section w-full">
+      <div className="overflow-hidden rounded-2xl border-2 sm:rounded-3xl" style={{ borderColor: BLUE, backgroundColor: "#ffffff" }}>
+
         <div className="flex items-center justify-center py-4 md:py-6" style={{ backgroundColor: BLUE }}>
           <h2 className="text-[clamp(1.75rem,8vw,2.75rem)] font-bold tracking-normal" style={{ color: "#ffffff", fontFamily: "'Inter', 'Helvetica Neue', Arial, sans-serif", fontWeight: 700 }}>
             Select Work
