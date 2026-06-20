@@ -419,7 +419,7 @@ function HeroMorph() {
               draggable={false}
             />
 
-            {/* Yellow shoulder block — shifts position & fades down */}
+            {/* Yellow shoulder block — fades out immediately as morph starts */}
             <span
               aria-hidden
               className="absolute z-10"
@@ -429,7 +429,7 @@ function HeroMorph() {
                 top: `${62 + (60.1 - 62) * m}%`,
                 width: `${22.7 + (16.9 - 22.7) * m}%`,
                 height: `${22 + (21.5 - 22) * m}%`,
-                opacity: 1 - m * 0.72,
+                opacity: 1 - Math.min(1, m / 0.15),
               }}
             />
 
