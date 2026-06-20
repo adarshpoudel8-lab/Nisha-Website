@@ -275,13 +275,14 @@ function HeroMorph() {
       id="top"
       aria-label="Portfolio"
       style={{ height: "300vh" }}
-      className="relative"
+      className="snap-section relative"
     >
-      <div className="sticky top-2 sm:top-4 md:top-6">
+      <div className="sticky top-20 sm:top-24 md:top-28">
         <div
-          className="relative overflow-hidden rounded-[20px] border-2 bg-white sm:rounded-[28px] md:rounded-[44px]"
+          className="relative overflow-hidden rounded-2xl border-2 bg-white sm:rounded-3xl"
           style={{ borderColor: BLUE }}
         >
+
           <div className="relative w-full" style={{ aspectRatio: "1920 / 898" }}>
             {/* Floor gradient — fades in */}
             <img
