@@ -54,7 +54,7 @@ function Index() {
       <div className="mx-auto flex max-w-[1400px] flex-col gap-3 sm:gap-6">
         {/* NAV */}
         <nav
-          className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-2 rounded-full px-3 py-2 sm:flex sm:justify-between sm:px-6 sm:py-3 md:px-8"
+          className="sticky top-2 z-50 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-2 rounded-full px-3 py-2 sm:top-4 sm:flex sm:justify-between sm:px-6 sm:py-3 md:top-6 md:px-8"
           style={{ backgroundColor: YELLOW }}
         >
           <a href="#top" className="flex min-w-0 items-center transition-transform duration-200 hover:scale-[1.03] cursor-pointer" aria-label="Nisha — Home">
