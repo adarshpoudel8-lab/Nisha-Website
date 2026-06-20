@@ -116,9 +116,11 @@ function Index() {
             style={{
               left: "4.17%",
               top: "4.6%",
-              fontFamily: "Manrope, sans-serif",
-              fontWeight: 800,
-              fontSize: "7.3cqw",
+              fontFamily: "Inter, sans-serif",
+              fontWeight: 900,
+              fontSize: "3.97cqw",
+              lineHeight: 1.18,
+              letterSpacing: "0",
               lineHeight: 1.05,
               letterSpacing: "-0.02em",
             }}
