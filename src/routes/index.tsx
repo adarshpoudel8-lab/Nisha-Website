@@ -126,7 +126,10 @@ function Index() {
             <h1 style={{ color: "#1652F0", margin: 0 }}>Hi, I&rsquo;m Nisha.</h1>
             <div style={{ margin: 0, marginTop: "0.1em" }}>
               <span style={{ color: "#1652F0" }}>I </span>
-              <span style={{ color: "#D9D9D9" }}>Conceptualize</span>
+              <RotatingWord
+                words={["Conceptualize", "Illustrate", "Direct", "Visualise", "Retouch"]}
+                intervalMs={1000}
+              />
             </div>
           </div>
         </section>
