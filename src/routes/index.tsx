@@ -121,8 +121,6 @@ function Index() {
               fontSize: "3.97cqw",
               lineHeight: 1.18,
               letterSpacing: "0",
-              lineHeight: 1.05,
-              letterSpacing: "-0.02em",
             }}
           >
             <h1 style={{ color: "#1652F0", margin: 0 }}>Hi, I&rsquo;m Nisha.</h1>
