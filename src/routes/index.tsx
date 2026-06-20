@@ -532,7 +532,6 @@ function SelectWork() {
           className="flex w-full flex-col gap-3 px-3 py-5 sm:px-6 sm:py-8 md:flex-row md:gap-5 md:px-10 md:py-14 md:h-[min(62vh,560px)]"
           onMouseLeave={() => setActive(null)}
         >
-
         {WORK_ITEMS.map((item, i) => {
           const isActive = active === i;
           return (
@@ -544,18 +543,16 @@ function SelectWork() {
               onClick={() => setActive(i)}
               aria-label={`${item.n} ${item.name}`}
               className={[
-                "group relative overflow-hidden rounded-2xl border-2 transition-[flex-grow,border-radius,min-height] duration-700 ease-[cubic-bezier(0.65,0,0.35,1)] focus:outline-none sm:rounded-3xl md:rounded-full flex-1 !min-h-[110px]",
-                isActive ? "md:!min-h-[230px]" : "md:!min-h-[66px]",
+                "group relative overflow-hidden rounded-2xl border-2 transition-[flex-grow] duration-700 ease-[cubic-bezier(0.65,0,0.35,1)] focus:outline-none sm:rounded-3xl md:rounded-full",
                 isActive ? "md:flex-[6]" : "md:flex-1",
               ].join(" ")}
               style={{
                 borderColor: BLUE,
                 flexBasis: 0,
-                borderRadius: isActive ? 24 : undefined,
                 backgroundColor: isActive ? item.bg : "#ffffff",
               }}
             >
-              {/* Image background — only where the artwork already belongs */}
+              {/* Image background */}
               {item.img ? (
                 <img
                   src={item.img}
@@ -573,7 +570,7 @@ function SelectWork() {
                 }}
               />
 
-              {/* Inactive content (pill) — hidden when active */}
+              {/* Default content — visible when inactive */}
               <div
                 className="absolute inset-0 flex flex-col items-center justify-center px-3 text-center transition-opacity duration-500"
                 style={{ opacity: isActive ? 0 : 1, color: BLUE, pointerEvents: isActive ? "none" : "auto", fontFamily: "'Inter', 'Helvetica Neue', Arial, sans-serif" }}
@@ -584,8 +581,7 @@ function SelectWork() {
                 </span>
               </div>
 
-
-              {/* Active content — only when artwork doesn't have baked text */}
+              {/* Active content — visible when active */}
               {!item.hasBakedText ? (
                 <div
                   className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center transition-opacity duration-500"
@@ -623,7 +619,6 @@ function SelectWork() {
         </div>
       </div>
     </section>
-
   );
 }
 
