@@ -52,9 +52,9 @@ function Index() {
   return (
     <main className="min-h-screen bg-white px-2 py-2 sm:px-4 sm:py-4 md:px-8 md:py-6">
       <div className="mx-auto flex max-w-[1400px] flex-col gap-3 sm:gap-6">
-        {/* NAV */}
+        {/* NAV — sticky so it stays on top while the first slides overlap */}
         <nav
-          className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-2 rounded-full px-3 py-2 sm:flex sm:justify-between sm:px-6 sm:py-3 md:px-8"
+          className="sticky top-2 z-50 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-2 rounded-full px-3 py-2 shadow-sm sm:top-4 sm:flex sm:justify-between sm:px-6 sm:py-3 md:top-6 md:px-8"
           style={{ backgroundColor: YELLOW }}
         >
           <a href="#top" className="flex min-w-0 items-center" aria-label="Nisha — Home">
@@ -64,14 +64,14 @@ function Index() {
             className="flex min-w-0 items-center justify-end gap-1 text-[13px] font-medium sm:gap-4 sm:text-base md:gap-10"
             style={{ color: "#111" }}
           >
-            <li><a href="#about" className="px-1 py-1 hover:opacity-70 sm:px-2">About</a></li>
+            <li><a href="#about" className="px-1 py-1 transition-opacity hover:opacity-70 sm:px-2">About</a></li>
             <li>
-              <Link to="/work" className="px-1 py-1 hover:opacity-70 sm:px-2">Work</Link>
+              <Link to="/work" className="px-1 py-1 transition-opacity hover:opacity-70 sm:px-2">Work</Link>
             </li>
             <li>
               <a
                 href="#contact"
-                className="rounded-full px-3 py-1.5 font-medium text-white transition-opacity hover:opacity-90 sm:px-6 sm:py-2.5"
+                className="btn-hover rounded-full px-3 py-1.5 font-medium text-white sm:px-6 sm:py-2.5"
                 style={{ backgroundColor: BLUE }}
               >
                 Contact
@@ -86,12 +86,13 @@ function Index() {
 
 
 
+
         {/* ABOUT — exact frame with real headline text overlay */}
         <section
           id="about"
           aria-label="About Nisha"
-          className="relative w-full"
-          style={{ containerType: "inline-size" }}
+          className="snap-section relative w-full overflow-hidden rounded-2xl border-2 sm:rounded-3xl"
+          style={{ containerType: "inline-size", borderColor: BLUE }}
         >
           <img
             src={aboutFrame}
@@ -153,7 +154,7 @@ function Index() {
         {/* YELLOW QUOTE — hover ? to reveal "sense" */}
         <section
           aria-label="I design for the moment things start to make sense"
-          className="flex min-h-[260px] items-center justify-center rounded-2xl border px-4 py-12 sm:rounded-3xl sm:px-6 sm:py-16 md:min-h-[480px]"
+          className="snap-section flex min-h-[260px] items-center justify-center rounded-2xl border-2 px-4 py-12 sm:rounded-3xl sm:px-6 sm:py-16 md:min-h-[480px]"
           style={{ backgroundColor: YELLOW, borderColor: BLUE }}
         >
           <p
@@ -184,8 +185,8 @@ function Index() {
         {/* CONTACT */}
         <section
           id="contact"
-          className="rounded-2xl px-5 py-8 sm:rounded-3xl sm:px-8 sm:py-10 md:px-14 md:py-12 lg:px-16 lg:py-14"
-          style={{ backgroundColor: BLUE }}
+          className="snap-section rounded-2xl border-2 px-5 py-8 sm:rounded-3xl sm:px-8 sm:py-10 md:px-14 md:py-12 lg:px-16 lg:py-14"
+          style={{ backgroundColor: BLUE, borderColor: BLUE }}
         >
           <h2 className="font-sans text-[clamp(2.5rem,12vw,3.75rem)] font-black leading-[0.95] tracking-normal text-white md:text-6xl lg:text-7xl">
             LET'S WORK<br />
@@ -197,12 +198,13 @@ function Index() {
           <div className="mt-6 h-px w-full bg-white/40" />
           <a
             href="mailto:hello@nisha.design"
-            className="mt-5 inline-block rounded-full px-8 py-3.5 text-base font-semibold"
+            className="btn-hover mt-5 inline-block rounded-full px-8 py-3.5 text-base font-semibold"
             style={{ backgroundColor: YELLOW, color: "#000" }}
           >
             Get in Touch
           </a>
         </section>
+
       </div>
     </main>
   );
@@ -273,13 +275,14 @@ function HeroMorph() {
       id="top"
       aria-label="Portfolio"
       style={{ height: "300vh" }}
-      className="relative"
+      className="snap-section relative"
     >
-      <div className="sticky top-2 sm:top-4 md:top-6">
+      <div className="sticky top-20 sm:top-24 md:top-28">
         <div
-          className="relative overflow-hidden rounded-[20px] border-2 bg-white sm:rounded-[28px] md:rounded-[44px]"
+          className="relative overflow-hidden rounded-2xl border-2 bg-white sm:rounded-3xl"
           style={{ borderColor: BLUE }}
         >
+
           <div className="relative w-full" style={{ aspectRatio: "1920 / 898" }}>
             {/* Floor gradient — fades in */}
             <img
@@ -376,7 +379,7 @@ function HeroMorph() {
                   key={item.label}
                   href="#"
                   aria-label={item.label}
-                  className="absolute z-30 block transition-transform hover:-translate-y-1 hover:drop-shadow-xl"
+                  className="btn-hover absolute z-30 block"
                   style={{
                     left: item.left,
                     top: "59.5%",
@@ -388,6 +391,7 @@ function HeroMorph() {
                 >
                   <img src={item.src} alt="" aria-hidden className="w-full select-none" draggable={false} />
                 </a>
+
               );
             })}
           </div>
@@ -451,9 +455,10 @@ function ProcessSection() {
     <section
       ref={wrapperRef}
       aria-label="The process"
-      className="relative"
+      className="snap-section relative"
     >
-      <div className="rounded-2xl border-2 bg-white px-4 py-8 md:hidden" style={{ borderColor: BLUE }}>
+      <div className="rounded-2xl border-2 bg-white px-4 py-8 md:hidden sm:rounded-3xl" style={{ borderColor: BLUE }}>
+
         <h2 className="text-4xl font-black leading-[0.9] tracking-normal" style={{ color: BLUE }}>
           THE<br />PROCESS
         </h2>
@@ -475,9 +480,10 @@ function ProcessSection() {
       <div className="sticky top-0 flex items-start" style={{ height: "min(78vh, 600px)" }}>
         <div
           ref={boxRef}
-          className="relative w-full overflow-hidden rounded-[24px] border-2 bg-white sm:rounded-[44px]"
+          className="relative w-full overflow-hidden rounded-2xl border-2 bg-white sm:rounded-3xl"
           style={{ borderColor: BLUE, height: "min(78vh, 600px)" }}
         >
+
           <div
             ref={trackRef}
             className="flex h-full items-center gap-8 px-4 will-change-transform sm:gap-16 sm:px-12 md:gap-24 md:px-20"
@@ -521,8 +527,9 @@ const WORK_ITEMS = [
 function SelectWork() {
   const [active, setActive] = useState(0);
   return (
-    <section id="work" aria-label="Select Work" className="w-full">
-      <div className="overflow-hidden rounded-2xl border-2" style={{ borderColor: BLUE, backgroundColor: "#ffffff" }}>
+    <section id="work" aria-label="Select Work" className="snap-section w-full">
+      <div className="overflow-hidden rounded-2xl border-2 sm:rounded-3xl" style={{ borderColor: BLUE, backgroundColor: "#ffffff" }}>
+
         <div className="flex items-center justify-center py-4 md:py-6" style={{ backgroundColor: BLUE }}>
           <h2 className="text-[clamp(1.75rem,8vw,2.75rem)] font-bold tracking-normal" style={{ color: "#ffffff", fontFamily: "'Inter', 'Helvetica Neue', Arial, sans-serif", fontWeight: 700 }}>
             Select Work
@@ -681,11 +688,12 @@ const SERVICES: { n: string; t: string; items: string[] }[] = [
 function ServicesAccordion() {
   const [open, setOpen] = useState<number | null>(null);
   return (
-    <section id="services" aria-label="Services" className="w-full">
+    <section id="services" aria-label="Services" className="snap-section w-full">
       <div
-        className="flex w-full overflow-hidden rounded-2xl"
-        style={{ backgroundColor: BLUE }}
+        className="flex w-full overflow-hidden rounded-2xl border-2 sm:rounded-3xl"
+        style={{ backgroundColor: BLUE, borderColor: BLUE }}
       >
+
         {/* Left vertical "Services" */}
         <div
           className="flex shrink-0 items-center justify-center"
@@ -720,7 +728,7 @@ function ServicesAccordion() {
                 <button
                   type="button"
                   onClick={() => setOpen(isOpen ? null : i)}
-                  className="flex w-full items-start gap-2 px-4 py-6 text-left sm:gap-3 sm:px-6 md:gap-5 md:px-12 md:py-10"
+                  className="flex w-full items-start gap-2 px-4 py-6 text-left transition-colors hover:bg-white/10 sm:gap-3 sm:px-6 md:gap-5 md:px-12 md:py-10"
                   aria-expanded={isOpen}
                   style={{
                     color: "#ffffff",
