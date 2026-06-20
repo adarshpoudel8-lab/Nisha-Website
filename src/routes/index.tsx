@@ -208,6 +208,23 @@ function Index() {
   );
 }
 
+function RotatingWord({ words, intervalMs }: { words: string[]; intervalMs: number }) {
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setIndex((prev) => (prev + 1) % words.length);
+    }, intervalMs);
+    return () => clearInterval(timer);
+  }, [words.length, intervalMs]);
+
+  return (
+    <span style={{ color: "#D9D9D9" }}>
+      {words[index]}
+    </span>
+  );
+}
+
 function HeroMorph() {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const [p, setP] = useState(0);
