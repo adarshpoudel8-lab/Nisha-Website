@@ -455,9 +455,10 @@ function ProcessSection() {
     <section
       ref={wrapperRef}
       aria-label="The process"
-      className="relative"
+      className="snap-section relative"
     >
-      <div className="rounded-2xl border-2 bg-white px-4 py-8 md:hidden" style={{ borderColor: BLUE }}>
+      <div className="rounded-2xl border-2 bg-white px-4 py-8 md:hidden sm:rounded-3xl" style={{ borderColor: BLUE }}>
+
         <h2 className="text-4xl font-black leading-[0.9] tracking-normal" style={{ color: BLUE }}>
           THE<br />PROCESS
         </h2>
