@@ -126,7 +126,10 @@ function Index() {
             <h1 style={{ color: "#1652F0", margin: 0 }}>Hi, I&rsquo;m Nisha.</h1>
             <div style={{ margin: 0, marginTop: "0.1em" }}>
               <span style={{ color: "#1652F0" }}>I </span>
-              <span style={{ color: "#D9D9D9" }}>Conceptualize</span>
+              <RotatingWord
+                words={["Conceptualize", "Illustrate", "Direct", "Visualise", "Retouch"]}
+                intervalMs={1000}
+              />
             </div>
           </div>
         </section>
@@ -202,6 +205,23 @@ function Index() {
         </section>
       </div>
     </main>
+  );
+}
+
+function RotatingWord({ words, intervalMs }: { words: string[]; intervalMs: number }) {
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setIndex((prev) => (prev + 1) % words.length);
+    }, intervalMs);
+    return () => clearInterval(timer);
+  }, [words.length, intervalMs]);
+
+  return (
+    <span style={{ color: "#D9D9D9" }}>
+      {words[index]}
+    </span>
   );
 }
 
