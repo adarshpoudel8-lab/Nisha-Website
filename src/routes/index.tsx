@@ -118,7 +118,7 @@ function Index() {
               top: "4.6%",
               fontFamily: "Inter, sans-serif",
               fontWeight: 900,
-              fontSize: "7.5cqw",
+              fontSize: "6cqw",
               lineHeight: 1.12,
               letterSpacing: "-0.02em",
             }}
