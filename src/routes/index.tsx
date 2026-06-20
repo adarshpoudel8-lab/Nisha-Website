@@ -225,7 +225,7 @@ function HeroMorph() {
   const [p, setP] = useState(0);
 
   useEffect(() => {
-    // Lock page scroll while the intro animation plays
+    // Lock page scroll; advance progress with wheel/touch input until animation completes
     const html = document.documentElement;
     const body = document.body;
     const prevHtml = html.style.overflow;
@@ -234,27 +234,69 @@ function HeroMorph() {
     body.style.overflow = "hidden";
     window.scrollTo(0, 0);
 
-    const DURATION = 2800; // ms — total animation length
-    const startT = performance.now();
-    let raf = 0;
-    const tick = (t: number) => {
-      const np = Math.min(1, (t - startT) / DURATION);
+    const TOTAL = 2400; // px of wheel delta needed to complete the animation
+    let progress = 0;
+    let done = false;
+    let touchY: number | null = null;
+
+    const unlock = () => {
+      if (done) return;
+      done = true;
+      html.style.overflow = prevHtml;
+      body.style.overflow = prevBody;
+    };
+
+    const advance = (delta: number) => {
+      if (done) return;
+      // Only forward scroll advances; reverse scroll holds at 0
+      progress = Math.max(0, Math.min(TOTAL, progress + delta));
+      const np = progress / TOTAL;
       setP(np);
-      if (np < 1) {
-        raf = requestAnimationFrame(tick);
-      } else {
-        html.style.overflow = prevHtml;
-        body.style.overflow = prevBody;
+      if (np >= 1) unlock();
+    };
+
+    const onWheel = (e: WheelEvent) => {
+      if (done) return;
+      e.preventDefault();
+      advance(e.deltaY);
+    };
+    const onTouchStart = (e: TouchEvent) => {
+      touchY = e.touches[0]?.clientY ?? null;
+    };
+    const onTouchMove = (e: TouchEvent) => {
+      if (done || touchY === null) return;
+      e.preventDefault();
+      const y = e.touches[0]?.clientY ?? touchY;
+      const dy = touchY - y;
+      touchY = y;
+      advance(dy * 1.5);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (done) return;
+      if (["ArrowDown", "PageDown", " ", "Spacebar"].includes(e.key)) {
+        e.preventDefault();
+        advance(120);
+      } else if (["ArrowUp", "PageUp"].includes(e.key)) {
+        e.preventDefault();
+        advance(-120);
       }
     };
-    raf = requestAnimationFrame(tick);
+
+    window.addEventListener("wheel", onWheel, { passive: false });
+    window.addEventListener("touchstart", onTouchStart, { passive: true });
+    window.addEventListener("touchmove", onTouchMove, { passive: false });
+    window.addEventListener("keydown", onKey);
 
     return () => {
-      cancelAnimationFrame(raf);
+      window.removeEventListener("wheel", onWheel);
+      window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchmove", onTouchMove);
+      window.removeEventListener("keydown", onKey);
       html.style.overflow = prevHtml;
       body.style.overflow = prevBody;
     };
   }, []);
+
 
 
   const ease = (x: number) => 1 - Math.pow(1 - x, 3);
