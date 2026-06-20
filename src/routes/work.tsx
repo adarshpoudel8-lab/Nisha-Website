@@ -125,7 +125,7 @@ function WorkPage() {
 
         {/* OICHII color palette swatches */}
         <section aria-label="Oichii color palette" className="w-full py-8 md:py-12">
-          <div className="grid grid-cols-4 gap-4 md:gap-6">
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 md:gap-6">
             {[
               { color: "#D1EBE8", label: "Light Blue" },
               { color: "#EFE0D1", label: "Beige" },
