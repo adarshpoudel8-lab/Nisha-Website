@@ -91,8 +91,8 @@ function Index() {
         <section
           id="about"
           aria-label="About Nisha"
-          className="relative w-full"
-          style={{ containerType: "inline-size" }}
+          className="snap-section relative w-full overflow-hidden rounded-2xl border-2 sm:rounded-3xl"
+          style={{ containerType: "inline-size", borderColor: BLUE }}
         >
           <img
             src={aboutFrame}
@@ -154,7 +154,7 @@ function Index() {
         {/* YELLOW QUOTE — hover ? to reveal "sense" */}
         <section
           aria-label="I design for the moment things start to make sense"
-          className="flex min-h-[260px] items-center justify-center rounded-2xl border px-4 py-12 sm:rounded-3xl sm:px-6 sm:py-16 md:min-h-[480px]"
+          className="snap-section flex min-h-[260px] items-center justify-center rounded-2xl border-2 px-4 py-12 sm:rounded-3xl sm:px-6 sm:py-16 md:min-h-[480px]"
           style={{ backgroundColor: YELLOW, borderColor: BLUE }}
         >
           <p
@@ -185,8 +185,8 @@ function Index() {
         {/* CONTACT */}
         <section
           id="contact"
-          className="rounded-2xl px-5 py-8 sm:rounded-3xl sm:px-8 sm:py-10 md:px-14 md:py-12 lg:px-16 lg:py-14"
-          style={{ backgroundColor: BLUE }}
+          className="snap-section rounded-2xl border-2 px-5 py-8 sm:rounded-3xl sm:px-8 sm:py-10 md:px-14 md:py-12 lg:px-16 lg:py-14"
+          style={{ backgroundColor: BLUE, borderColor: BLUE }}
         >
           <h2 className="font-sans text-[clamp(2.5rem,12vw,3.75rem)] font-black leading-[0.95] tracking-normal text-white md:text-6xl lg:text-7xl">
             LET'S WORK<br />
@@ -198,12 +198,13 @@ function Index() {
           <div className="mt-6 h-px w-full bg-white/40" />
           <a
             href="mailto:hello@nisha.design"
-            className="mt-5 inline-block rounded-full px-8 py-3.5 text-base font-semibold"
+            className="btn-hover mt-5 inline-block rounded-full px-8 py-3.5 text-base font-semibold"
             style={{ backgroundColor: YELLOW, color: "#000" }}
           >
             Get in Touch
           </a>
         </section>
+
       </div>
     </main>
   );
