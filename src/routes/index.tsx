@@ -395,12 +395,13 @@ function HeroMorph() {
                 color: BLUE,
                 left: "31.1%",
                 top: "28.7%",
-                width: "10.8%",
+                width: "13.2%",
                 height: "7%",
                 fontSize: "clamp(18px, 2.4vw, 34px)",
                 opacity: 1 - m,
               }}
             >
+
               2025
             </span>
             <img
