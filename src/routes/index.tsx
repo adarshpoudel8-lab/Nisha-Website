@@ -52,40 +52,37 @@ function Index() {
   return (
     <main className="min-h-screen bg-white px-2 py-2 sm:px-4 sm:py-4 md:px-8 md:py-6">
       <div className="mx-auto flex max-w-[1400px] flex-col gap-3 sm:gap-6">
-        {/* NAV — fixed during scroll so it never moves */}
-        <div className="fixed inset-x-2 top-2 z-50 sm:inset-x-4 sm:top-4 md:inset-x-8 md:top-6">
-          <nav
-            className="mx-auto grid max-w-[1400px] grid-cols-[auto_minmax(0,1fr)] items-center gap-2 rounded-full px-3 py-2 sm:flex sm:justify-between sm:px-6 sm:py-3 md:px-8"
-            style={{ backgroundColor: YELLOW }}
+        {/* NAV — normal flow, scrolls with page */}
+        <nav
+          className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-2 rounded-full px-3 py-2 sm:flex sm:justify-between sm:px-6 sm:py-3 md:px-8"
+          style={{ backgroundColor: YELLOW }}
+        >
+          <a href="#top" className="flex min-w-0 items-center transition-transform duration-200 hover:scale-[1.03] cursor-pointer" aria-label="Nisha — Home">
+            <img src={logo.url} alt="Nisha logo" className="h-7 w-auto shrink-0 sm:h-10 md:h-12" />
+          </a>
+          <ul
+            className="flex min-w-0 items-center justify-end gap-1 text-[13px] font-medium sm:gap-4 sm:text-base md:gap-10"
+            style={{ color: "#111" }}
           >
-            <a href="#top" className="flex min-w-0 items-center transition-transform duration-200 hover:scale-[1.03] cursor-pointer" aria-label="Nisha — Home">
-              <img src={logo.url} alt="Nisha logo" className="h-7 w-auto shrink-0 sm:h-10 md:h-12" />
-            </a>
-            <ul
-              className="flex min-w-0 items-center justify-end gap-1 text-[13px] font-medium sm:gap-4 sm:text-base md:gap-10"
-              style={{ color: "#111" }}
-            >
-              <li><a href="#about" className="px-1 py-1 transition-opacity duration-200 hover:opacity-70 cursor-pointer sm:px-2">About</a></li>
-              <li>
-                <Link to="/work" className="px-1 py-1 transition-opacity duration-200 hover:opacity-70 cursor-pointer sm:px-2">Work</Link>
-              </li>
-              <li>
-                <a
-                  href="#contact"
-                  className="rounded-full px-3 py-1.5 font-medium text-white transition-all duration-200 hover:opacity-90 hover:scale-[1.03] cursor-pointer sm:px-6 sm:py-2.5"
-                  style={{ backgroundColor: BLUE }}
-                >
-                  Contact
-                </a>
-              </li>
-            </ul>
-          </nav>
-        </div>
-        {/* Spacer so content below doesn't jump up under fixed nav */}
-        <div className="h-12 sm:h-16 md:h-20" />
+            <li><a href="#about" className="px-1 py-1 transition-opacity duration-200 hover:opacity-70 cursor-pointer sm:px-2">About</a></li>
+            <li>
+              <Link to="/work" className="px-1 py-1 transition-opacity duration-200 hover:opacity-70 cursor-pointer sm:px-2">Work</Link>
+            </li>
+            <li>
+              <a
+                href="#contact"
+                className="rounded-full px-3 py-1.5 font-medium text-white transition-all duration-200 hover:opacity-90 hover:scale-[1.03] cursor-pointer sm:px-6 sm:py-2.5"
+                style={{ backgroundColor: BLUE }}
+              >
+                Contact
+              </a>
+            </li>
+          </ul>
+        </nav>
 
-        {/* HERO — scroll-morphs from portfolio card into categories card */}
+        {/* HERO — auto-plays morph animation while scroll is locked */}
         <HeroMorph />
+
 
 
 
@@ -225,26 +222,40 @@ function RotatingWord({ words, intervalMs }: { words: string[]; intervalMs: numb
 }
 
 function HeroMorph() {
-  const wrapperRef = useRef<HTMLDivElement>(null);
   const [p, setP] = useState(0);
 
   useEffect(() => {
-    const onScroll = () => {
-      const el = wrapperRef.current;
-      if (!el) return;
-      const rect = el.getBoundingClientRect();
-      const total = el.offsetHeight - window.innerHeight;
-      const scrolled = Math.min(Math.max(-rect.top, 0), total);
-      setP(total > 0 ? scrolled / total : 0);
+    // Lock page scroll while the intro animation plays
+    const html = document.documentElement;
+    const body = document.body;
+    const prevHtml = html.style.overflow;
+    const prevBody = body.style.overflow;
+    html.style.overflow = "hidden";
+    body.style.overflow = "hidden";
+    window.scrollTo(0, 0);
+
+    const DURATION = 2800; // ms — total animation length
+    const startT = performance.now();
+    let raf = 0;
+    const tick = (t: number) => {
+      const np = Math.min(1, (t - startT) / DURATION);
+      setP(np);
+      if (np < 1) {
+        raf = requestAnimationFrame(tick);
+      } else {
+        html.style.overflow = prevHtml;
+        body.style.overflow = prevBody;
+      }
     };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+    raf = requestAnimationFrame(tick);
+
     return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      cancelAnimationFrame(raf);
+      html.style.overflow = prevHtml;
+      body.style.overflow = prevBody;
     };
   }, []);
+
 
   const ease = (x: number) => 1 - Math.pow(1 - x, 3);
 
@@ -268,13 +279,12 @@ function HeroMorph() {
 
   return (
     <section
-      ref={wrapperRef}
       id="top"
       aria-label="Portfolio"
-      style={{ height: "300vh" }}
       className="relative"
     >
-      <div className="sticky top-2 sm:top-4 md:top-6">
+      <div>
+
         <div
           className="relative overflow-hidden rounded-[20px] border-2 bg-white sm:rounded-[28px] md:rounded-[44px]"
           style={{ borderColor: BLUE }}
