@@ -225,58 +225,87 @@ function HeroMorph() {
   const [p, setP] = useState(0);
 
   useEffect(() => {
-    // Lock page scroll; advance progress with wheel/touch input until animation completes
+    // Lock page scroll; advance progress with wheel/touch input. Reverse scroll
+    // at the top of the page rewinds the animation back to the start.
     const html = document.documentElement;
     const body = document.body;
     const prevHtml = html.style.overflow;
     const prevBody = body.style.overflow;
-    html.style.overflow = "hidden";
-    body.style.overflow = "hidden";
-    window.scrollTo(0, 0);
 
-    const TOTAL = 2400; // px of wheel delta needed to complete the animation
-    let progress = 0;
-    let done = false;
-    let touchY: number | null = null;
-
+    const lock = () => {
+      html.style.overflow = "hidden";
+      body.style.overflow = "hidden";
+    };
     const unlock = () => {
-      if (done) return;
-      done = true;
       html.style.overflow = prevHtml;
       body.style.overflow = prevBody;
     };
 
-    const advance = (delta: number) => {
-      if (done) return;
-      // Only forward scroll advances; reverse scroll holds at 0
-      progress = Math.max(0, Math.min(TOTAL, progress + delta));
+    lock();
+    window.scrollTo(0, 0);
+
+    const TOTAL = 2400; // px of wheel delta needed to complete the animation
+    let progress = 0;
+    let locked = true;
+    let touchY: number | null = null;
+
+    const setProgress = (next: number) => {
+      progress = Math.max(0, Math.min(TOTAL, next));
       const np = progress / TOTAL;
       setP(np);
-      if (np >= 1) unlock();
+      if (np >= 1 && locked) {
+        locked = false;
+        unlock();
+      }
+    };
+
+    const advance = (delta: number) => {
+      // If unlocked but user scrolls up while at very top, re-engage the animation
+      if (!locked) {
+        if (delta < 0 && window.scrollY <= 0) {
+          locked = true;
+          lock();
+          window.scrollTo(0, 0);
+          setProgress(TOTAL + delta); // pull progress back from completion
+        }
+        return;
+      }
+      setProgress(progress + delta);
     };
 
     const onWheel = (e: WheelEvent) => {
-      if (done) return;
-      e.preventDefault();
-      advance(e.deltaY);
+      if (locked) {
+        e.preventDefault();
+        advance(e.deltaY);
+      } else if (e.deltaY < 0 && window.scrollY <= 0) {
+        e.preventDefault();
+        advance(e.deltaY);
+      }
     };
     const onTouchStart = (e: TouchEvent) => {
       touchY = e.touches[0]?.clientY ?? null;
     };
     const onTouchMove = (e: TouchEvent) => {
-      if (done || touchY === null) return;
-      e.preventDefault();
+      if (touchY === null) return;
       const y = e.touches[0]?.clientY ?? touchY;
-      const dy = touchY - y;
+      const dy = (touchY - y) * 1.5;
       touchY = y;
-      advance(dy * 1.5);
+      if (locked) {
+        e.preventDefault();
+        advance(dy);
+      } else if (dy < 0 && window.scrollY <= 0) {
+        e.preventDefault();
+        advance(dy);
+      }
     };
     const onKey = (e: KeyboardEvent) => {
-      if (done) return;
-      if (["ArrowDown", "PageDown", " ", "Spacebar"].includes(e.key)) {
+      const down = ["ArrowDown", "PageDown", " ", "Spacebar"].includes(e.key);
+      const up = ["ArrowUp", "PageUp"].includes(e.key);
+      if (!down && !up) return;
+      if (locked) {
         e.preventDefault();
-        advance(120);
-      } else if (["ArrowUp", "PageUp"].includes(e.key)) {
+        advance(down ? 120 : -120);
+      } else if (up && window.scrollY <= 0) {
         e.preventDefault();
         advance(-120);
       }
@@ -292,10 +321,10 @@ function HeroMorph() {
       window.removeEventListener("touchstart", onTouchStart);
       window.removeEventListener("touchmove", onTouchMove);
       window.removeEventListener("keydown", onKey);
-      html.style.overflow = prevHtml;
-      body.style.overflow = prevBody;
+      unlock();
     };
   }, []);
+
 
 
 
