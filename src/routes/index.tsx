@@ -688,11 +688,12 @@ const SERVICES: { n: string; t: string; items: string[] }[] = [
 function ServicesAccordion() {
   const [open, setOpen] = useState<number | null>(null);
   return (
-    <section id="services" aria-label="Services" className="w-full">
+    <section id="services" aria-label="Services" className="snap-section w-full">
       <div
-        className="flex w-full overflow-hidden rounded-2xl"
-        style={{ backgroundColor: BLUE }}
+        className="flex w-full overflow-hidden rounded-2xl border-2 sm:rounded-3xl"
+        style={{ backgroundColor: BLUE, borderColor: BLUE }}
       >
+
         {/* Left vertical "Services" */}
         <div
           className="flex shrink-0 items-center justify-center"
