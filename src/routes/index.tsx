@@ -52,9 +52,9 @@ function Index() {
   return (
     <main className="min-h-screen bg-white px-2 py-2 sm:px-4 sm:py-4 md:px-8 md:py-6">
       <div className="mx-auto flex max-w-[1400px] flex-col gap-3 sm:gap-6">
-        {/* NAV */}
+        {/* NAV — sticky so it stays on top while the first slides overlap */}
         <nav
-          className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-2 rounded-full px-3 py-2 sm:flex sm:justify-between sm:px-6 sm:py-3 md:px-8"
+          className="sticky top-2 z-50 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-2 rounded-full px-3 py-2 shadow-sm sm:top-4 sm:flex sm:justify-between sm:px-6 sm:py-3 md:top-6 md:px-8"
           style={{ backgroundColor: YELLOW }}
         >
           <a href="#top" className="flex min-w-0 items-center" aria-label="Nisha — Home">
@@ -64,14 +64,14 @@ function Index() {
             className="flex min-w-0 items-center justify-end gap-1 text-[13px] font-medium sm:gap-4 sm:text-base md:gap-10"
             style={{ color: "#111" }}
           >
-            <li><a href="#about" className="px-1 py-1 hover:opacity-70 sm:px-2">About</a></li>
+            <li><a href="#about" className="px-1 py-1 transition-opacity hover:opacity-70 sm:px-2">About</a></li>
             <li>
-              <Link to="/work" className="px-1 py-1 hover:opacity-70 sm:px-2">Work</Link>
+              <Link to="/work" className="px-1 py-1 transition-opacity hover:opacity-70 sm:px-2">Work</Link>
             </li>
             <li>
               <a
                 href="#contact"
-                className="rounded-full px-3 py-1.5 font-medium text-white transition-opacity hover:opacity-90 sm:px-6 sm:py-2.5"
+                className="btn-hover rounded-full px-3 py-1.5 font-medium text-white sm:px-6 sm:py-2.5"
                 style={{ backgroundColor: BLUE }}
               >
                 Contact
@@ -82,6 +82,7 @@ function Index() {
 
         {/* HERO — scroll-morphs from portfolio card into categories card */}
         <HeroMorph />
+
 
 
 
