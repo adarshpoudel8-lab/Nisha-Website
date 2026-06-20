@@ -162,7 +162,7 @@ function Index() {
           >
             I design for the moment<br />
             things start to make{" "}
-            <span className="group relative inline-block cursor-default align-baseline">
+            <span className="group relative inline-block cursor-pointer align-baseline">
               <span className="transition-opacity duration-150 group-hover:opacity-0" style={{ color: "#ffffff" }}>
                 ?
               </span>
