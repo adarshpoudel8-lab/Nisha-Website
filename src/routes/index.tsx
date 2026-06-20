@@ -86,13 +86,38 @@ function Index() {
 
 
 
-        {/* ABOUT — exact frame */}
-        <section id="about" aria-label="About Nisha" className="w-full">
+        {/* ABOUT — exact frame with real text overlay */}
+        <section id="about" aria-label="About Nisha" className="relative w-full">
           <img
             src={aboutFrame}
-            alt="Hi, I'm Nisha — About, Experience and Skills"
+            alt=""
+            aria-hidden="true"
             className="block w-full h-auto"
           />
+          <div
+            className="absolute inset-0 flex flex-col justify-start"
+            style={{ paddingTop: "4.2%", paddingLeft: "4.8%" }}
+          >
+            <h2
+              className="font-sans font-black leading-[0.95] tracking-tight"
+              style={{
+                color: BLUE,
+                fontSize: "clamp(2.2rem, 6.8vw, 5.8rem)",
+              }}
+            >
+              Hi, I'm Nisha.
+            </h2>
+            <p
+              className="font-sans font-black leading-[0.95] tracking-tight"
+              style={{
+                color: "#c5d4f8",
+                fontSize: "clamp(2rem, 6.2vw, 5.4rem)",
+                marginTop: "-0.15em",
+              }}
+            >
+              I Conceptualize
+            </p>
+          </div>
         </section>
 
 
