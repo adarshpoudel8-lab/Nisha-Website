@@ -96,29 +96,36 @@ function Index() {
           />
           <div
             className="absolute inset-0 flex flex-col justify-start"
-            style={{ paddingTop: "4.2%", paddingLeft: "4.8%" }}
+            style={{ paddingTop: "3.6%", paddingLeft: "5%" }}
           >
             <h2
-              className="font-sans font-black leading-[0.95] tracking-tight"
+              className="leading-[0.92] tracking-[-0.04em]"
               style={{
+                fontFamily: "'Archivo', system-ui, sans-serif",
+                fontWeight: 900,
+                fontStyle: "italic",
                 color: BLUE,
-                fontSize: "clamp(2.2rem, 6.8vw, 5.8rem)",
+                fontSize: "clamp(2.4rem, 7.4vw, 6.2rem)",
               }}
             >
-              Hi, I'm Nisha.
+              Hi, I&rsquo;m Nisha.
             </h2>
             <p
-              className="font-sans font-black leading-[0.95] tracking-tight"
+              className="leading-[0.92] tracking-[-0.04em] flex items-center gap-[0.18em]"
               style={{
-                color: "#c5d4f8",
-                fontSize: "clamp(2rem, 6.2vw, 5.4rem)",
-                marginTop: "-0.15em",
+                fontFamily: "'Archivo', system-ui, sans-serif",
+                fontWeight: 900,
+                fontStyle: "italic",
+                fontSize: "clamp(2.2rem, 7vw, 5.8rem)",
+                marginTop: "0.05em",
               }}
             >
-              I Conceptualize
+              <span style={{ color: BLUE }}>I</span>
+              <span style={{ color: "#bfbfbf" }}>Conceptualize</span>
             </p>
           </div>
         </section>
+
 
 
 
