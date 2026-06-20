@@ -163,16 +163,11 @@ function Index() {
             I design for the moment<br />
             things start to make{" "}
             <span className="group relative inline-block cursor-default align-baseline">
-              <span aria-hidden="true" className="opacity-0">sense</span>
-              <span
-                aria-hidden="true"
-                className="absolute inset-0 flex items-center justify-center transition-opacity duration-150 group-hover:opacity-0"
-                style={{ color: "#ffffff" }}
-              >
+              <span className="transition-opacity duration-150 group-hover:opacity-0" style={{ color: "#ffffff" }}>
                 ?
               </span>
               <span
-                className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-150 group-hover:opacity-100"
+                className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap opacity-0 transition-opacity duration-150 group-hover:opacity-100"
                 style={{ color: BLUE }}
               >
                 sense
