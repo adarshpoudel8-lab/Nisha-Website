@@ -519,7 +519,7 @@ const WORK_ITEMS = [
 ];
 
 function SelectWork() {
-  const [active, setActive] = useState(0);
+  const [active, setActive] = useState<number | null>(null);
   return (
     <section id="work" aria-label="Select Work" className="w-full">
       <div className="overflow-hidden rounded-2xl border-2" style={{ borderColor: BLUE, backgroundColor: "#ffffff" }}>
@@ -528,7 +528,10 @@ function SelectWork() {
             Select Work
           </h2>
         </div>
-        <div className="flex w-full flex-col gap-3 px-3 py-5 sm:px-6 sm:py-8 md:flex-row md:gap-5 md:px-10 md:py-14 md:h-[min(62vh,560px)]">
+        <div
+          className="flex w-full flex-col gap-3 px-3 py-5 sm:px-6 sm:py-8 md:flex-row md:gap-5 md:px-10 md:py-14 md:h-[min(62vh,560px)]"
+          onMouseLeave={() => setActive(null)}
+        >
 
         {WORK_ITEMS.map((item, i) => {
           const isActive = active === i;
