@@ -99,10 +99,11 @@ function Index() {
             style={{ paddingTop: "3.8%", paddingLeft: "5%" }}
           >
             <h2
-              className="leading-[0.92] tracking-[-0.045em]"
+              className="leading-[0.92] tracking-[-0.045em] not-italic"
               style={{
                 fontFamily: "'Archivo', system-ui, sans-serif",
                 fontWeight: 900,
+                fontStyle: "normal",
                 color: BLUE,
                 fontSize: "clamp(2rem, 6.2vw, 5.2rem)",
               }}
@@ -110,10 +111,11 @@ function Index() {
               Hi, I&rsquo;m Nisha.
             </h2>
             <p
-              className="leading-[0.92] tracking-[-0.045em]"
+              className="leading-[0.92] tracking-[-0.045em] not-italic"
               style={{
                 fontFamily: "'Archivo', system-ui, sans-serif",
                 fontWeight: 900,
+                fontStyle: "normal",
                 fontSize: "clamp(1.9rem, 6vw, 5rem)",
                 marginTop: "0.1em",
               }}
