@@ -480,9 +480,10 @@ function ProcessSection() {
       <div className="sticky top-0 flex items-start" style={{ height: "min(78vh, 600px)" }}>
         <div
           ref={boxRef}
-          className="relative w-full overflow-hidden rounded-[24px] border-2 bg-white sm:rounded-[44px]"
+          className="relative w-full overflow-hidden rounded-2xl border-2 bg-white sm:rounded-3xl"
           style={{ borderColor: BLUE, height: "min(78vh, 600px)" }}
         >
+
           <div
             ref={trackRef}
             className="flex h-full items-center gap-8 px-4 will-change-transform sm:gap-16 sm:px-12 md:gap-24 md:px-20"
