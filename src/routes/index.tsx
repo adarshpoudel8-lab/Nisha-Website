@@ -212,8 +212,13 @@ function RotatingWord({ words, intervalMs }: { words: string[]; intervalMs: numb
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
+    console.log("RotatingWord effect started");
     const timer = setInterval(() => {
-      setIndex((prev) => (prev + 1) % words.length);
+      setIndex((prev) => {
+        const next = (prev + 1) % words.length;
+        console.log("RotatingWord tick:", words[next]);
+        return next;
+      });
     }, intervalMs);
     return () => clearInterval(timer);
   }, [words.length, intervalMs]);
