@@ -86,13 +86,49 @@ function Index() {
 
 
 
-        {/* ABOUT — exact frame */}
-        <section id="about" aria-label="About Nisha" className="w-full">
+        {/* ABOUT — exact frame with real headline text overlay */}
+        <section
+          id="about"
+          aria-label="About Nisha"
+          className="relative w-full"
+          style={{ containerType: "inline-size" }}
+        >
           <img
             src={aboutFrame}
-            alt="Hi, I'm Nisha — About, Experience and Skills"
+            alt=""
+            aria-hidden="true"
             className="block w-full h-auto"
           />
+          {/* White mask to cover the headline baked into the image */}
+          <div
+            aria-hidden="true"
+            className="absolute bg-white"
+            style={{
+              left: "2.6%",
+              top: "3.2%",
+              width: "56%",
+              height: "33%",
+            }}
+          />
+          {/* Real text — same font/size/position as the original */}
+          <div
+            className="absolute"
+            style={{
+              left: "4.17%",
+              top: "4.6%",
+              fontFamily: "Manrope, sans-serif",
+              fontWeight: 800,
+              fontSize: "7.3cqw",
+              lineHeight: 1.05,
+              letterSpacing: "-0.02em",
+            }}
+          >
+            <h1 style={{ color: "#1652F0", margin: 0 }}>Hi, I&rsquo;m Nisha.</h1>
+            <div style={{ margin: 0, marginTop: "0.15em" }}>
+              <span style={{ color: "#1652F0" }}>I </span>
+              <span style={{ color: "#D9D9D9" }}>Conceptualize</span>
+            </div>
+          </div>
         </section>
 
 
