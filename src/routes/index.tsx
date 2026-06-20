@@ -412,7 +412,7 @@ function HeroMorph() {
               style={{
                 left: "31.1%",
                 top: "28.3%",
-                width: "10.9%",
+                width: "13.2%",
                 height: "auto",
                 opacity: m * 0.22,
               }}
