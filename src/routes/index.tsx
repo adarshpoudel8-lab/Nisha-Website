@@ -538,8 +538,8 @@ function SelectWork() {
               onClick={() => setActive(i)}
               aria-label={`${item.n} ${item.name}`}
               className={[
-                "group relative overflow-hidden rounded-[1.35rem] border-2 transition-[width,background-color] duration-700 ease-[cubic-bezier(0.65,0,0.35,1)] focus:outline-none md:h-full",
-                isActive ? "md:w-[535px]" : "md:w-[185px]",
+                "group relative overflow-hidden border-2 transition-[width,background-color,border-radius] duration-700 ease-[cubic-bezier(0.65,0,0.35,1)] focus:outline-none md:h-full",
+                isActive ? "md:w-[535px] rounded-[1.35rem]" : "md:w-[185px] rounded-full",
               ].join(" ")}
               style={{
                 borderColor: BLUE,
