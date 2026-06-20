@@ -279,13 +279,12 @@ function HeroMorph() {
 
   return (
     <section
-      ref={wrapperRef}
       id="top"
       aria-label="Portfolio"
-      style={{ height: "300vh" }}
       className="relative"
     >
-      <div className="sticky top-2 sm:top-4 md:top-6">
+      <div>
+
         <div
           className="relative overflow-hidden rounded-[20px] border-2 bg-white sm:rounded-[28px] md:rounded-[44px]"
           style={{ borderColor: BLUE }}
