@@ -371,7 +371,7 @@ function HeroMorph() {
                   key={item.label}
                   href="#"
                   aria-label={item.label}
-                  className="absolute z-30 block transition-transform hover:-translate-y-1 hover:drop-shadow-xl"
+                  className="absolute z-30 block transition-all duration-200 hover:-translate-y-1 hover:drop-shadow-xl cursor-pointer"
                   style={{
                     left: item.left,
                     top: "59.5%",
