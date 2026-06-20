@@ -529,7 +529,7 @@ function SelectWork() {
           </h2>
         </div>
         <div
-          className="flex w-full flex-col gap-3 px-3 py-5 sm:px-6 sm:py-8 md:flex-row md:gap-5 md:px-10 md:py-14 md:h-[min(62vh,560px)]"
+          className="flex w-full flex-col items-center justify-center gap-3 px-3 py-10 sm:px-6 sm:py-14 md:flex-row md:gap-6 md:px-10 md:py-20 md:h-[min(70vh,620px)]"
           onMouseLeave={() => setActive(null)}
         >
         {WORK_ITEMS.map((item, i) => {
@@ -543,13 +543,13 @@ function SelectWork() {
               onClick={() => setActive(i)}
               aria-label={`${item.n} ${item.name}`}
               className={[
-                "group relative overflow-hidden rounded-2xl border-2 transition-[flex-grow] duration-700 ease-[cubic-bezier(0.65,0,0.35,1)] focus:outline-none sm:rounded-3xl md:rounded-full",
-                isActive ? "md:flex-[6]" : "md:flex-1",
+                "group relative overflow-hidden rounded-full border-2 transition-all duration-700 ease-[cubic-bezier(0.65,0,0.35,1)] focus:outline-none md:h-full",
+                isActive ? "md:w-[520px]" : "md:w-[120px]",
               ].join(" ")}
               style={{
                 borderColor: BLUE,
-                flexBasis: 0,
                 backgroundColor: isActive ? item.bg : "#ffffff",
+                minHeight: 340,
               }}
             >
               {/* Image background */}
