@@ -118,13 +118,13 @@ function Index() {
               top: "4.6%",
               fontFamily: "Inter, sans-serif",
               fontWeight: 900,
-              fontSize: "3.97cqw",
-              lineHeight: 1.18,
-              letterSpacing: "0",
+              fontSize: "7.5cqw",
+              lineHeight: 1.12,
+              letterSpacing: "-0.02em",
             }}
           >
             <h1 style={{ color: "#1652F0", margin: 0 }}>Hi, I&rsquo;m Nisha.</h1>
-            <div style={{ margin: 0, marginTop: "0.15em" }}>
+            <div style={{ margin: 0, marginTop: "0.1em" }}>
               <span style={{ color: "#1652F0" }}>I </span>
               <span style={{ color: "#D9D9D9" }}>Conceptualize</span>
             </div>
