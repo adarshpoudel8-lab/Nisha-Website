@@ -116,11 +116,11 @@ function Index() {
             style={{
               left: "4.17%",
               top: "4.6%",
-              fontFamily: "Manrope, sans-serif",
-              fontWeight: 800,
-              fontSize: "7.3cqw",
-              lineHeight: 1.05,
-              letterSpacing: "-0.02em",
+              fontFamily: "Inter, sans-serif",
+              fontWeight: 900,
+              fontSize: "3.97cqw",
+              lineHeight: 1.18,
+              letterSpacing: "0",
             }}
           >
             <h1 style={{ color: "#1652F0", margin: 0 }}>Hi, I&rsquo;m Nisha.</h1>
