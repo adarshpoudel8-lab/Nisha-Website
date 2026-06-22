@@ -16,6 +16,8 @@ import loveCult from "@/assets/maavatar-love-cult.png.asset.json";
 import megaGiveaway from "@/assets/maavatar-mega-giveaway.png.asset.json";
 import maaviThreadContest from "@/assets/maavatar-maavi-thread-contest.png.asset.json";
 import maavatarHeroBeach from "@/assets/maavatar-maavatar-hero-beach.png.asset.json";
+import amaLive from "@/assets/maavatar-ama-live.png.asset.json";
+import ambassadorProgram from "@/assets/maavatar-ambassador-program.png.asset.json";
 
 const BLUE = "#1352ec";
 const YELLOW = "#ffe600";
@@ -116,16 +118,27 @@ function MaAvatarPage() {
         {/* Extended social media grid */}
         <section aria-label="More MaAvatar social campaigns" className="w-full pb-10 md:pb-16">
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 md:gap-6">
-            <img src={operationWhitelist.url} alt="Operation Whitelist campaign artwork" className="block w-full h-auto rounded-[22px] md:rounded-[28px]" />
-            <img src={blurredFaces.url} alt="Blurred Faces, Real Stakes campaign artwork" className="block w-full h-auto rounded-[22px] md:rounded-[28px]" />
-            <img src={airdrop.url} alt="40 M $MAAVI Airdrop campaign artwork" className="block w-full h-auto rounded-[22px] md:rounded-[28px]" />
-            <img src={partnershipAnnouncement.url} alt="Partnership Announcement between MaAvatar and AngelPoop" className="block w-full h-auto rounded-[22px] md:rounded-[28px]" />
-            <img src={liquidityMeetsLove.url} alt="Liquidity meets love campaign artwork" className="block w-full h-auto rounded-[22px] md:rounded-[28px]" />
-            <img src={ringsFadeTokensMoon.url} alt="Rings fade, tokens moon campaign artwork" className="block w-full h-auto rounded-[22px] md:rounded-[28px]" />
-            <img src={loveCult.url} alt="Love Cult roles campaign artwork" className="block w-full h-auto rounded-[22px] md:rounded-[28px]" />
-            <img src={megaGiveaway.url} alt="Mega Giveaway campaign artwork" className="block w-full h-auto rounded-[22px] md:rounded-[28px]" />
-            <img src={maaviThreadContest.url} alt="Maavi Thread Contest campaign artwork" className="block w-full h-auto rounded-[22px] md:rounded-[28px]" />
-            <img src={maavatarHeroBeach.url} alt="MaAvatar beach hero artwork" className="block w-full h-auto rounded-[22px] md:rounded-[28px]" />
+            {[
+              { src: operationWhitelist.url, alt: "Operation Whitelist campaign artwork" },
+              { src: blurredFaces.url, alt: "Blurred Faces, Real Stakes campaign artwork" },
+              { src: airdrop.url, alt: "40 M $MAAVI Airdrop campaign artwork" },
+              { src: partnershipAnnouncement.url, alt: "Partnership Announcement between MaAvatar and AngelPoop" },
+              { src: liquidityMeetsLove.url, alt: "Liquidity meets love campaign artwork" },
+              { src: ringsFadeTokensMoon.url, alt: "Rings fade, tokens moon campaign artwork" },
+              { src: loveCult.url, alt: "Love Cult roles campaign artwork" },
+              { src: megaGiveaway.url, alt: "Mega Giveaway campaign artwork" },
+              { src: maaviThreadContest.url, alt: "Maavi Thread Contest campaign artwork" },
+              { src: maavatarHeroBeach.url, alt: "MaAvatar beach hero artwork" },
+              { src: amaLive.url, alt: "MaAvatar AMA is Live announcement artwork" },
+              { src: ambassadorProgram.url, alt: "MaAvatar Ambassador Program Season 4 — $100K worth of $MAAV" },
+            ].map((img) => (
+              <img
+                key={img.src}
+                src={img.src}
+                alt={img.alt}
+                className="block w-full h-auto rounded-[22px] md:rounded-[28px] transition-transform duration-300 ease-out hover:scale-105 hover:-translate-y-1 hover:shadow-2xl hover:shadow-black/50 will-change-transform"
+              />
+            ))}
           </div>
         </section>
 
