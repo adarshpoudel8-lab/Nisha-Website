@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import character from "@/assets/nisha-character-local.png";
 import photo from "@/assets/nisha-photo.jpg";
@@ -593,14 +593,15 @@ function ProcessSection() {
 }
 
 const WORK_ITEMS = [
-  { n: "01", name: "OICHII", desc: "Brand  & Visual\nExperience Design", img: workOichii.url, hasBakedText: false, bg: "#3a1a14" },
-  { n: "02", name: "VANIJYA", desc: "Editorial &\nMarketing Design", img: workVanijya.url, hasBakedText: false, bg: "#1e3a5f" },
-  { n: "03", name: "ARISTA VAULT", desc: "Social Media &\nCommunication Design", img: workArista.url, hasBakedText: false, bg: "#0f2a4a" },
-  { n: "04", name: "MAAVATAR", desc: "Brand, Marketing &\nVisual Design", img: workMaavatar.url, hasBakedText: false, bg: "#0a1530" },
+  { n: "01", name: "OICHII", desc: "Brand  & Visual\nExperience Design", img: workOichii.url, hasBakedText: false, bg: "#3a1a14", to: "/work" as const },
+  { n: "02", name: "VANIJYA", desc: "Editorial &\nMarketing Design", img: workVanijya.url, hasBakedText: false, bg: "#1e3a5f", to: "/vanijya" as const },
+  { n: "03", name: "ARISTA VAULT", desc: "Social Media &\nCommunication Design", img: workArista.url, hasBakedText: false, bg: "#0f2a4a", to: "/arista-vault" as const },
+  { n: "04", name: "MAAVATAR", desc: "Brand, Marketing &\nVisual Design", img: workMaavatar.url, hasBakedText: false, bg: "#0a1530", to: "/work" as const },
 ];
 
 function SelectWork() {
   const [active, setActive] = useState<number | null>(null);
+  const navigate = useNavigate();
   return (
     <section id="work" aria-label="Select Work" className="w-full">
       <div className="overflow-hidden rounded-2xl border-2" style={{ borderColor: BLUE, backgroundColor: "#ffffff" }}>
@@ -621,7 +622,13 @@ function SelectWork() {
               type="button"
               onMouseEnter={() => setActive(i)}
               onFocus={() => setActive(i)}
-              onClick={() => setActive(i)}
+              onClick={() => {
+                if (active === i) {
+                  navigate({ to: item.to });
+                } else {
+                  setActive(i);
+                }
+              }}
               aria-label={`${item.n} ${item.name}`}
               className={[
                 "group relative overflow-hidden border-2 transition-[width,background-color] duration-700 ease-[cubic-bezier(0.65,0,0.35,1)] focus:outline-none md:h-full cursor-pointer hover:shadow-lg",
