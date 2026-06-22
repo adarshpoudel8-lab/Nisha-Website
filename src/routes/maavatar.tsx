@@ -36,6 +36,10 @@ import strugglingWithDating from "@/assets/maavatar-struggling-with-dating.png.a
 import safeSpace from "@/assets/maavatar-safe-space.png.asset.json";
 import howItWorks from "@/assets/maavatar-how-it-works.png.asset.json";
 import characterDesign from "@/assets/maavatar-character-design.png.asset.json";
+import sketch1 from "@/assets/maavatar-sketch-1.png.asset.json";
+import sketch1b from "@/assets/maavatar-sketch-1-1.png.asset.json";
+import sketch2 from "@/assets/maavatar-sketch-2.png.asset.json";
+import sketch3 from "@/assets/maavatar-sketch-3.png.asset.json";
 
 const BLUE = "#1352ec";
 const YELLOW = "#ffe600";
