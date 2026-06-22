@@ -23,6 +23,16 @@ import datingPods from "@/assets/maavatar-dating-pods.png.asset.json";
 import top5 from "@/assets/maavatar-top-5.png.asset.json";
 import floatingRocks from "@/assets/maavatar-floating-rocks.png.asset.json";
 import parachuteRides from "@/assets/maavatar-parachute-rides.png.asset.json";
+import maavatarGateway from "@/assets/maavatar-gateway.png.asset.json";
+import avatarStyles from "@/assets/maavatar-avatar-styles.png.asset.json";
+import hiddenSecrets from "@/assets/maavatar-hidden-secrets.png.asset.json";
+import maaviToken from "@/assets/maavatar-maavi-token.png.asset.json";
+import lgbtqFace from "@/assets/maavatar-lgbtq-face.png.asset.json";
+import tiredOfHiding from "@/assets/maavatar-tired-of-hiding.png.asset.json";
+import fakeProfilesCatfishing from "@/assets/maavatar-fake-profiles-catfishing.png.asset.json";
+import firstMessageStruggle from "@/assets/maavatar-first-message-struggle.png.asset.json";
+import matchesThatDontClick from "@/assets/maavatar-matches-that-dont-click.png.asset.json";
+import strugglingWithDating from "@/assets/maavatar-struggling-with-dating.png.asset.json";
 
 const BLUE = "#1352ec";
 const YELLOW = "#ffe600";
