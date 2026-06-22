@@ -92,6 +92,7 @@ function MaAvatarPage() {
   const [slide, setSlide] = useState(0);
   const total = brandGuideSlides.length;
   const next = () => setSlide((s) => (s + 1) % total);
+  const prev = () => setSlide((s) => (s - 1 + total) % total);
   const current = brandGuideSlides[slide];
 
   return (
@@ -151,6 +152,18 @@ function MaAvatarPage() {
                 className="block w-full h-auto rounded-2xl md:rounded-3xl transition-opacity duration-300 ease-out"
               />
             </div>
+
+            {/* Prev arrow */}
+            <button
+              type="button"
+              onClick={prev}
+              aria-label="Previous brand guide slide"
+              className="absolute left-3 sm:left-5 md:left-8 top-1/2 -translate-y-1/2 flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full bg-white/20 hover:bg-white/35 text-white text-base backdrop-blur transition-colors"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4">
+                <polyline points="15 18 9 12 15 6" />
+              </svg>
+            </button>
 
             {/* Next arrow */}
             <button
