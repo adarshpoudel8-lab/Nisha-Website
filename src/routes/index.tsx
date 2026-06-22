@@ -51,7 +51,7 @@ const INK = "#0a1f5c";
 function Index() {
   return (
     <main className="min-h-screen bg-white px-2 py-2 sm:px-4 sm:py-4 md:px-8 md:py-6">
-      <div className="flex flex-col">
+      <div className="mx-auto flex max-w-[1400px] flex-col gap-3 sm:gap-6">
         {/* NAV — normal flow, scrolls with page */}
         <nav
           className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-2 rounded-full px-3 py-2 sm:flex sm:justify-between sm:px-6 sm:py-3 md:px-8"
@@ -91,7 +91,7 @@ function Index() {
         <section
           id="about"
           aria-label="About Nisha"
-          className="relative flex min-h-[100dvh] w-full items-center"
+          className="relative w-full"
           style={{ containerType: "inline-size" }}
         >
           <img
@@ -154,7 +154,7 @@ function Index() {
         {/* YELLOW QUOTE — hover ? to reveal "sense" */}
         <section
           aria-label="I design for the moment things start to make sense"
-          className="flex min-h-[100dvh] items-center justify-center rounded-2xl border px-4 py-12 sm:rounded-3xl sm:px-6 sm:py-16"
+          className="flex min-h-[260px] items-center justify-center rounded-2xl border px-4 py-12 sm:rounded-3xl sm:px-6 sm:py-16 md:min-h-[480px]"
           style={{ backgroundColor: YELLOW, borderColor: BLUE }}
         >
           <p
@@ -180,7 +180,7 @@ function Index() {
         {/* CONTACT */}
         <section
           id="contact"
-          className="flex min-h-[100dvh] flex-col justify-center rounded-2xl px-5 py-8 sm:rounded-3xl sm:px-8 sm:py-10 md:px-14 md:py-12 lg:px-16 lg:py-14"
+          className="rounded-2xl px-5 py-8 sm:rounded-3xl sm:px-8 sm:py-10 md:px-14 md:py-12 lg:px-16 lg:py-14"
           style={{ backgroundColor: BLUE }}
         >
           <h2 className="font-sans text-[clamp(2.5rem,12vw,3.75rem)] font-black leading-[0.95] tracking-normal text-white md:text-6xl lg:text-7xl">
@@ -352,13 +352,15 @@ function HeroMorph() {
     <section
       id="top"
       aria-label="Portfolio"
-      className="relative min-h-[100dvh] flex flex-col"
+      className="relative"
     >
-      <div
-        className="relative flex-1 overflow-hidden rounded-[20px] border-2 bg-white sm:rounded-[28px] md:rounded-[44px]"
-        style={{ borderColor: BLUE }}
-      >
-        <div className="relative h-full w-full">
+      <div>
+
+        <div
+          className="relative overflow-hidden rounded-[20px] border-2 bg-white sm:rounded-[28px] md:rounded-[44px]"
+          style={{ borderColor: BLUE }}
+        >
+          <div className="relative w-full" style={{ aspectRatio: "1920 / 898" }}>
             {/* Floor gradient — fades in */}
             <img
               src={categoryFloor}
@@ -471,6 +473,7 @@ function HeroMorph() {
             })}
           </div>
         </div>
+      </div>
     </section>
   );
 }
@@ -529,7 +532,7 @@ function ProcessSection() {
     <section
       ref={wrapperRef}
       aria-label="The process"
-      className="relative min-h-[100dvh]"
+      className="relative"
     >
       <div className="rounded-2xl border-2 bg-white px-4 py-8 md:hidden" style={{ borderColor: BLUE }}>
         <h2 className="text-4xl font-black leading-[0.9] tracking-normal" style={{ color: BLUE }}>
@@ -599,8 +602,8 @@ const WORK_ITEMS = [
 function SelectWork() {
   const [active, setActive] = useState<number | null>(null);
   return (
-    <section id="work" aria-label="Select Work" className="flex min-h-[100dvh] w-full flex-col">
-      <div className="flex-1 overflow-hidden rounded-2xl border-2" style={{ borderColor: BLUE, backgroundColor: "#ffffff" }}>
+    <section id="work" aria-label="Select Work" className="w-full">
+      <div className="overflow-hidden rounded-2xl border-2" style={{ borderColor: BLUE, backgroundColor: "#ffffff" }}>
         <div className="flex items-center justify-center py-4 md:py-6" style={{ backgroundColor: BLUE }}>
           <h2 className="text-[clamp(1.75rem,8vw,2.75rem)] font-bold tracking-normal" style={{ color: "#ffffff", fontFamily: "'Inter', 'Helvetica Neue', Arial, sans-serif", fontWeight: 700 }}>
             Select Work
@@ -757,9 +760,9 @@ const SERVICES: { n: string; t: string; items: string[] }[] = [
 function ServicesAccordion() {
   const [open, setOpen] = useState<number | null>(null);
   return (
-    <section id="services" aria-label="Services" className="flex min-h-[100dvh] w-full flex-col">
+    <section id="services" aria-label="Services" className="w-full">
       <div
-        className="flex flex-1 w-full overflow-hidden rounded-2xl"
+        className="flex w-full overflow-hidden rounded-2xl"
         style={{ backgroundColor: BLUE }}
       >
         {/* Left vertical "Services" */}
