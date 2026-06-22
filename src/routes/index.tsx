@@ -225,6 +225,9 @@ function RotatingWord({ words, intervalMs }: { words: string[]; intervalMs: numb
 
 function HeroMorph() {
   const [p, setP] = useState(0);
+  const [menuOpen, setMenuOpen] = useState(false);
+
+
 
   useEffect(() => {
     // Lock page scroll; advance progress with wheel/touch input. Reverse scroll
