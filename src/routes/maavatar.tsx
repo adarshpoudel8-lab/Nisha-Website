@@ -76,6 +76,25 @@ export const Route = createFileRoute("/maavatar")({
 });
 
 function MaAvatarPage() {
+  const brandGuideSlides = [
+    { src: brandGuide.url, alt: "MaAvatar Brand Guide 2024 — Redefining Companionship Virtually" },
+    { src: brandGuide02.url, alt: "MaAvatar Logo — modern stylized MA with purple-blue gradient" },
+    { src: brandGuide03.url, alt: "MaAvatar Name — capitalization guidelines" },
+    { src: brandGuide04.url, alt: "MaAvatar Logo Usage — full logo and icon-only variants" },
+    { src: brandGuide05.url, alt: "MaAvatar Color Palette — neon primary and secondary colors" },
+    { src: brandGuide05b.url, alt: "MaAvatar Color Palette — auxiliary colors detail" },
+    { src: brandGuide06.url, alt: "MaAvatar Typeface — DDT primary typeface" },
+    { src: brandGuide07.url, alt: "MaAvatar Typeface — Montserrat secondary typeface" },
+    { src: brandGuide08.url, alt: "MaAvatar Typeface — DDT + Montserrat usage" },
+    { src: brandGuide09.url, alt: "MaAvatar Sizes — type scale and hierarchy" },
+    { src: brandGuide10.url, alt: "MaAvatar Brand Mood — passion, young, futuristic, love, romance, blockchain" },
+  ];
+  const [slide, setSlide] = useState(0);
+  const total = brandGuideSlides.length;
+  const next = () => setSlide((s) => (s + 1) % total);
+  const prev = () => setSlide((s) => (s - 1 + total) % total);
+  const current = brandGuideSlides[slide];
+
   return (
     <main className="min-h-screen bg-black px-2 py-2 sm:px-4 sm:py-4 md:px-8 md:py-6">
       <div className="mx-auto flex max-w-[1400px] flex-col gap-3 sm:gap-6">
