@@ -1,6 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import logo from "@/assets/nisha-logo.png.asset.json";
 import walletBot from "@/assets/maavatar-wallet-bot.png.asset.json";
+import brandGuide from "@/assets/maavatar-brand-guide.png.asset.json";
+import arrowLeft from "@/assets/maavatar-arrow-left.png.asset.json";
+import arrowRight from "@/assets/maavatar-arrow-right.png.asset.json";
 
 const BLUE = "#1352ec";
 const YELLOW = "#ffe600";
@@ -64,6 +67,40 @@ function MaAvatarPage() {
             className="block w-full h-auto"
           />
         </section>
+
+        {/* Brand Guide carousel card */}
+        <section aria-label="MaAvatar Brand Guide" className="w-full pb-12 md:pb-20">
+          <div
+            className="relative w-full rounded-[28px] md:rounded-[40px] px-6 py-10 sm:px-10 sm:py-14 md:px-20 md:py-24"
+            style={{ backgroundColor: "#1a1a1a" }}
+          >
+            {/* Left arrow */}
+            <button
+              type="button"
+              aria-label="Previous"
+              className="absolute left-2 sm:left-4 md:left-6 top-1/2 -translate-y-1/2 z-10"
+            >
+              <img src={arrowLeft.url} alt="" className="block h-8 w-8 sm:h-10 sm:w-10 md:h-12 md:w-12" />
+            </button>
+
+            {/* Brand Guide card */}
+            <img
+              src={brandGuide.url}
+              alt="MaAvatar Brand Guide 2024 — Redefining Companionship Virtually"
+              className="block w-full h-auto rounded-2xl md:rounded-3xl"
+            />
+
+            {/* Right arrow */}
+            <button
+              type="button"
+              aria-label="Next"
+              className="absolute right-2 sm:right-4 md:right-6 top-1/2 -translate-y-1/2 z-10"
+            >
+              <img src={arrowRight.url} alt="" className="block h-8 w-8 sm:h-10 sm:w-10 md:h-12 md:w-12" />
+            </button>
+          </div>
+        </section>
+
       </div>
     </main>
   );
