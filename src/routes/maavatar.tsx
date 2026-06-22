@@ -156,6 +156,26 @@ function MaAvatarPage() {
           />
         </section>
 
+        {/* Carousels grid */}
+        <section aria-label="MaAvatar carousel posts" className="w-full pb-10 md:pb-16">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4 md:gap-6">
+            {[
+              { src: datingPods.url, alt: "5 Dating Pods — A private, transparent dome by the sea" },
+              { src: top5.url, alt: "Top 5 Places to Chill in MaAvatar" },
+              { src: floatingRocks.url, alt: "1 Floating Rocks — Feel like you're in a fantasy realm" },
+              { src: parachuteRides.url, alt: "2 Parachute Rides — Adrenaline + altitude = bonding goals" },
+            ].map((img) => (
+              <img
+                key={img.src}
+                src={img.src}
+                alt={img.alt}
+                className="block w-full h-full aspect-[4/5] object-cover rounded-[18px] md:rounded-[22px] transition-transform duration-300 ease-out hover:scale-105 hover:-translate-y-1 hover:shadow-2xl hover:shadow-black/50 will-change-transform"
+              />
+            ))}
+          </div>
+        </section>
+
+
       </div>
     </main>
   );
