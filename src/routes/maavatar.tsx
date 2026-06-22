@@ -6,6 +6,16 @@ import socialMedia from "@/assets/maavatar-social-media.png.asset.json";
 import memeMatch from "@/assets/maavatar-meme-match.png.asset.json";
 import dateNight from "@/assets/maavatar-date-night.png.asset.json";
 import express from "@/assets/maavatar-express.png.asset.json";
+import operationWhitelist from "@/assets/maavatar-operation-whitelist.png.asset.json";
+import blurredFaces from "@/assets/maavatar-blurred-faces.png.asset.json";
+import airdrop from "@/assets/maavatar-airdrop.png.asset.json";
+import partnershipAnnouncement from "@/assets/maavatar-partnership-announcement.png.asset.json";
+import liquidityMeetsLove from "@/assets/maavatar-liquidity-meets-love.png.asset.json";
+import ringsFadeTokensMoon from "@/assets/maavatar-rings-fade-tokens-moon.png.asset.json";
+import loveCult from "@/assets/maavatar-love-cult.png.asset.json";
+import megaGiveaway from "@/assets/maavatar-mega-giveaway.png.asset.json";
+import maaviThreadContest from "@/assets/maavatar-maavi-thread-contest.png.asset.json";
+import maavatarHeroBeach from "@/assets/maavatar-maavatar-hero-beach.png.asset.json";
 
 const BLUE = "#1352ec";
 const YELLOW = "#ffe600";
