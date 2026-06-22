@@ -92,6 +92,7 @@ function MaAvatarPage() {
   const [slide, setSlide] = useState(0);
   const total = brandGuideSlides.length;
   const next = () => setSlide((s) => (s + 1) % total);
+  const prev = () => setSlide((s) => (s - 1 + total) % total);
   const current = brandGuideSlides[slide];
 
   return (
