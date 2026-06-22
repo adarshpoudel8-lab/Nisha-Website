@@ -55,6 +55,15 @@ function MaAvatarPage() {
             </li>
           </ul>
         </nav>
+
+        {/* What is Wallet Bot? */}
+        <section aria-label="What is Wallet Bot" className="w-full py-8 md:py-12">
+          <img
+            src={walletBot.url}
+            alt="What is Wallet Bot? Wallet-bot is a new age wallet with tech enabled features like anti lost/anti-theft, inbuilt 3000 Mah power charging, separation alarm, selfie button and it is RFID protected."
+            className="block w-full h-auto"
+          />
+        </section>
       </div>
     </main>
   );
