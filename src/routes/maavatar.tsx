@@ -18,6 +18,7 @@ import maaviThreadContest from "@/assets/maavatar-maavi-thread-contest.png.asset
 import maavatarHeroBeach from "@/assets/maavatar-maavatar-hero-beach.png.asset.json";
 import amaLive from "@/assets/maavatar-ama-live.png.asset.json";
 import ambassadorProgram from "@/assets/maavatar-ambassador-program.png.asset.json";
+import carousels from "@/assets/maavatar-carousels.png.asset.json";
 
 const BLUE = "#1352ec";
 const YELLOW = "#ffe600";
@@ -140,6 +141,15 @@ function MaAvatarPage() {
               />
             ))}
           </div>
+        </section>
+
+        {/* Carousels heading */}
+        <section aria-label="Carousels" className="w-full pt-8 pb-8 md:pt-12 md:pb-12">
+          <img
+            src={carousels.url}
+            alt="Carousels — Wallet-bot is a new age wallet with tech enabled features like anti lost/anti-theft, inbuilt 3000 Mah power charging, separation alarm, selfie button and it is RFID protected."
+            className="block w-full h-auto"
+          />
         </section>
 
       </div>
