@@ -468,7 +468,7 @@ function HeroMorph() {
                   }}
                 >
                   <img src={item.src} alt="" aria-hidden className="relative z-10 w-full select-none" draggable={false} />
-                  <div className="absolute inset-0 z-20 bg-white opacity-0 transition-opacity duration-200 group-hover:opacity-100 pointer-events-none" />
+                  <div className="absolute inset-0 z-20 bg-white/40 opacity-0 transition-opacity duration-200 group-hover:opacity-100 pointer-events-none" />
                 </a>
               );
             })}
