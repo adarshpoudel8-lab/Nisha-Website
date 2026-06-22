@@ -18,8 +18,8 @@ import workVanijya from "@/assets/work-vanijya.svg.asset.json";
 import workArista from "@/assets/work-arista-clean.svg.asset.json";
 import workMaavatar from "@/assets/work-maavatar-clean.svg.asset.json";
 import servicesFrame from "@/assets/services-frame.svg";
-import oichiiMenuPoster from "@/assets/oichii-menu-poster.png.asset.json";
 import { MenuFlipbook } from "@/components/MenuFlipbook";
+import { oichiiMenuPages } from "@/lib/oichiiMenuPages";
 
 
 export const Route = createFileRoute("/")({
@@ -371,7 +371,7 @@ function HeroMorph() {
               src={categoryFloor}
               alt=""
               aria-hidden
-              className="absolute inset-x-0 bottom-0 z-0 w-full select-none"
+              className="pointer-events-none absolute inset-x-0 bottom-0 z-0 w-full select-none"
               style={{ opacity: m }}
               draggable={false}
             />
@@ -380,7 +380,7 @@ function HeroMorph() {
             <img
               src={portfolioText}
               alt="Portfolio"
-              className="absolute z-10 select-none object-contain"
+              className="pointer-events-none absolute z-10 select-none object-contain"
               style={{
                 left: "14.9%",
                 top: "38.5%",
@@ -413,7 +413,7 @@ function HeroMorph() {
               src={categoryYear}
               alt=""
               aria-hidden
-              className="absolute z-10 select-none object-contain"
+              className="pointer-events-none absolute z-10 select-none object-contain"
               style={{
                 left: "31.1%",
                 top: "28.3%",
@@ -442,7 +442,7 @@ function HeroMorph() {
             <img
               src={character}
               alt="Illustration of Nisha"
-              className="absolute left-1/2 bottom-0 z-20 -translate-x-1/2 object-contain"
+              className="pointer-events-none absolute left-1/2 bottom-0 z-20 -translate-x-1/2 object-contain"
               style={{ height: "90%", width: "auto", opacity: 1 - m }}
             />
             {/* Character 2 — fades in */}
@@ -450,7 +450,7 @@ function HeroMorph() {
               src={categoryCharacter}
               alt=""
               aria-hidden
-              className="absolute left-1/2 bottom-0 z-20 -translate-x-1/2 object-contain"
+              className="pointer-events-none absolute left-1/2 bottom-0 z-20 -translate-x-1/2 object-contain"
               style={{ height: "97.6%", width: "auto", opacity: m }}
             />
 
@@ -490,7 +490,7 @@ function HeroMorph() {
       <MenuFlipbook
         open={menuOpen}
         onClose={() => setMenuOpen(false)}
-        pages={[oichiiMenuPoster.url]}
+        pages={oichiiMenuPages}
         alt="OICHII menu"
       />
     </section>
