@@ -8,6 +8,16 @@ import oichiiSketches from "@/assets/oichii-sketches.png.asset.json";
 import oichiiLogoBanner from "@/assets/oichii-logo-banner.png.asset.json";
 import oichiiMenuHeading from "@/assets/oichii-menu-heading.png.asset.json";
 import oichiiMenuPoster from "@/assets/oichii-menu-poster.png.asset.json";
+import oichiiMenuP01 from "@/assets/oichii-menu-p01.jpeg.asset.json";
+import oichiiMenuP02 from "@/assets/oichii-menu-p02.jpeg.asset.json";
+import oichiiMenuP03 from "@/assets/oichii-menu-p03.jpeg.asset.json";
+import oichiiMenuP04 from "@/assets/oichii-menu-p04.jpeg.asset.json";
+import oichiiMenuP05 from "@/assets/oichii-menu-p05.jpeg.asset.json";
+import oichiiMenuP06 from "@/assets/oichii-menu-p06.jpeg.asset.json";
+import oichiiMenuP07 from "@/assets/oichii-menu-p07.jpeg.asset.json";
+import oichiiMenuP08 from "@/assets/oichii-menu-p08.jpeg.asset.json";
+import oichiiMenuP09 from "@/assets/oichii-menu-p09.jpeg.asset.json";
+import oichiiMenuP10 from "@/assets/oichii-menu-p10.jpeg.asset.json";
 import oichiiMenuMockup from "@/assets/oichii-menu-mockup.png.asset.json";
 import oichiiPamphletHeading from "@/assets/oichii-pamphlet-heading.png.asset.json";
 import oichiiPamphlet01 from "@/assets/oichii-pamphlet-01.png.asset.json";
@@ -182,7 +192,19 @@ function WorkPage() {
         <MenuFlipbook
           open={menuOpen}
           onClose={() => setMenuOpen(false)}
-          pages={[oichiiMenuPoster.url]}
+          pages={[
+            oichiiMenuPoster.url,
+            oichiiMenuP01.url,
+            oichiiMenuP02.url,
+            oichiiMenuP03.url,
+            oichiiMenuP04.url,
+            oichiiMenuP05.url,
+            oichiiMenuP06.url,
+            oichiiMenuP07.url,
+            oichiiMenuP08.url,
+            oichiiMenuP09.url,
+            oichiiMenuP10.url,
+          ]}
           alt="OICHII menu"
         />
 
