@@ -213,6 +213,36 @@ function MaAvatarPage() {
           />
         </section>
 
+        {/* Character Design sketches */}
+        <section aria-label="MaAvatar character sketches" className="w-full pb-10 md:pb-16">
+          <div className="flex flex-col gap-3 sm:gap-4 md:gap-6">
+            <img
+              src={sketch1.url}
+              alt="MaAvatar character design sheet — full body poses, faces, hairstyles, armor and boot details"
+              className="block w-full h-auto rounded-[18px] md:rounded-[22px] transition-transform duration-300 ease-out hover:scale-[1.02] hover:-translate-y-1 hover:shadow-2xl hover:shadow-black/50 will-change-transform"
+            />
+            <img
+              src={sketch1b.url}
+              alt="MaAvatar character — side, back and front turnaround poses"
+              className="block w-full h-auto rounded-[18px] md:rounded-[22px] transition-transform duration-300 ease-out hover:scale-[1.02] hover:-translate-y-1 hover:shadow-2xl hover:shadow-black/50 will-change-transform"
+            />
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 md:gap-6">
+              <img
+                src={sketch2.url}
+                alt="MaAvatar character — detailed pencil rendering of armored bodysuit"
+                className="block w-full h-auto rounded-[18px] md:rounded-[22px] transition-transform duration-300 ease-out hover:scale-105 hover:-translate-y-1 hover:shadow-2xl hover:shadow-black/50 will-change-transform"
+              />
+              <img
+                src={sketch3.url}
+                alt="MaAvatar character — final color illustration with iridescent skirt"
+                className="block w-full h-auto rounded-[18px] md:rounded-[22px] transition-transform duration-300 ease-out hover:scale-105 hover:-translate-y-1 hover:shadow-2xl hover:shadow-black/50 will-change-transform"
+              />
+            </div>
+          </div>
+        </section>
+
+
+
       </div>
     </main>
   );
