@@ -601,6 +601,7 @@ const WORK_ITEMS = [
 
 function SelectWork() {
   const [active, setActive] = useState<number | null>(null);
+  const navigate = useNavigate();
   return (
     <section id="work" aria-label="Select Work" className="w-full">
       <div className="overflow-hidden rounded-2xl border-2" style={{ borderColor: BLUE, backgroundColor: "#ffffff" }}>
