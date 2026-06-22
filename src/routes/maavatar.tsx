@@ -113,6 +113,22 @@ function MaAvatarPage() {
           </div>
         </section>
 
+        {/* Extended social media grid */}
+        <section aria-label="More MaAvatar social campaigns" className="w-full pb-10 md:pb-16">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 md:gap-6">
+            <img src={operationWhitelist.url} alt="Operation Whitelist campaign artwork" className="block w-full h-auto rounded-[22px] md:rounded-[28px]" />
+            <img src={blurredFaces.url} alt="Blurred Faces, Real Stakes campaign artwork" className="block w-full h-auto rounded-[22px] md:rounded-[28px]" />
+            <img src={airdrop.url} alt="40 M $MAAVI Airdrop campaign artwork" className="block w-full h-auto rounded-[22px] md:rounded-[28px]" />
+            <img src={partnershipAnnouncement.url} alt="Partnership Announcement between MaAvatar and AngelPoop" className="block w-full h-auto rounded-[22px] md:rounded-[28px]" />
+            <img src={liquidityMeetsLove.url} alt="Liquidity meets love campaign artwork" className="block w-full h-auto rounded-[22px] md:rounded-[28px]" />
+            <img src={ringsFadeTokensMoon.url} alt="Rings fade, tokens moon campaign artwork" className="block w-full h-auto rounded-[22px] md:rounded-[28px]" />
+            <img src={loveCult.url} alt="Love Cult roles campaign artwork" className="block w-full h-auto rounded-[22px] md:rounded-[28px]" />
+            <img src={megaGiveaway.url} alt="Mega Giveaway campaign artwork" className="block w-full h-auto rounded-[22px] md:rounded-[28px]" />
+            <img src={maaviThreadContest.url} alt="Maavi Thread Contest campaign artwork" className="block w-full h-auto rounded-[22px] md:rounded-[28px]" />
+            <img src={maavatarHeroBeach.url} alt="MaAvatar beach hero artwork" className="block w-full h-auto rounded-[22px] md:rounded-[28px]" />
+          </div>
+        </section>
+
       </div>
     </main>
   );
