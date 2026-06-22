@@ -18,6 +18,8 @@ import workVanijya from "@/assets/work-vanijya.svg.asset.json";
 import workArista from "@/assets/work-arista-clean.svg.asset.json";
 import workMaavatar from "@/assets/work-maavatar-clean.svg.asset.json";
 import servicesFrame from "@/assets/services-frame.svg";
+import oichiiMenuPoster from "@/assets/oichii-menu-poster.png.asset.json";
+import { MenuFlipbook } from "@/components/MenuFlipbook";
 
 
 export const Route = createFileRoute("/")({
@@ -223,6 +225,9 @@ function RotatingWord({ words, intervalMs }: { words: string[]; intervalMs: numb
 
 function HeroMorph() {
   const [p, setP] = useState(0);
+  const [menuOpen, setMenuOpen] = useState(false);
+
+
 
   useEffect(() => {
     // Lock page scroll; advance progress with wheel/touch input. Reverse scroll
@@ -452,11 +457,18 @@ function HeroMorph() {
             {/* Four category buttons — staggered reveal */}
             {buttons.map((item, i) => {
               const bp = btnProgress(i);
+              const isMenu = item.label === "Menu";
               return (
                 <a
                   key={item.label}
                   href="#"
                   aria-label={item.label}
+                  onClick={(e) => {
+                    if (isMenu) {
+                      e.preventDefault();
+                      setMenuOpen(true);
+                    }
+                  }}
                   className="absolute z-30 block transition-all duration-200 hover:-translate-y-1 hover:drop-shadow-xl cursor-pointer"
                   style={{
                     left: item.left,
@@ -474,9 +486,17 @@ function HeroMorph() {
           </div>
         </div>
       </div>
+
+      <MenuFlipbook
+        open={menuOpen}
+        onClose={() => setMenuOpen(false)}
+        pages={[oichiiMenuPoster.url]}
+        alt="OICHII menu"
+      />
     </section>
   );
 }
+
 
 
 const PROCESS_STEPS = [
