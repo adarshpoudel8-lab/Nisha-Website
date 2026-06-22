@@ -93,9 +93,9 @@ export function MenuFlipbook({ pages, open, onClose, alt = "Menu page" }: Props)
       <div
         className="relative cursor-pointer select-none"
         style={{
-          perspective: "2200px",
-          width: "min(94vw, 1100px)",
-          aspectRatio: "3 / 2",
+          perspective: "2400px",
+          width: "min(85vw, 880px)",
+          height: "min(60vh, 587px)",
         }}
         onClick={(e) => {
           e.stopPropagation();
