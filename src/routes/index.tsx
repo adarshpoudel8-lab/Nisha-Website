@@ -18,6 +18,8 @@ import workVanijya from "@/assets/work-vanijya.svg.asset.json";
 import workArista from "@/assets/work-arista-clean.svg.asset.json";
 import workMaavatar from "@/assets/work-maavatar-clean.svg.asset.json";
 import servicesFrame from "@/assets/services-frame.svg";
+import oichiiMenuPoster from "@/assets/oichii-menu-poster.png.asset.json";
+import { MenuFlipbook } from "@/components/MenuFlipbook";
 
 
 export const Route = createFileRoute("/")({
