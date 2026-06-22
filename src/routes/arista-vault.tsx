@@ -159,7 +159,7 @@ function AristaVaultPage() {
             {[
               { name: "Oichii-The Ramen Bar", to: "/work" },
               { name: "Ministry of Commerce and Industry", to: "/vanijya" },
-              { name: "MaAvatar", to: "/work" },
+              { name: "MaAvatar", to: "/maavatar" },
             ].map((p) => (
               <Link
                 key={p.name}
