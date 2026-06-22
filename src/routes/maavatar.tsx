@@ -2,8 +2,6 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import logo from "@/assets/nisha-logo.png.asset.json";
 import walletBot from "@/assets/maavatar-wallet-bot.png.asset.json";
 import brandGuide from "@/assets/maavatar-brand-guide.png.asset.json";
-import arrowLeft from "@/assets/maavatar-arrow-left.png.asset.json";
-import arrowRight from "@/assets/maavatar-arrow-right.png.asset.json";
 
 const BLUE = "#1352ec";
 const YELLOW = "#ffe600";
