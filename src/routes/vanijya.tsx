@@ -268,7 +268,7 @@ function VanijyaPage() {
             {[
               { name: "Oichii-The Ramen Bar\n", to: "/work" },
               { name: "Arista Vault", to: "/work" },
-              { name: "MaAvatar", to: "/work" },
+              { name: "MaAvatar", to: "/maavatar" },
             ].map((p) => (
               <Link
                 key={p.name}

@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as WorkRouteImport } from './routes/work'
 import { Route as VanijyaRouteImport } from './routes/vanijya'
+import { Route as MaavatarRouteImport } from './routes/maavatar'
 import { Route as AristaVaultRouteImport } from './routes/arista-vault'
 import { Route as IndexRouteImport } from './routes/index'
 
@@ -22,6 +23,11 @@ const WorkRoute = WorkRouteImport.update({
 const VanijyaRoute = VanijyaRouteImport.update({
   id: '/vanijya',
   path: '/vanijya',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MaavatarRoute = MaavatarRouteImport.update({
+  id: '/maavatar',
+  path: '/maavatar',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AristaVaultRoute = AristaVaultRouteImport.update({
@@ -38,12 +44,14 @@ const IndexRoute = IndexRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/arista-vault': typeof AristaVaultRoute
+  '/maavatar': typeof MaavatarRoute
   '/vanijya': typeof VanijyaRoute
   '/work': typeof WorkRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/arista-vault': typeof AristaVaultRoute
+  '/maavatar': typeof MaavatarRoute
   '/vanijya': typeof VanijyaRoute
   '/work': typeof WorkRoute
 }
@@ -51,20 +59,22 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/arista-vault': typeof AristaVaultRoute
+  '/maavatar': typeof MaavatarRoute
   '/vanijya': typeof VanijyaRoute
   '/work': typeof WorkRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/arista-vault' | '/vanijya' | '/work'
+  fullPaths: '/' | '/arista-vault' | '/maavatar' | '/vanijya' | '/work'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/arista-vault' | '/vanijya' | '/work'
-  id: '__root__' | '/' | '/arista-vault' | '/vanijya' | '/work'
+  to: '/' | '/arista-vault' | '/maavatar' | '/vanijya' | '/work'
+  id: '__root__' | '/' | '/arista-vault' | '/maavatar' | '/vanijya' | '/work'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AristaVaultRoute: typeof AristaVaultRoute
+  MaavatarRoute: typeof MaavatarRoute
   VanijyaRoute: typeof VanijyaRoute
   WorkRoute: typeof WorkRoute
 }
@@ -83,6 +93,13 @@ declare module '@tanstack/react-router' {
       path: '/vanijya'
       fullPath: '/vanijya'
       preLoaderRoute: typeof VanijyaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/maavatar': {
+      id: '/maavatar'
+      path: '/maavatar'
+      fullPath: '/maavatar'
+      preLoaderRoute: typeof MaavatarRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/arista-vault': {
@@ -105,6 +122,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AristaVaultRoute: AristaVaultRoute,
+  MaavatarRoute: MaavatarRoute,
   VanijyaRoute: VanijyaRoute,
   WorkRoute: WorkRoute,
 }

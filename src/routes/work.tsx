@@ -288,7 +288,7 @@ function WorkPage() {
           {[
             { name: "Ministry of Commerce and Industry", to: "/vanijya" },
             { name: "Arista Vault", to: "/arista-vault" },
-            { name: "MaAvatar", to: "/work" },
+            { name: "MaAvatar", to: "/maavatar" },
           ].map((p) => (
             <Link
               key={p.name}
