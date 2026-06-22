@@ -143,6 +143,15 @@ function MaAvatarPage() {
           </div>
         </section>
 
+        {/* Carousels heading */}
+        <section aria-label="Carousels" className="w-full pt-8 pb-8 md:pt-12 md:pb-12">
+          <img
+            src={carousels.url}
+            alt="Carousels — Wallet-bot is a new age wallet with tech enabled features like anti lost/anti-theft, inbuilt 3000 Mah power charging, separation alarm, selfie button and it is RFID protected."
+            className="block w-full h-auto"
+          />
+        </section>
+
       </div>
     </main>
   );
