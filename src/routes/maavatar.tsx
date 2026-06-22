@@ -144,12 +144,36 @@ function MaAvatarPage() {
             className="relative w-full rounded-[28px] md:rounded-[40px] px-6 py-10 sm:px-10 sm:py-14 md:px-20 md:py-24"
             style={{ backgroundColor: "#1a1a1a" }}
           >
-            {/* Brand Guide card */}
+            {/* Brand Guide carousel slide */}
             <img
-              src={brandGuide.url}
-              alt="MaAvatar Brand Guide 2024 — Redefining Companionship Virtually"
-              className="block w-full h-auto rounded-2xl md:rounded-3xl"
+              key={current.src}
+              src={current.src}
+              alt={current.alt}
+              className="block w-full h-auto rounded-2xl md:rounded-3xl animate-in fade-in duration-300"
             />
+
+            {/* Prev / Next arrows */}
+            <button
+              type="button"
+              onClick={prev}
+              aria-label="Previous brand guide slide"
+              className="absolute left-2 sm:left-4 md:left-6 top-1/2 -translate-y-1/2 flex h-10 w-10 sm:h-12 sm:w-12 md:h-14 md:w-14 items-center justify-center rounded-full bg-white/10 hover:bg-white/25 text-white text-xl sm:text-2xl backdrop-blur transition-colors"
+            >
+              ‹
+            </button>
+            <button
+              type="button"
+              onClick={next}
+              aria-label="Next brand guide slide"
+              className="absolute right-2 sm:right-4 md:right-6 top-1/2 -translate-y-1/2 flex h-10 w-10 sm:h-12 sm:w-12 md:h-14 md:w-14 items-center justify-center rounded-full bg-white/10 hover:bg-white/25 text-white text-xl sm:text-2xl backdrop-blur transition-colors"
+            >
+              ›
+            </button>
+
+            {/* Slide indicator */}
+            <div className="absolute bottom-3 md:bottom-6 left-1/2 -translate-x-1/2 rounded-full bg-black/50 px-3 py-1 text-xs sm:text-sm text-white/80 backdrop-blur">
+              {slide + 1} / {total}
+            </div>
           </div>
         </section>
 
