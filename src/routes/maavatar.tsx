@@ -12,7 +12,7 @@ import brandGuide07 from "@/assets/maavatar-bg-07-montserrat.png.asset.json";
 import brandGuide08 from "@/assets/maavatar-bg-08-typeface-combo.png.asset.json";
 import brandGuide09 from "@/assets/maavatar-bg-09-sizes.png.asset.json";
 import brandGuide10 from "@/assets/maavatar-bg-10-mood.png.asset.json";
-import brandGuide from "@/assets/maavatar-brand-guide.png.asset.json";
+import brandGuide from "@/assets/maavatar-bg-01-cover.png.asset.json";
 import socialMedia from "@/assets/maavatar-social-media.png.asset.json";
 import memeMatch from "@/assets/maavatar-meme-match.png.asset.json";
 import dateNight from "@/assets/maavatar-date-night.png.asset.json";
