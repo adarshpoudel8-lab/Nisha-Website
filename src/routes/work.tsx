@@ -69,16 +69,16 @@ function WorkPage() {
             style={{ color: "#111" }}
           >
             <li>
-              <Link to="/" className="px-1 py-1 hover:opacity-70 sm:px-2">About</Link>
+              <Link to="/" className="px-1 py-1 hover:opacity-70 hover:text-[#1352ec] sm:px-2">About</Link>
             </li>
             <li>
-              <Link to="/work" className="px-1 py-1 hover:opacity-70 sm:px-2">Work</Link>
+              <Link to="/work" className="px-1 py-1 hover:opacity-70 hover:text-[#1352ec] sm:px-2">Work</Link>
             </li>
             <li>
               <Link
                 to="/"
                 hash="contact"
-                className="rounded-full px-3 py-1.5 font-medium text-white transition-opacity hover:opacity-90 sm:px-6 sm:py-2.5"
+                className="rounded-full px-3 py-1.5 font-medium text-white transition-opacity hover:opacity-90 hover:text-black sm:px-6 sm:py-2.5"
                 style={{ backgroundColor: BLUE }}
               >
                 Contact
