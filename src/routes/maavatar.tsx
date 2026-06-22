@@ -272,6 +272,43 @@ function MaAvatarPage() {
           </div>
         </section>
 
+        {/* Credits / Footer */}
+        <section aria-label="Credits" className="w-full mt-6 md:mt-16" style={{ backgroundColor: "#0060CE" }}>
+          <div className="max-w-[1400px] mx-auto px-4 sm:px-8 md:px-16 pt-10 md:pt-20 pb-0">
+            <h2 className="font-bold" style={{ color: "#FFE600", fontSize: "clamp(26px, 7vw, 44px)", lineHeight: 1, fontFamily: "'Manrope', sans-serif" }}>
+              Credits
+            </h2>
+            <p
+              className="mt-6 md:mt-10 max-w-[760px] font-normal"
+              style={{ color: "#ffffff", fontSize: "clamp(14px, 3.7vw, 20px)", lineHeight: 1.55, fontFamily: "'Manrope', sans-serif" }}
+            >
+              For MaAvatar, I led the brand, marketing, and visual design across social media campaigns, character design, carousel content, and merchandise. The work included designing the brand guide, crafting engaging social posts and airdrop campaigns, illustrating the MaAvatar character from sketch to final render, and creating mockups for apparel and product drops. Every piece was built to tell a cohesive story of virtual companionship, authenticity, and playful innovation in the metaverse.
+            </p>
+            <p
+              className="mt-8 md:mt-12 font-bold tracking-wide"
+              style={{ color: "#FFE600", fontSize: "clamp(14px, 2.5vw, 18px)", letterSpacing: "0.05em", fontFamily: "'Manrope', sans-serif" }}
+            >
+              VIEW ANOTHER PROJECT
+            </p>
+          </div>
+
+          <div className="max-w-[1400px] mx-auto px-4 sm:px-8 md:px-16 mt-6 md:mt-10 pb-10 md:pb-20">
+            {[
+              { name: "Oichii-The Ramen Bar", to: "/work" },
+              { name: "Arista Vault", to: "/arista-vault" },
+              { name: "Vanijya", to: "/vanijya" },
+            ].map((p) => (
+              <Link
+                key={p.name}
+                to={p.to}
+                className="block border-t border-white/30 py-5 font-bold transition-opacity hover:opacity-80 md:py-10"
+                style={{ color: "#ffffff", fontSize: "clamp(23px, 6.2vw, 56px)", lineHeight: 1.12, fontFamily: "'Manrope', sans-serif", overflowWrap: "anywhere" }}
+              >
+                {p.name}
+              </Link>
+            ))}
+          </div>
+        </section>
       </div>
     </main>
   );
