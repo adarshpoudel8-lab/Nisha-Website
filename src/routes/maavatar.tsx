@@ -1,6 +1,17 @@
+import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import logo from "@/assets/nisha-logo.png.asset.json";
 import walletBot from "@/assets/maavatar-wallet-bot.png.asset.json";
+import brandGuide02 from "@/assets/maavatar-bg-02-logo.png.asset.json";
+import brandGuide03 from "@/assets/maavatar-bg-03-name.png.asset.json";
+import brandGuide04 from "@/assets/maavatar-bg-04-logo-usage.png.asset.json";
+import brandGuide05 from "@/assets/maavatar-bg-05-color.png.asset.json";
+import brandGuide05b from "@/assets/maavatar-bg-05b-color.png.asset.json";
+import brandGuide06 from "@/assets/maavatar-bg-06-ddt.png.asset.json";
+import brandGuide07 from "@/assets/maavatar-bg-07-montserrat.png.asset.json";
+import brandGuide08 from "@/assets/maavatar-bg-08-typeface-combo.png.asset.json";
+import brandGuide09 from "@/assets/maavatar-bg-09-sizes.png.asset.json";
+import brandGuide10 from "@/assets/maavatar-bg-10-mood.png.asset.json";
 import brandGuide from "@/assets/maavatar-brand-guide.png.asset.json";
 import socialMedia from "@/assets/maavatar-social-media.png.asset.json";
 import memeMatch from "@/assets/maavatar-meme-match.png.asset.json";
@@ -65,6 +76,25 @@ export const Route = createFileRoute("/maavatar")({
 });
 
 function MaAvatarPage() {
+  const brandGuideSlides = [
+    { src: brandGuide.url, alt: "MaAvatar Brand Guide 2024 — Redefining Companionship Virtually" },
+    { src: brandGuide02.url, alt: "MaAvatar Logo — modern stylized MA with purple-blue gradient" },
+    { src: brandGuide03.url, alt: "MaAvatar Name — capitalization guidelines" },
+    { src: brandGuide04.url, alt: "MaAvatar Logo Usage — full logo and icon-only variants" },
+    { src: brandGuide05.url, alt: "MaAvatar Color Palette — neon primary and secondary colors" },
+    { src: brandGuide05b.url, alt: "MaAvatar Color Palette — auxiliary colors detail" },
+    { src: brandGuide06.url, alt: "MaAvatar Typeface — DDT primary typeface" },
+    { src: brandGuide07.url, alt: "MaAvatar Typeface — Montserrat secondary typeface" },
+    { src: brandGuide08.url, alt: "MaAvatar Typeface — DDT + Montserrat usage" },
+    { src: brandGuide09.url, alt: "MaAvatar Sizes — type scale and hierarchy" },
+    { src: brandGuide10.url, alt: "MaAvatar Brand Mood — passion, young, futuristic, love, romance, blockchain" },
+  ];
+  const [slide, setSlide] = useState(0);
+  const total = brandGuideSlides.length;
+  const next = () => setSlide((s) => (s + 1) % total);
+  const prev = () => setSlide((s) => (s - 1 + total) % total);
+  const current = brandGuideSlides[slide];
+
   return (
     <main className="min-h-screen bg-black px-2 py-2 sm:px-4 sm:py-4 md:px-8 md:py-6">
       <div className="mx-auto flex max-w-[1400px] flex-col gap-3 sm:gap-6">
@@ -114,12 +144,36 @@ function MaAvatarPage() {
             className="relative w-full rounded-[28px] md:rounded-[40px] px-6 py-10 sm:px-10 sm:py-14 md:px-20 md:py-24"
             style={{ backgroundColor: "#1a1a1a" }}
           >
-            {/* Brand Guide card */}
+            {/* Brand Guide carousel slide */}
             <img
-              src={brandGuide.url}
-              alt="MaAvatar Brand Guide 2024 — Redefining Companionship Virtually"
-              className="block w-full h-auto rounded-2xl md:rounded-3xl"
+              key={current.src}
+              src={current.src}
+              alt={current.alt}
+              className="block w-full h-auto rounded-2xl md:rounded-3xl animate-in fade-in duration-300"
             />
+
+            {/* Prev / Next arrows */}
+            <button
+              type="button"
+              onClick={prev}
+              aria-label="Previous brand guide slide"
+              className="absolute left-2 sm:left-4 md:left-6 top-1/2 -translate-y-1/2 flex h-10 w-10 sm:h-12 sm:w-12 md:h-14 md:w-14 items-center justify-center rounded-full bg-white/10 hover:bg-white/25 text-white text-xl sm:text-2xl backdrop-blur transition-colors"
+            >
+              ‹
+            </button>
+            <button
+              type="button"
+              onClick={next}
+              aria-label="Next brand guide slide"
+              className="absolute right-2 sm:right-4 md:right-6 top-1/2 -translate-y-1/2 flex h-10 w-10 sm:h-12 sm:w-12 md:h-14 md:w-14 items-center justify-center rounded-full bg-white/10 hover:bg-white/25 text-white text-xl sm:text-2xl backdrop-blur transition-colors"
+            >
+              ›
+            </button>
+
+            {/* Slide indicator */}
+            <div className="absolute bottom-3 md:bottom-6 left-1/2 -translate-x-1/2 rounded-full bg-black/50 px-3 py-1 text-xs sm:text-sm text-white/80 backdrop-blur">
+              {slide + 1} / {total}
+            </div>
           </div>
         </section>
 
