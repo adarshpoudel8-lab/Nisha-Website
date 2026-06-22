@@ -254,6 +254,23 @@ function MaAvatarPage() {
           />
         </section>
 
+        {/* Merchandise mockups */}
+        <section aria-label="MaAvatar merchandise mockups" className="w-full pb-10 md:pb-16">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4 md:gap-6">
+            {[
+              { src: merchHoodieGrid.url, alt: "Black hoodie with MaAvatar travel collage and Redefining Companionship Virtually artwork" },
+              { src: merchPortrait.url, alt: "Black hoodie with MaAvatar portrait illustration and vertical typography" },
+              { src: merchVirtualLove.url, alt: "Black hoodie with Virtual Love grayscale artwork print" },
+            ].map((img) => (
+              <img
+                key={img.src}
+                src={img.src}
+                alt={img.alt}
+                className="block w-full h-full rounded-[18px] md:rounded-[22px] object-cover transition-transform duration-300 ease-out hover:scale-105 hover:-translate-y-1 hover:shadow-2xl hover:shadow-black/50 will-change-transform"
+              />
+            ))}
+          </div>
+        </section>
 
       </div>
     </main>
