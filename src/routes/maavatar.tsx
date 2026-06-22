@@ -35,6 +35,7 @@ import matchesThatDontClick from "@/assets/maavatar-matches-that-dont-click.png.
 import strugglingWithDating from "@/assets/maavatar-struggling-with-dating.png.asset.json";
 import safeSpace from "@/assets/maavatar-safe-space.png.asset.json";
 import howItWorks from "@/assets/maavatar-how-it-works.png.asset.json";
+import characterDesign from "@/assets/maavatar-character-design.png.asset.json";
 
 const BLUE = "#1352ec";
 const YELLOW = "#ffe600";
