@@ -192,7 +192,19 @@ function WorkPage() {
         <MenuFlipbook
           open={menuOpen}
           onClose={() => setMenuOpen(false)}
-          pages={[oichiiMenuPoster.url]}
+          pages={[
+            oichiiMenuPoster.url,
+            oichiiMenuP01.url,
+            oichiiMenuP02.url,
+            oichiiMenuP03.url,
+            oichiiMenuP04.url,
+            oichiiMenuP05.url,
+            oichiiMenuP06.url,
+            oichiiMenuP07.url,
+            oichiiMenuP08.url,
+            oichiiMenuP09.url,
+            oichiiMenuP10.url,
+          ]}
           alt="OICHII menu"
         />
 
