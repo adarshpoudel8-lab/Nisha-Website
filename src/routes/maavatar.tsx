@@ -3,6 +3,9 @@ import logo from "@/assets/nisha-logo.png.asset.json";
 import walletBot from "@/assets/maavatar-wallet-bot.png.asset.json";
 import brandGuide from "@/assets/maavatar-brand-guide.png.asset.json";
 import socialMedia from "@/assets/maavatar-social-media.png.asset.json";
+import memeMatch from "@/assets/maavatar-meme-match.png.asset.json";
+import dateNight from "@/assets/maavatar-date-night.png.asset.json";
+import express from "@/assets/maavatar-express.png.asset.json";
 
 const BLUE = "#1352ec";
 const YELLOW = "#ffe600";
@@ -89,6 +92,15 @@ function MaAvatarPage() {
             alt="Social Media — Wallet-bot is a new age wallet with tech enabled features like anti lost/anti-theft, inbuilt 3000 Mah power charging, separation alarm, selfie button and it is RFID protected."
             className="block w-full h-auto"
           />
+        </section>
+
+        {/* Social Media posts row */}
+        <section aria-label="MaAvatar social posts" className="w-full pb-8 md:pb-12">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4 md:gap-6">
+            <img src={memeMatch.url} alt="Meme. Match. Maavi — The Love-Farming Airdrop, 20,000,000 $MAAVI airdrop pool" className="block w-full h-auto rounded-xl md:rounded-2xl" />
+            <img src={dateNight.url} alt="Date Night Done Right — Ditch the outfit stress and impress in MaAvatar" className="block w-full h-auto rounded-xl md:rounded-2xl" />
+            <img src={express.url} alt="Express yourself like never before — MaAvatar outfit try-on" className="block w-full h-auto rounded-xl md:rounded-2xl" />
+          </div>
         </section>
 
       </div>
