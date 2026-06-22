@@ -18,6 +18,7 @@ import maaviThreadContest from "@/assets/maavatar-maavi-thread-contest.png.asset
 import maavatarHeroBeach from "@/assets/maavatar-maavatar-hero-beach.png.asset.json";
 import amaLive from "@/assets/maavatar-ama-live.png.asset.json";
 import ambassadorProgram from "@/assets/maavatar-ambassador-program.png.asset.json";
+import carousels from "@/assets/maavatar-carousels.png.asset.json";
 
 const BLUE = "#1352ec";
 const YELLOW = "#ffe600";
