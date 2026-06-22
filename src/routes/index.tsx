@@ -622,7 +622,13 @@ function SelectWork() {
               type="button"
               onMouseEnter={() => setActive(i)}
               onFocus={() => setActive(i)}
-              onClick={() => setActive(i)}
+              onClick={() => {
+                if (active === i) {
+                  navigate({ to: item.to });
+                } else {
+                  setActive(i);
+                }
+              }}
               aria-label={`${item.n} ${item.name}`}
               className={[
                 "group relative overflow-hidden border-2 transition-[width,background-color] duration-700 ease-[cubic-bezier(0.65,0,0.35,1)] focus:outline-none md:h-full cursor-pointer hover:shadow-lg",
