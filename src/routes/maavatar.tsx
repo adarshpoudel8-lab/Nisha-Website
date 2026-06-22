@@ -3,6 +3,9 @@ import logo from "@/assets/nisha-logo.png.asset.json";
 import walletBot from "@/assets/maavatar-wallet-bot.png.asset.json";
 import brandGuide from "@/assets/maavatar-brand-guide.png.asset.json";
 import socialMedia from "@/assets/maavatar-social-media.png.asset.json";
+import memeMatch from "@/assets/maavatar-meme-match.png.asset.json";
+import dateNight from "@/assets/maavatar-date-night.png.asset.json";
+import express from "@/assets/maavatar-express.png.asset.json";
 
 const BLUE = "#1352ec";
 const YELLOW = "#ffe600";
