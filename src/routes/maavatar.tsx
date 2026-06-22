@@ -82,6 +82,15 @@ function MaAvatarPage() {
           </div>
         </section>
 
+        {/* Social Media */}
+        <section aria-label="Social Media" className="w-full pb-8 md:pb-12">
+          <img
+            src={socialMedia.url}
+            alt="Social Media — Wallet-bot is a new age wallet with tech enabled features like anti lost/anti-theft, inbuilt 3000 Mah power charging, separation alarm, selfie button and it is RFID protected."
+            className="block w-full h-auto"
+          />
+        </section>
+
       </div>
     </main>
   );
