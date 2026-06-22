@@ -33,6 +33,8 @@ import fakeProfilesCatfishing from "@/assets/maavatar-fake-profiles-catfishing.p
 import firstMessageStruggle from "@/assets/maavatar-first-message-struggle.png.asset.json";
 import matchesThatDontClick from "@/assets/maavatar-matches-that-dont-click.png.asset.json";
 import strugglingWithDating from "@/assets/maavatar-struggling-with-dating.png.asset.json";
+import safeSpace from "@/assets/maavatar-safe-space.png.asset.json";
+import howItWorks from "@/assets/maavatar-how-it-works.png.asset.json";
 
 const BLUE = "#1352ec";
 const YELLOW = "#ffe600";
@@ -194,6 +196,24 @@ function MaAvatarPage() {
             ))}
           </div>
         </section>
+
+        {/* Safe Space + How It Works */}
+        <section aria-label="MaAvatar safe space and how it works" className="w-full pt-8 pb-10 md:pt-12 md:pb-16">
+          <div className="grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-2 md:gap-6">
+            <img
+              src={safeSpace.url}
+              alt="MaAvatar is your safe space — be you, no masks, no judgment. Here you're free to be yourself."
+              className="block w-full h-auto rounded-[18px] md:rounded-[22px] transition-transform duration-300 ease-out hover:scale-105 hover:-translate-y-1 hover:shadow-2xl hover:shadow-black/50 will-change-transform"
+            />
+            <img
+              src={howItWorks.url}
+              alt="How It Works — Anonymous Avatars, Safety Tools, Inclusive Communities."
+              className="block w-full h-auto rounded-[18px] md:rounded-[22px] transition-transform duration-300 ease-out hover:scale-105 hover:-translate-y-1 hover:shadow-2xl hover:shadow-black/50 will-change-transform"
+            />
+          </div>
+        </section>
+
+
 
 
       </div>
