@@ -92,7 +92,6 @@ function MaAvatarPage() {
   const [slide, setSlide] = useState(0);
   const total = brandGuideSlides.length;
   const next = () => setSlide((s) => (s + 1) % total);
-  const prev = () => setSlide((s) => (s - 1 + total) % total);
   const current = brandGuideSlides[slide];
 
   return (
@@ -145,29 +144,24 @@ function MaAvatarPage() {
             style={{ backgroundColor: "#1a1a1a" }}
           >
             {/* Brand Guide carousel slide */}
-            <img
-              key={current.src}
-              src={current.src}
-              alt={current.alt}
-              className="block w-full h-auto rounded-2xl md:rounded-3xl animate-in fade-in duration-300"
-            />
+            <div className="relative w-full overflow-hidden rounded-2xl md:rounded-3xl">
+              <img
+                src={current.src}
+                alt={current.alt}
+                className="block w-full h-auto rounded-2xl md:rounded-3xl transition-opacity duration-300 ease-out"
+              />
+            </div>
 
-            {/* Prev / Next arrows */}
-            <button
-              type="button"
-              onClick={prev}
-              aria-label="Previous brand guide slide"
-              className="absolute left-2 sm:left-4 md:left-6 top-1/2 -translate-y-1/2 flex h-10 w-10 sm:h-12 sm:w-12 md:h-14 md:w-14 items-center justify-center rounded-full bg-white/10 hover:bg-white/25 text-white text-xl sm:text-2xl backdrop-blur transition-colors"
-            >
-              ‹
-            </button>
+            {/* Next arrow */}
             <button
               type="button"
               onClick={next}
               aria-label="Next brand guide slide"
-              className="absolute right-2 sm:right-4 md:right-6 top-1/2 -translate-y-1/2 flex h-10 w-10 sm:h-12 sm:w-12 md:h-14 md:w-14 items-center justify-center rounded-full bg-white/10 hover:bg-white/25 text-white text-xl sm:text-2xl backdrop-blur transition-colors"
+              className="absolute right-3 sm:right-5 md:right-8 top-1/2 -translate-y-1/2 flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full bg-white/20 hover:bg-white/35 text-white text-base backdrop-blur transition-colors"
             >
-              ›
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
             </button>
 
             {/* Slide indicator */}
