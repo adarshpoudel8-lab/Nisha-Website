@@ -186,6 +186,8 @@ function MaAvatarPage() {
               { src: fakeProfilesCatfishing.url, alt: "Fake Profiles and Catfishing — AI-powered verification to keep dating real" },
               { src: tiredOfHiding.url, alt: "Tired of Hiding who you really are? In this metaverse you're safe to be yourself" },
               { src: lgbtqFace.url, alt: "LGBTQ+ face — authenticity shouldn't feel dangerous" },
+              { src: safeSpace.url, alt: "MaAvatar is your safe space — be you, no masks, no judgment. Here you're free to be yourself." },
+              { src: howItWorks.url, alt: "How It Works — Anonymous Avatars, Safety Tools, Inclusive Communities." },
             ].map((img) => (
               <img
                 key={img.src}
@@ -194,22 +196,6 @@ function MaAvatarPage() {
                 className="block w-full h-full aspect-[4/5] object-cover rounded-[18px] md:rounded-[22px] transition-transform duration-300 ease-out hover:scale-105 hover:-translate-y-1 hover:shadow-2xl hover:shadow-black/50 will-change-transform"
               />
             ))}
-          </div>
-        </section>
-
-        {/* Safe Space + How It Works */}
-        <section aria-label="MaAvatar safe space and how it works" className="w-full pt-8 pb-10 md:pt-12 md:pb-16">
-          <div className="grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-2 md:gap-6">
-            <img
-              src={safeSpace.url}
-              alt="MaAvatar is your safe space — be you, no masks, no judgment. Here you're free to be yourself."
-              className="block w-full h-auto rounded-[18px] md:rounded-[22px] transition-transform duration-300 ease-out hover:scale-105 hover:-translate-y-1 hover:shadow-2xl hover:shadow-black/50 will-change-transform"
-            />
-            <img
-              src={howItWorks.url}
-              alt="How It Works — Anonymous Avatars, Safety Tools, Inclusive Communities."
-              className="block w-full h-auto rounded-[18px] md:rounded-[22px] transition-transform duration-300 ease-out hover:scale-105 hover:-translate-y-1 hover:shadow-2xl hover:shadow-black/50 will-change-transform"
-            />
           </div>
         </section>
 
