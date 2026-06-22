@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import logo from "@/assets/nisha-logo.png.asset.json";
 import walletBot from "@/assets/maavatar-wallet-bot.png.asset.json";
 import brandGuide from "@/assets/maavatar-brand-guide.png.asset.json";
+import socialMedia from "@/assets/maavatar-social-media.png.asset.json";
 
 const BLUE = "#1352ec";
 const YELLOW = "#ffe600";
@@ -79,6 +80,15 @@ function MaAvatarPage() {
               className="block w-full h-auto rounded-2xl md:rounded-3xl"
             />
           </div>
+        </section>
+
+        {/* Social Media */}
+        <section aria-label="Social Media" className="w-full pb-8 md:pb-12">
+          <img
+            src={socialMedia.url}
+            alt="Social Media — Wallet-bot is a new age wallet with tech enabled features like anti lost/anti-theft, inbuilt 3000 Mah power charging, separation alarm, selfie button and it is RFID protected."
+            className="block w-full h-auto"
+          />
         </section>
 
       </div>
