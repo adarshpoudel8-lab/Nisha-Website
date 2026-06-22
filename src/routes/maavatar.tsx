@@ -97,9 +97,9 @@ function MaAvatarPage() {
         {/* Social Media posts row */}
         <section aria-label="MaAvatar social posts" className="w-full pb-8 md:pb-12">
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4 md:gap-6">
-            <img src={memeMatch.url} alt="Meme. Match. Maavi — The Love-Farming Airdrop, 20,000,000 $MAAVI airdrop pool" className="block w-full h-auto rounded-xl md:rounded-2xl" />
-            <img src={dateNight.url} alt="Date Night Done Right — Ditch the outfit stress and impress in MaAvatar" className="block w-full h-auto rounded-xl md:rounded-2xl" />
-            <img src={express.url} alt="Express yourself like never before — MaAvatar outfit try-on" className="block w-full h-auto rounded-xl md:rounded-2xl" />
+            <img src={memeMatch.url} alt="Meme. Match. Maavi — The Love-Farming Airdrop, 20,000,000 $MAAVI airdrop pool" className="block w-full h-full aspect-square object-cover rounded-xl md:rounded-2xl" />
+            <img src={dateNight.url} alt="Date Night Done Right — Ditch the outfit stress and impress in MaAvatar" className="block w-full h-full aspect-square object-cover rounded-xl md:rounded-2xl" />
+            <img src={express.url} alt="Express yourself like never before — MaAvatar outfit try-on" className="block w-full h-full aspect-square object-cover rounded-xl md:rounded-2xl" />
           </div>
         </section>
 
