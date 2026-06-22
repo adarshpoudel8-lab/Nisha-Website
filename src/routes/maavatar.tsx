@@ -72,30 +72,12 @@ function MaAvatarPage() {
             className="relative w-full rounded-[28px] md:rounded-[40px] px-6 py-10 sm:px-10 sm:py-14 md:px-20 md:py-24"
             style={{ backgroundColor: "#1a1a1a" }}
           >
-            {/* Left arrow */}
-            <button
-              type="button"
-              aria-label="Previous"
-              className="absolute left-2 sm:left-4 md:left-6 top-1/2 -translate-y-1/2 z-10"
-            >
-              <img src={arrowLeft.url} alt="" className="block h-8 w-8 sm:h-10 sm:w-10 md:h-12 md:w-12" />
-            </button>
-
             {/* Brand Guide card */}
             <img
               src={brandGuide.url}
               alt="MaAvatar Brand Guide 2024 — Redefining Companionship Virtually"
               className="block w-full h-auto rounded-2xl md:rounded-3xl"
             />
-
-            {/* Right arrow */}
-            <button
-              type="button"
-              aria-label="Next"
-              className="absolute right-2 sm:right-4 md:right-6 top-1/2 -translate-y-1/2 z-10"
-            >
-              <img src={arrowRight.url} alt="" className="block h-8 w-8 sm:h-10 sm:w-10 md:h-12 md:w-12" />
-            </button>
           </div>
         </section>
 
