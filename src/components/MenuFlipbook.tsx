@@ -94,8 +94,8 @@ export function MenuFlipbook({ pages, open, onClose, alt = "Menu page" }: Props)
         className="relative"
         style={{
           perspective: "2200px",
-          width: "min(90vw, 720px)",
-          aspectRatio: "3 / 4",
+          width: "min(94vw, 1100px)",
+          aspectRatio: "3 / 2",
         }}
         onClick={(e) => e.stopPropagation()}
       >
