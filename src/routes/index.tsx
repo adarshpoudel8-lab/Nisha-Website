@@ -457,11 +457,18 @@ function HeroMorph() {
             {/* Four category buttons — staggered reveal */}
             {buttons.map((item, i) => {
               const bp = btnProgress(i);
+              const isMenu = item.label === "Menu";
               return (
                 <a
                   key={item.label}
                   href="#"
                   aria-label={item.label}
+                  onClick={(e) => {
+                    if (isMenu) {
+                      e.preventDefault();
+                      setMenuOpen(true);
+                    }
+                  }}
                   className="absolute z-30 block transition-all duration-200 hover:-translate-y-1 hover:drop-shadow-xl cursor-pointer"
                   style={{
                     left: item.left,
@@ -479,9 +486,17 @@ function HeroMorph() {
           </div>
         </div>
       </div>
+
+      <MenuFlipbook
+        open={menuOpen}
+        onClose={() => setMenuOpen(false)}
+        pages={[oichiiMenuPoster.url]}
+        alt="OICHII menu"
+      />
     </section>
   );
 }
+
 
 
 const PROCESS_STEPS = [
