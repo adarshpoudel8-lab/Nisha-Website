@@ -91,19 +91,23 @@ export function MenuFlipbook({ pages, open, onClose, alt = "Menu page" }: Props)
       )}
 
       <div
-        className="relative"
+        className="relative cursor-pointer select-none"
         style={{
           perspective: "2200px",
           width: "min(94vw, 1100px)",
           aspectRatio: "3 / 2",
         }}
-        onClick={(e) => e.stopPropagation()}
+        onClick={(e) => {
+          e.stopPropagation();
+          next();
+        }}
+        title="Click to turn page"
       >
         {/* Base (current) page */}
         <img
           src={current}
           alt={`${alt} ${index + 1}`}
-          className="absolute inset-0 h-full w-full rounded-md object-contain shadow-2xl"
+          className="absolute inset-0 h-full w-full rounded-md object-contain shadow-2xl pointer-events-none"
           draggable={false}
         />
 
