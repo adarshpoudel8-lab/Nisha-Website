@@ -162,14 +162,30 @@ function WorkPage() {
           />
         </section>
 
-        {/* OICHII menu poster */}
+        {/* OICHII menu poster — click to open flipbook */}
         <section aria-label="Oichii menu poster" className="w-full">
-          <img
-            src={oichiiMenuPoster.url}
-            alt="OICHII menu poster with illustrated ramen bowl"
-            className="block w-full h-auto"
-          />
+          <button
+            type="button"
+            onClick={() => setMenuOpen(true)}
+            className="block w-full cursor-zoom-in transition-opacity hover:opacity-95"
+            aria-label="Open menu"
+          >
+            <img
+              src={oichiiMenuPoster.url}
+              alt="OICHII menu poster with illustrated ramen bowl — click to open"
+              className="block w-full h-auto"
+            />
+          </button>
         </section>
+
+        <MenuFlipbook
+          open={menuOpen}
+          onClose={() => setMenuOpen(false)}
+          pages={[oichiiMenuPoster.url]}
+          alt="OICHII menu"
+        />
+
+
 
         {/* OICHII menu mockup — open booklet on table */}
         <section aria-label="Oichii menu mockup" className="w-full">
