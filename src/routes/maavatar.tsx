@@ -19,6 +19,10 @@ import maavatarHeroBeach from "@/assets/maavatar-maavatar-hero-beach.png.asset.j
 import amaLive from "@/assets/maavatar-ama-live.png.asset.json";
 import ambassadorProgram from "@/assets/maavatar-ambassador-program.png.asset.json";
 import carousels from "@/assets/maavatar-carousels.png.asset.json";
+import datingPods from "@/assets/maavatar-dating-pods.png.asset.json";
+import top5 from "@/assets/maavatar-top-5.png.asset.json";
+import floatingRocks from "@/assets/maavatar-floating-rocks.png.asset.json";
+import parachuteRides from "@/assets/maavatar-parachute-rides.png.asset.json";
 
 const BLUE = "#1352ec";
 const YELLOW = "#ffe600";
