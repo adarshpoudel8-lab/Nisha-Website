@@ -40,6 +40,7 @@ import sketch1 from "@/assets/maavatar-sketch-1.png.asset.json";
 import sketch1b from "@/assets/maavatar-sketch-1-1.png.asset.json";
 import sketch2 from "@/assets/maavatar-sketch-2.png.asset.json";
 import sketch3 from "@/assets/maavatar-sketch-3.png.asset.json";
+import merchandiseDesign from "@/assets/maavatar-merchandise-design.png.asset.json";
 
 const BLUE = "#1352ec";
 const YELLOW = "#ffe600";
@@ -241,6 +242,14 @@ function MaAvatarPage() {
           </div>
         </section>
 
+        {/* Merchandise Design heading */}
+        <section aria-label="Merchandise Design" className="w-full pt-8 pb-8 md:pt-12 md:pb-12">
+          <img
+            src={merchandiseDesign.url}
+            alt="Merchandise Design — Wallet-bot is a new age wallet with tech enabled features like anti lost/anti-theft, inbuilt 3000 Mah power charging, separation alarm, selfie button and it is RFID protected."
+            className="block w-full h-auto"
+          />
+        </section>
 
 
       </div>
