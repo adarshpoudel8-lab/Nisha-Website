@@ -1,4 +1,6 @@
+import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { MenuFlipbook } from "@/components/MenuFlipbook";
 import oichiiLightbox from "@/assets/oichii-lightbox.png.asset.json";
 import oichiiIntro from "@/assets/oichii-intro.png.asset.json";
 import oichiiDetails from "@/assets/oichii-details.png.asset.json";
@@ -53,6 +55,7 @@ export const Route = createFileRoute("/work")({
 });
 
 function WorkPage() {
+  const [menuOpen, setMenuOpen] = useState(false);
   return (
     <main className="min-h-screen bg-white px-2 py-2 sm:px-4 sm:py-4 md:px-8 md:py-6">
       <div className="mx-auto flex max-w-[1400px] flex-col gap-3 sm:gap-6">
@@ -160,14 +163,30 @@ function WorkPage() {
           />
         </section>
 
-        {/* OICHII menu poster */}
+        {/* OICHII menu poster — click to open flipbook */}
         <section aria-label="Oichii menu poster" className="w-full">
-          <img
-            src={oichiiMenuPoster.url}
-            alt="OICHII menu poster with illustrated ramen bowl"
-            className="block w-full h-auto"
-          />
+          <button
+            type="button"
+            onClick={() => setMenuOpen(true)}
+            className="block w-full cursor-zoom-in transition-opacity hover:opacity-95"
+            aria-label="Open menu"
+          >
+            <img
+              src={oichiiMenuPoster.url}
+              alt="OICHII menu poster with illustrated ramen bowl — click to open"
+              className="block w-full h-auto"
+            />
+          </button>
         </section>
+
+        <MenuFlipbook
+          open={menuOpen}
+          onClose={() => setMenuOpen(false)}
+          pages={[oichiiMenuPoster.url]}
+          alt="OICHII menu"
+        />
+
+
 
         {/* OICHII menu mockup — open booklet on table */}
         <section aria-label="Oichii menu mockup" className="w-full">
