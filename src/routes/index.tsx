@@ -457,7 +457,7 @@ function HeroMorph() {
                   key={item.label}
                   href="#"
                   aria-label={item.label}
-                  className="absolute z-30 block transition-all duration-200 hover:-translate-y-1 hover:drop-shadow-xl cursor-pointer"
+                  className="absolute z-30 block overflow-hidden rounded-lg transition-all duration-200 hover:-translate-y-1 hover:drop-shadow-xl cursor-pointer group"
                   style={{
                     left: item.left,
                     top: "59.5%",
@@ -467,7 +467,8 @@ function HeroMorph() {
                     pointerEvents: bp > 0.9 ? "auto" : "none",
                   }}
                 >
-                  <img src={item.src} alt="" aria-hidden className="w-full select-none" draggable={false} />
+                  <img src={item.src} alt="" aria-hidden className="relative z-10 w-full select-none" draggable={false} />
+                  <div className="absolute inset-0 z-20 bg-white opacity-0 transition-opacity duration-200 group-hover:opacity-100 pointer-events-none" />
                 </a>
               );
             })}
