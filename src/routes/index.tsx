@@ -499,6 +499,13 @@ function HeroMorph() {
         pages={oichiiMenuPages}
         alt="OICHII menu"
       />
+
+      <MenuFlipbook
+        open={brandBookOpen}
+        onClose={() => setBrandBookOpen(false)}
+        pages={maavatarBrandGuidePages}
+        alt="MaAvatar brand guide"
+      />
     </section>
   );
 }
