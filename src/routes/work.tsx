@@ -6,7 +6,7 @@ import oichiiDetails from "@/assets/oichii-details.png.asset.json";
 import oichiiSketches from "@/assets/oichii-sketches.png.asset.json";
 import oichiiLogoBanner from "@/assets/oichii-logo-banner.png.asset.json";
 import oichiiMenuHeading from "@/assets/oichii-menu-heading.png.asset.json";
-import { oichiiMenuPages, oichiiMenuPosterUrl } from "@/lib/oichiiMenuPages";
+import { oichiiMenuPages } from "@/lib/oichiiMenuPages";
 import oichiiMenuMockup from "@/assets/oichii-menu-mockup.png.asset.json";
 import oichiiPamphletHeading from "@/assets/oichii-pamphlet-heading.png.asset.json";
 import oichiiPamphlet01 from "@/assets/oichii-pamphlet-01.png.asset.json";
