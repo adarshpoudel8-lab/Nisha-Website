@@ -67,26 +67,35 @@ export function BrandGuidePopup({
         onClick={(e) => e.stopPropagation()}
       >
         <div
-          className={hasStaticPanel ? "grid gap-4 md:grid-cols-[0.9fr_0.68fr]" : "block"}
+          className={hasStaticPanel ? "grid gap-4 md:grid-cols-2 md:items-stretch" : "block"}
         >
           {hasStaticPanel ? (
-            <div className="relative overflow-hidden rounded-2xl md:rounded-3xl">
+            <div className="relative overflow-hidden rounded-2xl md:rounded-3xl aspect-square md:aspect-auto">
               <img
-                src={staticPage}
-                alt={staticAlt}
-                className="block h-full w-full rounded-2xl object-cover md:rounded-3xl"
+                src={current}
+                alt={`${alt} ${slide + 1}`}
+                className="absolute inset-0 block h-full w-full rounded-2xl object-cover md:rounded-3xl transition-opacity duration-300 ease-out"
                 draggable={false}
               />
             </div>
           ) : null}
 
-          <div className="relative overflow-hidden rounded-2xl md:rounded-3xl">
-            <img
-              src={current}
-              alt={`${alt} ${slide + 1}`}
-              className="block w-full h-auto rounded-2xl md:rounded-3xl transition-opacity duration-300 ease-out"
-              draggable={false}
-            />
+          <div className="relative overflow-hidden rounded-2xl md:rounded-3xl aspect-square md:aspect-auto">
+            {hasStaticPanel ? (
+              <img
+                src={staticPage}
+                alt={staticAlt}
+                className="absolute inset-0 block h-full w-full rounded-2xl object-cover md:rounded-3xl"
+                draggable={false}
+              />
+            ) : (
+              <img
+                src={current}
+                alt={`${alt} ${slide + 1}`}
+                className="block w-full h-auto rounded-2xl md:rounded-3xl transition-opacity duration-300 ease-out"
+                draggable={false}
+              />
+            )}
           </div>
         </div>
 
