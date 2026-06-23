@@ -23,6 +23,8 @@ import { BrandGuidePopup } from "@/components/BrandGuidePopup";
 import { oichiiMenuPages } from "@/lib/oichiiMenuPages";
 import { maavatarBrandGuidePages } from "@/lib/maavatarBrandGuidePages";
 import { oichiiSocialMediaPages, oichiiSocialMediaStaticPage } from "@/lib/oichiiSocialMediaPages";
+import { aristaPhotographyPages } from "@/lib/aristaPhotographyPages";
+
 
 
 export const Route = createFileRoute("/")({
@@ -231,6 +233,8 @@ function HeroMorph() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [brandBookOpen, setBrandBookOpen] = useState(false);
   const [socialMediaOpen, setSocialMediaOpen] = useState(false);
+  const [photographyOpen, setPhotographyOpen] = useState(false);
+
 
 
 
@@ -465,6 +469,7 @@ function HeroMorph() {
               const isMenu = item.label === "Menu";
               const isBrandBook = item.label === "Brand Book";
               const isSocialMedia = item.label === "Social Media";
+              const isPhotography = item.label === "Photography";
               return (
                 <a
                   key={item.label}
@@ -480,6 +485,9 @@ function HeroMorph() {
                     } else if (isSocialMedia) {
                       e.preventDefault();
                       setSocialMediaOpen(true);
+                    } else if (isPhotography) {
+                      e.preventDefault();
+                      setPhotographyOpen(true);
                     }
                   }}
                   className="absolute z-30 block transition-all duration-200 hover:-translate-y-1 hover:drop-shadow-xl cursor-pointer"
@@ -496,6 +504,7 @@ function HeroMorph() {
                 </a>
               );
             })}
+
           </div>
         </div>
       </div>
@@ -522,6 +531,14 @@ function HeroMorph() {
         staticAlt="Oichii Instagram caption"
         alt="Oichii social media"
       />
+
+      <BrandGuidePopup
+        open={photographyOpen}
+        onClose={() => setPhotographyOpen(false)}
+        pages={aristaPhotographyPages}
+        alt="Arista photography"
+      />
+
     </section>
   );
 }
