@@ -513,6 +513,13 @@ function HeroMorph() {
         pages={maavatarBrandGuidePages}
         alt="MaAvatar brand guide"
       />
+
+      <BrandGuidePopup
+        open={socialMediaOpen}
+        onClose={() => setSocialMediaOpen(false)}
+        pages={oichiiSocialMediaPages}
+        alt="Oichii social media"
+      />
     </section>
   );
 }
