@@ -7,7 +7,7 @@ import oichiiSketches from "@/assets/oichii-sketches.png.asset.json";
 import oichiiLogoBanner from "@/assets/oichii-logo-banner.png.asset.json";
 import oichiiMenuHeading from "@/assets/oichii-menu-heading.png.asset.json";
 import { oichiiMenuPages } from "@/lib/oichiiMenuPages";
-import oichiiMenuMockup from "@/assets/oichii-menu-mockup.png.asset.json";
+
 import oichiiPamphletHeading from "@/assets/oichii-pamphlet-heading.png.asset.json";
 import oichiiPamphlet01 from "@/assets/oichii-pamphlet-01.png.asset.json";
 import oichiiPamphlet02 from "@/assets/oichii-pamphlet-02.png.asset.json";
@@ -168,14 +168,7 @@ function WorkPage() {
 
 
 
-        {/* OICHII menu mockup — open booklet on table */}
-        <section aria-label="Oichii menu mockup" className="w-full">
-          <img
-            src={oichiiMenuMockup.url}
-            alt="OICHII menu booklet open on a wooden table showing Shirunashi Tantanmen and Oichii Special Ramen pages"
-            className="block w-full h-auto"
-          />
-        </section>
+
 
         {/* OICHII pamphlet heading + description */}
         <section aria-label="Oichii pamphlet intro" className="w-full py-8 md:py-12">
