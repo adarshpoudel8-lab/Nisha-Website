@@ -501,7 +501,7 @@ function HeroMorph() {
         alt="OICHII menu"
       />
 
-      <MenuFlipbook
+      <BrandGuidePopup
         open={brandBookOpen}
         onClose={() => setBrandBookOpen(false)}
         pages={maavatarBrandGuidePages}
