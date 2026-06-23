@@ -518,6 +518,8 @@ function HeroMorph() {
         open={socialMediaOpen}
         onClose={() => setSocialMediaOpen(false)}
         pages={oichiiSocialMediaPages}
+        staticPage={oichiiSocialMediaStaticPage}
+        staticAlt="Oichii Instagram caption"
         alt="Oichii social media"
       />
     </section>
