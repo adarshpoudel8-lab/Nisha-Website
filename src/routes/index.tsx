@@ -22,7 +22,7 @@ import { MenuFlipbook } from "@/components/MenuFlipbook";
 import { BrandGuidePopup } from "@/components/BrandGuidePopup";
 import { oichiiMenuPages } from "@/lib/oichiiMenuPages";
 import { maavatarBrandGuidePages } from "@/lib/maavatarBrandGuidePages";
-import { oichiiSocialMediaPages } from "@/lib/oichiiSocialMediaPages";
+import { oichiiSocialMediaPages, oichiiSocialMediaStaticPage } from "@/lib/oichiiSocialMediaPages";
 
 
 export const Route = createFileRoute("/")({
