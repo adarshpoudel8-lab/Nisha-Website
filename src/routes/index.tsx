@@ -20,6 +20,7 @@ import workMaavatar from "@/assets/work-maavatar-clean.svg.asset.json";
 import servicesFrame from "@/assets/services-frame.svg";
 import { MenuFlipbook } from "@/components/MenuFlipbook";
 import { oichiiMenuPages } from "@/lib/oichiiMenuPages";
+import { maavatarBrandGuidePages } from "@/lib/maavatarBrandGuidePages";
 
 
 export const Route = createFileRoute("/")({
