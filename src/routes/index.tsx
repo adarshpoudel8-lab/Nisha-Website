@@ -20,6 +20,7 @@ import workMaavatar from "@/assets/work-maavatar-clean.svg.asset.json";
 import servicesFrame from "@/assets/services-frame.svg";
 import { MenuFlipbook } from "@/components/MenuFlipbook";
 import { oichiiMenuPages } from "@/lib/oichiiMenuPages";
+import { maavatarBrandGuidePages } from "@/lib/maavatarBrandGuidePages";
 
 
 export const Route = createFileRoute("/")({
@@ -226,6 +227,7 @@ function RotatingWord({ words, intervalMs }: { words: string[]; intervalMs: numb
 function HeroMorph() {
   const [p, setP] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [brandBookOpen, setBrandBookOpen] = useState(false);
 
 
 
@@ -458,6 +460,7 @@ function HeroMorph() {
             {buttons.map((item, i) => {
               const bp = btnProgress(i);
               const isMenu = item.label === "Menu";
+              const isBrandBook = item.label === "Brand Book";
               return (
                 <a
                   key={item.label}
@@ -467,6 +470,9 @@ function HeroMorph() {
                     if (isMenu) {
                       e.preventDefault();
                       setMenuOpen(true);
+                    } else if (isBrandBook) {
+                      e.preventDefault();
+                      setBrandBookOpen(true);
                     }
                   }}
                   className="absolute z-30 block transition-all duration-200 hover:-translate-y-1 hover:drop-shadow-xl cursor-pointer"
@@ -492,6 +498,13 @@ function HeroMorph() {
         onClose={() => setMenuOpen(false)}
         pages={oichiiMenuPages}
         alt="OICHII menu"
+      />
+
+      <MenuFlipbook
+        open={brandBookOpen}
+        onClose={() => setBrandBookOpen(false)}
+        pages={maavatarBrandGuidePages}
+        alt="MaAvatar brand guide"
       />
     </section>
   );
