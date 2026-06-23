@@ -6,9 +6,18 @@ type Props = {
   open: boolean;
   onClose: () => void;
   alt?: string;
+  staticPage?: string;
+  staticAlt?: string;
 };
 
-export function BrandGuidePopup({ pages, open, onClose, alt = "Brand guide" }: Props) {
+export function BrandGuidePopup({
+  pages,
+  open,
+  onClose,
+  alt = "Brand guide",
+  staticPage,
+  staticAlt = "Static panel",
+}: Props) {
   const [slide, setSlide] = useState(0);
   const total = pages.length;
 
@@ -30,6 +39,7 @@ export function BrandGuidePopup({ pages, open, onClose, alt = "Brand guide" }: P
   if (!open) return null;
 
   const current = pages[slide];
+  const hasStaticPanel = Boolean(staticPage);
 
   return (
     <div
@@ -41,32 +51,51 @@ export function BrandGuidePopup({ pages, open, onClose, alt = "Brand guide" }: P
     >
       <button
         type="button"
-        onClick={(e) => { e.stopPropagation(); onClose(); }}
+        onClick={(e) => {
+          e.stopPropagation();
+          onClose();
+        }}
         aria-label="Close brand guide"
-        className="absolute top-4 right-4 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white text-black shadow-lg transition-transform hover:scale-105"
+        className="absolute top-4 right-4 z-20 flex h-11 w-11 items-center justify-center rounded-full bg-white text-black shadow-lg transition-transform hover:scale-105"
       >
         <X className="h-5 w-5" />
       </button>
 
       <div
-        className="relative w-full max-w-[1100px] rounded-[28px] md:rounded-[40px] px-6 py-10 sm:px-10 sm:py-14 md:px-20 md:py-24"
+        className="relative w-full max-w-[1280px] rounded-[28px] md:rounded-[40px] px-4 py-4 sm:px-6 sm:py-6 md:px-8 md:py-8"
         style={{ backgroundColor: "#1a1a1a" }}
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Slide image */}
-        <div className="relative w-full overflow-hidden rounded-2xl md:rounded-3xl">
-          <img
-            src={current}
-            alt={`${alt} ${slide + 1}`}
-            className="block w-full h-auto rounded-2xl md:rounded-3xl transition-opacity duration-300 ease-out"
-            draggable={false}
-          />
+        <div
+          className={hasStaticPanel ? "grid gap-4 md:grid-cols-[0.9fr_0.68fr]" : "block"}
+        >
+          {hasStaticPanel ? (
+            <div className="relative overflow-hidden rounded-2xl md:rounded-3xl">
+              <img
+                src={staticPage}
+                alt={staticAlt}
+                className="block h-full w-full rounded-2xl object-cover md:rounded-3xl"
+                draggable={false}
+              />
+            </div>
+          ) : null}
+
+          <div className="relative overflow-hidden rounded-2xl md:rounded-3xl">
+            <img
+              src={current}
+              alt={`${alt} ${slide + 1}`}
+              className="block w-full h-auto rounded-2xl md:rounded-3xl transition-opacity duration-300 ease-out"
+              draggable={false}
+            />
+          </div>
         </div>
 
-        {/* Prev arrow */}
         <button
           type="button"
-          onClick={(e) => { e.stopPropagation(); setSlide((s) => (s - 1 + total) % total); }}
+          onClick={(e) => {
+            e.stopPropagation();
+            setSlide((s) => (s - 1 + total) % total);
+          }}
           aria-label="Previous brand guide slide"
           className="absolute left-3 sm:left-5 md:left-8 top-1/2 -translate-y-1/2 flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full bg-white/20 hover:bg-white/35 text-white text-base backdrop-blur transition-colors"
         >
@@ -75,10 +104,12 @@ export function BrandGuidePopup({ pages, open, onClose, alt = "Brand guide" }: P
           </svg>
         </button>
 
-        {/* Next arrow */}
         <button
           type="button"
-          onClick={(e) => { e.stopPropagation(); setSlide((s) => (s + 1) % total); }}
+          onClick={(e) => {
+            e.stopPropagation();
+            setSlide((s) => (s + 1) % total);
+          }}
           aria-label="Next brand guide slide"
           className="absolute right-3 sm:right-5 md:right-8 top-1/2 -translate-y-1/2 flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full bg-white/20 hover:bg-white/35 text-white text-base backdrop-blur transition-colors"
         >
@@ -87,7 +118,6 @@ export function BrandGuidePopup({ pages, open, onClose, alt = "Brand guide" }: P
           </svg>
         </button>
 
-        {/* Slide indicator */}
         <div className="absolute bottom-3 md:bottom-6 left-1/2 -translate-x-1/2 rounded-full bg-black/50 px-3 py-1 text-xs sm:text-sm text-white/80 backdrop-blur">
           {slide + 1} / {total}
         </div>
