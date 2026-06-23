@@ -1,0 +1,98 @@
+import { useEffect, useState } from "react";
+import { X } from "lucide-react";
+
+type Props = {
+  pages: string[];
+  open: boolean;
+  onClose: () => void;
+  alt?: string;
+};
+
+export function BrandGuidePopup({ pages, open, onClose, alt = "Brand guide" }: Props) {
+  const [slide, setSlide] = useState(0);
+  const total = pages.length;
+
+  useEffect(() => {
+    if (open) setSlide(0);
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+      if (e.key === "ArrowRight") setSlide((s) => (s + 1) % total);
+      if (e.key === "ArrowLeft") setSlide((s) => (s - 1 + total) % total);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open, total, onClose]);
+
+  if (!open) return null;
+
+  const current = pages[slide];
+
+  return (
+    <div
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-label="Brand guide viewer"
+    >
+      <button
+        type="button"
+        onClick={(e) => { e.stopPropagation(); onClose(); }}
+        aria-label="Close brand guide"
+        className="absolute top-4 right-4 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white text-black shadow-lg transition-transform hover:scale-105"
+      >
+        <X className="h-5 w-5" />
+      </button>
+
+      <div
+        className="relative w-full max-w-[1100px] rounded-[28px] md:rounded-[40px] px-6 py-10 sm:px-10 sm:py-14 md:px-20 md:py-24"
+        style={{ backgroundColor: "#1a1a1a" }}
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Slide image */}
+        <div className="relative w-full overflow-hidden rounded-2xl md:rounded-3xl">
+          <img
+            src={current}
+            alt={`${alt} ${slide + 1}`}
+            className="block w-full h-auto rounded-2xl md:rounded-3xl transition-opacity duration-300 ease-out"
+            draggable={false}
+          />
+        </div>
+
+        {/* Prev arrow */}
+        <button
+          type="button"
+          onClick={(e) => { e.stopPropagation(); setSlide((s) => (s - 1 + total) % total); }}
+          aria-label="Previous brand guide slide"
+          className="absolute left-3 sm:left-5 md:left-8 top-1/2 -translate-y-1/2 flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full bg-white/20 hover:bg-white/35 text-white text-base backdrop-blur transition-colors"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+        </button>
+
+        {/* Next arrow */}
+        <button
+          type="button"
+          onClick={(e) => { e.stopPropagation(); setSlide((s) => (s + 1) % total); }}
+          aria-label="Next brand guide slide"
+          className="absolute right-3 sm:right-5 md:right-8 top-1/2 -translate-y-1/2 flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full bg-white/20 hover:bg-white/35 text-white text-base backdrop-blur transition-colors"
+        fund- Next arrow */}
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4">
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
+        </button>
+
+        {/* Slide indicator */}
+        <div className="absolute bottom-3 md:bottom-6 left-1/2 -translate-x-1/2 rounded-full bg-black/50 px-3 py-1 text-xs sm:text-sm text-white/80 backdrop-blur">
+          {slide + 1} / {total}
+        </div>
+      </div>
+    </div>
+  );
+}
