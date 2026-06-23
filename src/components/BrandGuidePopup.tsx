@@ -81,7 +81,6 @@ export function BrandGuidePopup({ pages, open, onClose, alt = "Brand guide" }: P
           onClick={(e) => { e.stopPropagation(); setSlide((s) => (s + 1) % total); }}
           aria-label="Next brand guide slide"
           className="absolute right-3 sm:right-5 md:right-8 top-1/2 -translate-y-1/2 flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full bg-white/20 hover:bg-white/35 text-white text-base backdrop-blur transition-colors"
-        fund- Next arrow */}
         >
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4">
             <polyline points="9 18 15 12 9 6" />
