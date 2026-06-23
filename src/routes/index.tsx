@@ -22,6 +22,7 @@ import { MenuFlipbook } from "@/components/MenuFlipbook";
 import { BrandGuidePopup } from "@/components/BrandGuidePopup";
 import { oichiiMenuPages } from "@/lib/oichiiMenuPages";
 import { maavatarBrandGuidePages } from "@/lib/maavatarBrandGuidePages";
+import { oichiiSocialMediaPages } from "@/lib/oichiiSocialMediaPages";
 
 
 export const Route = createFileRoute("/")({
@@ -229,6 +230,7 @@ function HeroMorph() {
   const [p, setP] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
   const [brandBookOpen, setBrandBookOpen] = useState(false);
+  const [socialMediaOpen, setSocialMediaOpen] = useState(false);
 
 
 
@@ -462,6 +464,7 @@ function HeroMorph() {
               const bp = btnProgress(i);
               const isMenu = item.label === "Menu";
               const isBrandBook = item.label === "Brand Book";
+              const isSocialMedia = item.label === "Social Media";
               return (
                 <a
                   key={item.label}
@@ -474,6 +477,9 @@ function HeroMorph() {
                     } else if (isBrandBook) {
                       e.preventDefault();
                       setBrandBookOpen(true);
+                    } else if (isSocialMedia) {
+                      e.preventDefault();
+                      setSocialMediaOpen(true);
                     }
                   }}
                   className="absolute z-30 block transition-all duration-200 hover:-translate-y-1 hover:drop-shadow-xl cursor-pointer"
@@ -506,6 +512,13 @@ function HeroMorph() {
         onClose={() => setBrandBookOpen(false)}
         pages={maavatarBrandGuidePages}
         alt="MaAvatar brand guide"
+      />
+
+      <BrandGuidePopup
+        open={socialMediaOpen}
+        onClose={() => setSocialMediaOpen(false)}
+        pages={oichiiSocialMediaPages}
+        alt="Oichii social media"
       />
     </section>
   );
