@@ -168,14 +168,7 @@ function WorkPage() {
 
 
 
-        {/* OICHII menu mockup — open booklet on table */}
-        <section aria-label="Oichii menu mockup" className="w-full">
-          <img
-            src={oichiiMenuMockup.url}
-            alt="OICHII menu booklet open on a wooden table showing Shirunashi Tantanmen and Oichii Special Ramen pages"
-            className="block w-full h-auto"
-          />
-        </section>
+
 
         {/* OICHII pamphlet heading + description */}
         <section aria-label="Oichii pamphlet intro" className="w-full py-8 md:py-12">
