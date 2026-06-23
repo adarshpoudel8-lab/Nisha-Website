@@ -19,6 +19,7 @@ import workArista from "@/assets/work-arista-clean.svg.asset.json";
 import workMaavatar from "@/assets/work-maavatar-clean.svg.asset.json";
 import servicesFrame from "@/assets/services-frame.svg";
 import { MenuFlipbook } from "@/components/MenuFlipbook";
+import { BrandGuidePopup } from "@/components/BrandGuidePopup";
 import { oichiiMenuPages } from "@/lib/oichiiMenuPages";
 import { maavatarBrandGuidePages } from "@/lib/maavatarBrandGuidePages";
 
@@ -500,7 +501,7 @@ function HeroMorph() {
         alt="OICHII menu"
       />
 
-      <MenuFlipbook
+      <BrandGuidePopup
         open={brandBookOpen}
         onClose={() => setBrandBookOpen(false)}
         pages={maavatarBrandGuidePages}
