@@ -227,6 +227,7 @@ function RotatingWord({ words, intervalMs }: { words: string[]; intervalMs: numb
 function HeroMorph() {
   const [p, setP] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [brandBookOpen, setBrandBookOpen] = useState(false);
 
 
 
