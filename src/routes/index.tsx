@@ -460,7 +460,7 @@ function HeroMorph() {
               alt=""
               aria-hidden
               className="pointer-events-none absolute left-1/2 bottom-0 z-20 -translate-x-1/2 object-contain"
-              style={{ height: "97.6%", width: "auto", opacity: m }}
+              style={{ height: "90%", width: "auto", opacity: m }}
             />
 
             {/* Four category buttons — staggered reveal */}
