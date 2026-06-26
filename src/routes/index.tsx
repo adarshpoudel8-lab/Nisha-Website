@@ -374,7 +374,7 @@ function HeroMorph() {
 
         <div
           className="relative overflow-hidden rounded-[20px] border-2 bg-white sm:rounded-[28px] md:rounded-[44px]"
-          style={{ borderColor: BLUE, width: "min(100%, calc((100dvh - 96px) * 1920 / 898))", aspectRatio: "1920 / 898" }}
+          style={{ borderColor: BLUE, width: "min(100%, calc((100dvh - 148px) * 1920 / 898))", aspectRatio: "1920 / 898" }}
         >
           <div className="relative w-full h-full">
 
