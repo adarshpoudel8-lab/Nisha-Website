@@ -246,7 +246,7 @@ function VanijyaPage() {
 
         {/* Credits section */}
         <section aria-label="Credits" className="w-full mt-6 md:mt-16" style={{ backgroundColor: "#0060CE" }}>
-          <div className="max-w-[1400px] mx-auto px-4 sm:px-8 md:px-16 pt-10 md:pt-20 pb-0">
+          <div className="max-w-[1400px] mx-auto px-2 sm:px-4 md:px-8 pt-10 md:pt-20 pb-0">
             <h2 className="font-bold" style={{ color: "#FFE600", fontSize: "clamp(26px, 7vw, 44px)", lineHeight: 1, fontFamily: "'Manrope', sans-serif" }}>
               Credits
             </h2>
@@ -264,19 +264,22 @@ function VanijyaPage() {
             </p>
           </div>
 
-          <div className="max-w-[1400px] mx-auto px-4 sm:px-8 md:px-16 mt-6 md:mt-10 pb-10 md:pb-20">
+          <div className="max-w-[1400px] mx-auto px-2 sm:px-4 md:px-8 mt-6 md:mt-10 pb-10 md:pb-20">
             {[
-              { name: "Oichii-The Ramen Bar\n", to: "/work" },
-              { name: "Arista Vault", to: "/work" },
-              { name: "MaAvatar", to: "/maavatar" },
+              { name: "Oichii-The Ramen Bar", to: "/work", hover: "Brand Identity & Visual Experience Design" },
+              { name: "Arista Vault", to: "/arista-vault", hover: "Social Media & Brand Communication Design" },
+              { name: "MaAvatar", to: "/maavatar", hover: "Brand, Marketing & Visual Design" },
             ].map((p) => (
               <Link
                 key={p.name}
                 to={p.to}
-                className="block border-t border-white/30 py-5 font-bold transition-opacity hover:opacity-80 md:py-10"
+                className="group block border-t border-white/30 py-5 font-bold md:py-10"
                 style={{ color: "#ffffff", fontSize: "clamp(23px, 6.2vw, 56px)", lineHeight: 1.12, fontFamily: "'Manrope', sans-serif", overflowWrap: "anywhere" }}
               >
-                {p.name}
+                <span className="inline-block origin-left transition-transform duration-200 group-hover:scale-[0.92]">
+                  <span className="group-hover:hidden">{p.name}</span>
+                  <span className="hidden group-hover:inline">{p.hover}</span>
+                </span>
               </Link>
             ))}
           </div>
