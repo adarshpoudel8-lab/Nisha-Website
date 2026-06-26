@@ -106,7 +106,7 @@ function VanijyaPage() {
             <img
               src={heroImg.url}
               alt="Vanijya newsletter — International Trade News, Edition 1"
-              className="mx-auto block h-auto w-auto max-w-full max-h-[80dvh]"
+              className="block h-auto w-full"
             />
           </div>
         </section>
@@ -115,7 +115,7 @@ function VanijyaPage() {
           <img
             src={g20Intro.url}
             alt="G20 India 2023 — role description at the Ministry of Commerce and Industry"
-            className="mx-auto block h-auto w-auto max-w-full max-h-[80dvh]"
+            className="block h-auto w-full"
           />
         </section>
 
@@ -123,7 +123,7 @@ function VanijyaPage() {
           <img
             src={detailsImg.url}
             alt="The Challenge, The Outcome, Delivered, Year"
-            className="mx-auto block h-auto w-auto max-w-full max-h-[80dvh]"
+            className="block h-auto w-full"
           />
         </section>
 
@@ -167,7 +167,7 @@ function VanijyaPage() {
           <img
             src={newsletterHeading.url}
             alt="Newsletter — designed for weekly news updates published on the website and for internal circulation, covering international commerce news"
-            className="mx-auto block h-auto w-auto max-w-full max-h-[80dvh]"
+            className="block h-auto w-full"
           />
           <div className="mt-8 md:mt-12">
             <img
@@ -199,7 +199,7 @@ function VanijyaPage() {
           <img
             src={bookHeading.url}
             alt="Book — 58-page, 9-year achievement booklet designed for the Department of Commerce showcasing milestones, statistical data and export metrics"
-            className="mx-auto block h-auto w-auto max-w-full max-h-[80dvh]"
+            className="block h-auto w-full"
           />
           <div className="mt-8 md:mt-12">
             <img
@@ -223,7 +223,7 @@ function VanijyaPage() {
           <img
             src={calendarHeading.url}
             alt="Calendar — 2024 calendar curated for the Government of India showcasing various departments of commerce through captivating photographs"
-            className="mx-auto block h-auto w-auto max-w-full max-h-[80dvh]"
+            className="block h-auto w-full"
           />
           <div className="mt-8 md:mt-12">
             <img
