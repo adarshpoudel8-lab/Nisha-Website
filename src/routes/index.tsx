@@ -239,9 +239,8 @@ function HeroMorph() {
 
 
   useEffect(() => {
-    // Phase A: auto-play morph (0 → AUTO_END) without scroll input.
-    // Phase B: scroll/wheel input drives progress from AUTO_END → TOTAL
-    //          (staggered button reveal). Reverse scroll at top rewinds B only.
+    // Lock page scroll; advance progress with wheel/touch input. Reverse scroll
+    // at the top of the page rewinds the animation back to the start.
     const html = document.documentElement;
     const body = document.body;
     const prevHtml = html.style.overflow;
@@ -260,15 +259,12 @@ function HeroMorph() {
     window.scrollTo(0, 0);
 
     const TOTAL = 2400;
-    const AUTO_END = TOTAL * 0.30; // matches end of morph phase
-    const AUTO_DURATION = 1600; // ms
     let progress = 0;
     let locked = true;
-    let autoDone = false;
     let touchY: number | null = null;
 
     const setProgress = (next: number) => {
-      progress = Math.max(autoDone ? AUTO_END : 0, Math.min(TOTAL, next));
+      progress = Math.max(0, Math.min(TOTAL, next));
       const np = progress / TOTAL;
       setP(np);
       if (np >= 1 && locked) {
@@ -277,25 +273,7 @@ function HeroMorph() {
       }
     };
 
-    // Auto-play phase A
-    const startTs = performance.now();
-    let rafId = 0;
-    const easeOut = (x: number) => 1 - Math.pow(1 - x, 3);
-    const tick = (now: number) => {
-      const t = Math.min(1, (now - startTs) / AUTO_DURATION);
-      progress = easeOut(t) * AUTO_END;
-      setP(progress / TOTAL);
-      if (t < 1) {
-        rafId = requestAnimationFrame(tick);
-      } else {
-        progress = AUTO_END;
-        autoDone = true;
-      }
-    };
-    rafId = requestAnimationFrame(tick);
-
     const advance = (delta: number) => {
-      if (!autoDone) return;
       if (!locked) {
         if (delta < 0 && window.scrollY <= 0) {
           locked = true;
@@ -309,7 +287,6 @@ function HeroMorph() {
     };
 
     const onWheel = (e: WheelEvent) => {
-      if (!autoDone) { e.preventDefault(); return; }
       if (locked) {
         e.preventDefault();
         advance(e.deltaY);
@@ -326,7 +303,6 @@ function HeroMorph() {
       const y = e.touches[0]?.clientY ?? touchY;
       const dy = (touchY - y) * 1.5;
       touchY = y;
-      if (!autoDone) { e.preventDefault(); return; }
       if (locked) {
         e.preventDefault();
         advance(dy);
@@ -339,7 +315,6 @@ function HeroMorph() {
       const down = ["ArrowDown", "PageDown", " ", "Spacebar"].includes(e.key);
       const up = ["ArrowUp", "PageUp"].includes(e.key);
       if (!down && !up) return;
-      if (!autoDone) { e.preventDefault(); return; }
       if (locked) {
         e.preventDefault();
         advance(down ? 120 : -120);
@@ -355,7 +330,6 @@ function HeroMorph() {
     window.addEventListener("keydown", onKey);
 
     return () => {
-      cancelAnimationFrame(rafId);
       window.removeEventListener("wheel", onWheel);
       window.removeEventListener("touchstart", onTouchStart);
       window.removeEventListener("touchmove", onTouchMove);
@@ -363,6 +337,7 @@ function HeroMorph() {
       unlock();
     };
   }, []);
+
 
 
 
