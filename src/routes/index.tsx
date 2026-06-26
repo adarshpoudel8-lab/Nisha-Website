@@ -345,9 +345,9 @@ function HeroMorph() {
 
   const ease = (x: number) => 1 - Math.pow(1 - x, 3);
 
-  // Phase 1 (0.00-0.30): morph card 1 into card 2 background/character/text
-  const morphRaw = Math.min(1, Math.max(0, p / 0.30));
-  const m = ease(morphRaw);
+  // Phase 1: snap instantly to frame 2 on any scroll (no smooth morph)
+  const m = p > 0 ? 1 : 0;
+
 
   // Phase 2-5 (0.30-0.85): staggered button reveal, each gets 0.13 scroll window
   const buttons = [
