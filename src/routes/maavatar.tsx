@@ -134,7 +134,7 @@ function MaAvatarPage() {
           <img
             src={walletBot.url}
             alt="What is Wallet Bot? Wallet-bot is a new age wallet with tech enabled features like anti lost/anti-theft, inbuilt 3000 Mah power charging, separation alarm, selfie button and it is RFID protected."
-            className="block mx-auto h-auto w-auto max-w-full max-h-[calc(100dvh-120px)]"
+            className="block w-full h-auto"
           />
         </section>
 
@@ -189,7 +189,7 @@ function MaAvatarPage() {
           <img
             src={socialMedia.url}
             alt="Social Media — Wallet-bot is a new age wallet with tech enabled features like anti lost/anti-theft, inbuilt 3000 Mah power charging, separation alarm, selfie button and it is RFID protected."
-            className="block mx-auto h-auto w-auto max-w-full max-h-[calc(100dvh-120px)]"
+            className="block w-full h-auto"
           />
         </section>
 
@@ -234,7 +234,7 @@ function MaAvatarPage() {
           <img
             src={carousels.url}
             alt="Carousels — Wallet-bot is a new age wallet with tech enabled features like anti lost/anti-theft, inbuilt 3000 Mah power charging, separation alarm, selfie button and it is RFID protected."
-            className="block mx-auto h-auto w-auto max-w-full max-h-[calc(100dvh-120px)]"
+            className="block w-full h-auto"
           />
         </section>
 
@@ -274,7 +274,7 @@ function MaAvatarPage() {
           <img
             src={characterDesign.url}
             alt="Character Design — Wallet-bot is a new age wallet with tech enabled features like anti lost/anti-theft, inbuilt 3000 Mah power charging, separation alarm, selfie button and it is RFID protected. It has two-way Smart connectivity with the mobile phone and wallet."
-            className="block mx-auto h-auto w-auto max-w-full max-h-[calc(100dvh-120px)]"
+            className="block w-full h-auto"
           />
         </section>
 
@@ -311,7 +311,7 @@ function MaAvatarPage() {
           <img
             src={merchandiseDesign.url}
             alt="Merchandise Design — Wallet-bot is a new age wallet with tech enabled features like anti lost/anti-theft, inbuilt 3000 Mah power charging, separation alarm, selfie button and it is RFID protected."
-            className="block mx-auto h-auto w-auto max-w-full max-h-[calc(100dvh-120px)]"
+            className="block w-full h-auto"
           />
         </section>
 

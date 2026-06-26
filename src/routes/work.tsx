@@ -93,7 +93,7 @@ function WorkPage() {
           <img
             src={oichiiLightbox.url}
             alt="OICHII — The Ramen Bar lightbox sign"
-            className="block mx-auto h-auto w-auto max-w-full max-h-[calc(100dvh-120px)]"
+            className="block w-full h-auto"
           />
         </section>
 
@@ -102,7 +102,7 @@ function WorkPage() {
           <img
             src={oichiiIntro.url}
             alt="OICHII logo with process description: For Oichii The Ramen Bar, I kept chasing one thought — how simple can this get while still feeling like ramen."
-            className="block mx-auto h-auto w-auto max-w-full max-h-[calc(100dvh-120px)]"
+            className="block w-full h-auto"
           />
         </section>
 
@@ -111,7 +111,7 @@ function WorkPage() {
           <img
             src={oichiiDetails.url}
             alt="Oichii project details: The Challenge, The Outcome, Delivered, Year 2026"
-            className="block mx-auto h-auto w-auto max-w-full max-h-[calc(100dvh-120px)]"
+            className="block w-full h-auto"
           />
         </section>
 
@@ -120,7 +120,7 @@ function WorkPage() {
           <img
             src={oichiiSketches.url}
             alt="OICHII logo exploration sketches on craft paper"
-            className="block mx-auto h-auto w-auto max-w-full max-h-[calc(100dvh-120px)]"
+            className="block w-full h-auto"
           />
         </section>
 
@@ -148,7 +148,7 @@ function WorkPage() {
           <img
             src={oichiiLogoBanner.url}
             alt="OICHII — The Ramen Bar logo banner"
-            className="block mx-auto h-auto w-auto max-w-full max-h-[calc(100dvh-120px)]"
+            className="block w-full h-auto"
           />
         </section>
 
@@ -157,7 +157,7 @@ function WorkPage() {
           <img
             src={oichiiMenuHeading.url}
             alt="MENU — For Oichii Ramen Bar, I designed a self-illustrated menu that made the ordering experience feel warm, playful and visually inviting."
-            className="block mx-auto h-auto w-auto max-w-full max-h-[calc(100dvh-120px)]"
+            className="block w-full h-auto"
           />
         </section>
 
@@ -175,7 +175,7 @@ function WorkPage() {
           <img
             src={oichiiPamphletHeading.url}
             alt="Pamphlet — This pamphlet was designed to make the process of customising ramen feel simple and enjoyable."
-            className="block mx-auto h-auto w-auto max-w-full max-h-[calc(100dvh-120px)]"
+            className="block w-full h-auto"
           />
         </section>
 
@@ -185,12 +185,12 @@ function WorkPage() {
             <img
               src={oichiiPamphlet01.url}
               alt="OICHII Build Your Own Ramen pamphlet page 1 — Circle Your Preference"
-              className="block mx-auto h-auto w-auto max-w-full max-h-[calc(100dvh-120px)]"
+              className="block w-full h-auto"
             />
             <img
               src={oichiiPamphlet02.url}
               alt="OICHII Build Your Own Ramen pamphlet page 2 — Broth, Noodles, Add Ons and Toppings"
-              className="block mx-auto h-auto w-auto max-w-full max-h-[calc(100dvh-120px)]"
+              className="block w-full h-auto"
             />
           </div>
         </section>
@@ -200,7 +200,7 @@ function WorkPage() {
           <img
             src={oichiiPamphletMockup.url}
             alt="OICHII Build Your Own Ramen pamphlet displayed on a stand beside a red vase with berry branches"
-            className="block mx-auto h-auto w-auto max-w-full max-h-[calc(100dvh-120px)]"
+            className="block w-full h-auto"
           />
         </section>
 
@@ -209,7 +209,7 @@ function WorkPage() {
           <img
             src={oichiiSocialHeading.url}
             alt="Social Media — Oichii has an active presence on social media, where genuine customer feedback played an important role in building trust and relatability."
-            className="block mx-auto h-auto w-auto max-w-full max-h-[calc(100dvh-120px)]"
+            className="block w-full h-auto"
           />
         </section>
 
@@ -218,7 +218,7 @@ function WorkPage() {
           <img
             src={oichiiSocialPost.url}
             alt="Instagram post from reetikarajpaswan tagging oichiitheramenbar with photo of the menu and customer testimonials"
-            className="block mx-auto h-auto w-auto max-w-full max-h-[calc(100dvh-120px)]"
+            className="block w-full h-auto"
           />
         </section>
 
@@ -227,7 +227,7 @@ function WorkPage() {
           <img
             src={oichiiFlagHeading.url}
             alt="Flag Design — A digitally illustrated flag design created for Oichii Ramen Bar's interior space, printed on canvas and used as hanging decor."
-            className="block mx-auto h-auto w-auto max-w-full max-h-[calc(100dvh-120px)]"
+            className="block w-full h-auto"
           />
         </section>
 
@@ -236,7 +236,7 @@ function WorkPage() {
           <img
             src={oichiiFlagPhoto.url}
             alt="OICHII The Ramen Bar storefront with the illustrated noren curtain hanging at the entrance"
-            className="block mx-auto h-auto w-auto max-w-full max-h-[calc(100dvh-120px)]"
+            className="block w-full h-auto"
           />
         </section>
 
@@ -245,12 +245,12 @@ function WorkPage() {
           <img
             src={oichiiLoyaltyCard.url}
             alt="Loyalty Card — Collect 9, 10th ramen free. Keep slurping."
-            className="block mx-auto h-auto w-auto max-w-full max-h-[calc(100dvh-120px)]"
+            className="block w-full h-auto"
           />
           <img
             src={oichiiPackagingSticker.url}
             alt="Packaging Sticker — OICHII The Ramen Bar branded sticker on a takeaway ramen container"
-            className="block mx-auto h-auto w-auto max-w-full max-h-[calc(100dvh-120px)]"
+            className="block w-full h-auto"
           />
         </section>
 
