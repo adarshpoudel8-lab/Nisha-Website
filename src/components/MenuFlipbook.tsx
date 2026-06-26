@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 
 type Props = {
@@ -10,7 +10,28 @@ type Props = {
 
 const FLIP_MS = 650;
 
-export function MenuFlipbook({ pages, open, onClose, alt = "Menu page" }: Props) {
+type Spread = { left: string | null; right: string | null };
+
+function buildSpreads(pages: string[]): Spread[] {
+  if (pages.length === 0) return [];
+  const spreads: Spread[] = [];
+  // First spread: cover on the right only (closed book opening)
+  spreads.push({ left: null, right: pages[0] });
+  // Interior spreads: pair sequential pages
+  let i = 1;
+  while (i < pages.length - 1) {
+    spreads.push({ left: pages[i], right: pages[i + 1] ?? null });
+    i += 2;
+  }
+  // If an unpaired page remains before the back cover
+  if (i === pages.length - 1) {
+    spreads.push({ left: pages[i], right: null });
+  }
+  return spreads;
+}
+
+export function MenuFlipbook({ pages, open, onClose }: Props) {
+  const spreads = useMemo(() => buildSpreads(pages), [pages]);
   const [index, setIndex] = useState(0);
   const [flipping, setFlipping] = useState<"next" | "prev" | null>(null);
   const [mounted, setMounted] = useState(false);
@@ -26,7 +47,7 @@ export function MenuFlipbook({ pages, open, onClose, alt = "Menu page" }: Props)
   }, [open]);
 
   const next = () => {
-    if (lockRef.current || index >= pages.length - 1) return;
+    if (lockRef.current || index >= spreads.length - 1) return;
     lockRef.current = true;
     setFlipping("next");
     window.setTimeout(() => {
@@ -64,17 +85,15 @@ export function MenuFlipbook({ pages, open, onClose, alt = "Menu page" }: Props)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, index, flipping]);
 
-  if (!open) return null;
+  if (!open || spreads.length === 0) return null;
 
-  const current = pages[index];
-  const nextPage = pages[Math.min(index + 1, pages.length - 1)];
-  const prevPage = pages[Math.max(index - 1, 0)];
+  const current = spreads[index];
+  const nextSpread = spreads[Math.min(index + 1, spreads.length - 1)];
+  const prevSpread = spreads[Math.max(index - 1, 0)];
 
-  // What base layer shows on each half while flipping.
-  // - "next" flip: left stays current; right reveals next.
-  // - "prev" flip: right stays current; left reveals prev.
-  const leftBaseSrc = flipping === "prev" ? prevPage : current;
-  const rightBaseSrc = flipping === "next" ? nextPage : current;
+  // Base layers: revealed page sits beneath the flipping page.
+  const leftBase = flipping === "prev" ? prevSpread.left : current.left;
+  const rightBase = flipping === "next" ? nextSpread.right : current.right;
 
   return (
     <div
@@ -116,7 +135,7 @@ export function MenuFlipbook({ pages, open, onClose, alt = "Menu page" }: Props)
           <ChevronLeft className="h-6 w-6" />
         </button>
       )}
-      {index < pages.length - 1 && (
+      {index < spreads.length - 1 && (
         <button
           type="button"
           onClick={(e) => { e.stopPropagation(); next(); }}
@@ -127,7 +146,7 @@ export function MenuFlipbook({ pages, open, onClose, alt = "Menu page" }: Props)
         </button>
       )}
 
-      {/* Preload neighbors to avoid flash */}
+      {/* Preload */}
       <div className="hidden">
         {pages.map((p) => <img key={p} src={p} alt="" />)}
       </div>
@@ -160,9 +179,9 @@ export function MenuFlipbook({ pages, open, onClose, alt = "Menu page" }: Props)
           className="relative h-full w-full"
           style={{ transformStyle: "preserve-3d" }}
         >
-          {/* Base: two halves (so revealed page sits beneath flipping page) */}
-          <Half src={leftBaseSrc} side="left" className="absolute inset-y-0 left-0 w-1/2" />
-          <Half src={rightBaseSrc} side="right" className="absolute inset-y-0 right-0 w-1/2" />
+          {/* Base halves */}
+          <Page src={leftBase} className="absolute inset-y-0 left-0 w-1/2" />
+          <Page src={rightBase} className="absolute inset-y-0 right-0 w-1/2" />
 
           {/* Spine shadow */}
           <div
@@ -174,7 +193,7 @@ export function MenuFlipbook({ pages, open, onClose, alt = "Menu page" }: Props)
             }}
           />
 
-          {/* Next flip: right half rotates to left */}
+          {/* Next flip: right half of current rotates over, revealing next spread's right */}
           {flipping === "next" && (
             <div
               className="absolute inset-y-0 right-0"
@@ -186,10 +205,9 @@ export function MenuFlipbook({ pages, open, onClose, alt = "Menu page" }: Props)
                 zIndex: 10,
               }}
             >
-              <Half src={current} side="right" className="absolute inset-0" backface />
-              <Half
-                src={nextPage}
-                side="left"
+              <Page src={current.right} className="absolute inset-0" backface />
+              <Page
+                src={nextSpread.left}
                 className="absolute inset-0"
                 backface
                 style={{ transform: "rotateY(180deg)" }}
@@ -206,7 +224,7 @@ export function MenuFlipbook({ pages, open, onClose, alt = "Menu page" }: Props)
             </div>
           )}
 
-          {/* Prev flip: left half rotates to right */}
+          {/* Prev flip: left half of current rotates back */}
           {flipping === "prev" && (
             <div
               className="absolute inset-y-0 left-0"
@@ -218,10 +236,9 @@ export function MenuFlipbook({ pages, open, onClose, alt = "Menu page" }: Props)
                 zIndex: 10,
               }}
             >
-              <Half src={current} side="left" className="absolute inset-0" backface />
-              <Half
-                src={prevPage}
-                side="right"
+              <Page src={current.left} className="absolute inset-0" backface />
+              <Page
+                src={prevSpread.right}
                 className="absolute inset-0"
                 backface
                 style={{ transform: "rotateY(-180deg)" }}
@@ -251,14 +268,14 @@ export function MenuFlipbook({ pages, open, onClose, alt = "Menu page" }: Props)
             type="button"
             aria-label="Next page"
             onClick={next}
-            disabled={index === pages.length - 1}
+            disabled={index === spreads.length - 1}
             className="absolute inset-y-0 right-0 w-1/2 bg-transparent disabled:cursor-default"
-            style={{ zIndex: 4, cursor: index === pages.length - 1 ? "default" : "e-resize" }}
+            style={{ zIndex: 4, cursor: index === spreads.length - 1 ? "default" : "e-resize" }}
           />
         </div>
 
         <div className="absolute -bottom-10 left-1/2 -translate-x-1/2 text-sm text-white/80">
-          {index + 1} / {pages.length}
+          {index + 1} / {spreads.length}
         </div>
       </div>
 
@@ -281,15 +298,13 @@ export function MenuFlipbook({ pages, open, onClose, alt = "Menu page" }: Props)
   );
 }
 
-function Half({
+function Page({
   src,
-  side,
   className,
   style,
   backface,
 }: {
-  src: string;
-  side: "left" | "right";
+  src: string | null;
   className?: string;
   style?: React.CSSProperties;
   backface?: boolean;
@@ -303,17 +318,15 @@ function Half({
         ...style,
       }}
     >
-      <img
-        src={src}
-        alt=""
-        draggable={false}
-        className="block h-full select-none"
-        style={{
-          width: "200%",
-          objectFit: "cover",
-          transform: side === "left" ? "translateX(0)" : "translateX(-50%)",
-        }}
-      />
+      {src ? (
+        <img
+          src={src}
+          alt=""
+          draggable={false}
+          className="block h-full w-full select-none"
+          style={{ objectFit: "cover", objectPosition: "center" }}
+        />
+      ) : null}
     </div>
   );
 }
