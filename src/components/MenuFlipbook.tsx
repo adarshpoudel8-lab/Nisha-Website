@@ -13,16 +13,12 @@ const FLIP_MS = 650;
 export function MenuFlipbook({ pages, open, onClose, alt = "Menu page" }: Props) {
   const [index, setIndex] = useState(0);
   const [flipping, setFlipping] = useState<"next" | "prev" | null>(null);
-  const [closing, setClosing] = useState(false);
   const [mounted, setMounted] = useState(false);
   const lockRef = useRef(false);
 
   useEffect(() => {
     if (open) {
       setIndex(0);
-      setClosing(false);
-      setMounted(true);
-      // small delay so opening transition runs
       requestAnimationFrame(() => requestAnimationFrame(() => setMounted(true)));
     } else {
       setMounted(false);
@@ -52,29 +48,8 @@ export function MenuFlipbook({ pages, open, onClose, alt = "Menu page" }: Props)
   };
 
   const handleClose = () => {
-    if (closing) return;
-    // Rapid reverse flips back to cover before close
-    if (index === 0) {
-      onClose();
-      return;
-    }
-    setClosing(true);
-    let i = index;
-    const step = () => {
-      if (i <= 0) {
-        setClosing(false);
-        onClose();
-        return;
-      }
-      setFlipping("prev");
-      window.setTimeout(() => {
-        i -= 1;
-        setIndex(i);
-        setFlipping(null);
-        window.setTimeout(step, 30);
-      }, 260);
-    };
-    step();
+    setMounted(false);
+    window.setTimeout(() => onClose(), 280);
   };
 
   useEffect(() => {
@@ -87,13 +62,19 @@ export function MenuFlipbook({ pages, open, onClose, alt = "Menu page" }: Props)
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open, index, flipping, closing]);
+  }, [open, index, flipping]);
 
   if (!open) return null;
 
   const current = pages[index];
-  const nextPage = pages[index + 1] ?? pages[index];
-  const prevPage = pages[index - 1] ?? pages[index];
+  const nextPage = pages[Math.min(index + 1, pages.length - 1)];
+  const prevPage = pages[Math.max(index - 1, 0)];
+
+  // What base layer shows on each half while flipping.
+  // - "next" flip: left stays current; right reveals next.
+  // - "prev" flip: right stays current; left reveals prev.
+  const leftBaseSrc = flipping === "prev" ? prevPage : current;
+  const rightBaseSrc = flipping === "next" ? nextPage : current;
 
   return (
     <div
@@ -108,7 +89,6 @@ export function MenuFlipbook({ pages, open, onClose, alt = "Menu page" }: Props)
       }}
       onClick={handleClose}
     >
-      {/* wood plank streaks overlay */}
       <div
         className="pointer-events-none absolute inset-0 opacity-40 mix-blend-multiply"
         style={{
@@ -126,7 +106,7 @@ export function MenuFlipbook({ pages, open, onClose, alt = "Menu page" }: Props)
         <X className="h-5 w-5" />
       </button>
 
-      {index > 0 && !closing && (
+      {index > 0 && (
         <button
           type="button"
           onClick={(e) => { e.stopPropagation(); prev(); }}
@@ -136,7 +116,7 @@ export function MenuFlipbook({ pages, open, onClose, alt = "Menu page" }: Props)
           <ChevronLeft className="h-6 w-6" />
         </button>
       )}
-      {index < pages.length - 1 && !closing && (
+      {index < pages.length - 1 && (
         <button
           type="button"
           onClick={(e) => { e.stopPropagation(); next(); }}
@@ -147,7 +127,11 @@ export function MenuFlipbook({ pages, open, onClose, alt = "Menu page" }: Props)
         </button>
       )}
 
-      {/* Booklet stage */}
+      {/* Preload neighbors to avoid flash */}
+      <div className="hidden">
+        {pages.map((p) => <img key={p} src={p} alt="" />)}
+      </div>
+
       <div
         className="relative select-none"
         onClick={(e) => e.stopPropagation()}
@@ -155,12 +139,11 @@ export function MenuFlipbook({ pages, open, onClose, alt = "Menu page" }: Props)
           perspective: "2800px",
           width: "min(90vw, 1000px)",
           height: "min(70vh, 680px)",
-          transform: mounted ? "scale(1) rotateX(0deg)" : "scale(0.92) rotateX(8deg)",
+          transform: mounted ? "scale(1)" : "scale(0.94)",
           opacity: mounted ? 1 : 0,
-          transition: "transform 500ms cubic-bezier(.2,.8,.2,1), opacity 400ms ease",
+          transition: "transform 320ms cubic-bezier(.2,.8,.2,1), opacity 280ms ease",
         }}
       >
-        {/* Soft ground shadow under booklet */}
         <div
           className="absolute left-1/2 -translate-x-1/2 pointer-events-none"
           style={{
@@ -173,25 +156,25 @@ export function MenuFlipbook({ pages, open, onClose, alt = "Menu page" }: Props)
           }}
         />
 
-        {/* Booklet body */}
         <div
           className="relative h-full w-full"
           style={{ transformStyle: "preserve-3d" }}
         >
-          {/* Current page (base) */}
-          <PageFace src={current} alt={`${alt} ${index + 1}`} />
+          {/* Base: two halves (so revealed page sits beneath flipping page) */}
+          <Half src={leftBaseSrc} side="left" className="absolute inset-y-0 left-0 w-1/2" />
+          <Half src={rightBaseSrc} side="right" className="absolute inset-y-0 right-0 w-1/2" />
 
-          {/* Center spine shadow */}
+          {/* Spine shadow */}
           <div
             className="pointer-events-none absolute inset-y-0 left-1/2 -translate-x-1/2 z-[5]"
             style={{
               width: "60px",
               background:
-                "linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,0.35) 50%, rgba(0,0,0,0) 100%)",
+                "linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,0.32) 50%, rgba(0,0,0,0) 100%)",
             }}
           />
 
-          {/* Flip overlay: right page turning left (next) */}
+          {/* Next flip: right half rotates to left */}
           {flipping === "next" && (
             <div
               className="absolute inset-y-0 right-0"
@@ -203,34 +186,27 @@ export function MenuFlipbook({ pages, open, onClose, alt = "Menu page" }: Props)
                 zIndex: 10,
               }}
             >
-              {/* Front of flipping page = right half of current */}
-              <HalfFace src={current} side="right" alt="" />
-              {/* Back of flipping page = left half of next */}
-              <HalfFace
+              <Half src={current} side="right" className="absolute inset-0" backface />
+              <Half
                 src={nextPage}
                 side="left"
-                alt=""
-                style={{
-                  position: "absolute",
-                  inset: 0,
-                  transform: "rotateY(180deg)",
-                  backfaceVisibility: "hidden",
-                }}
+                className="absolute inset-0"
+                backface
+                style={{ transform: "rotateY(180deg)" }}
               />
-              {/* Moving shadow over the flipping page */}
               <div
                 className="pointer-events-none absolute inset-0"
                 style={{
                   background:
-                    "linear-gradient(to right, rgba(0,0,0,0.35), rgba(0,0,0,0) 60%)",
-                  animation: `flipShadeNext ${FLIP_MS}ms ease-in-out forwards`,
+                    "linear-gradient(to right, rgba(0,0,0,0.4), rgba(0,0,0,0) 65%)",
+                  animation: `flipShade ${FLIP_MS}ms ease-in-out forwards`,
                   mixBlendMode: "multiply",
                 }}
               />
             </div>
           )}
 
-          {/* Flip overlay: left page turning right (prev) */}
+          {/* Prev flip: left half rotates to right */}
           {flipping === "prev" && (
             <div
               className="absolute inset-y-0 left-0"
@@ -242,44 +218,42 @@ export function MenuFlipbook({ pages, open, onClose, alt = "Menu page" }: Props)
                 zIndex: 10,
               }}
             >
-              <HalfFace src={current} side="left" alt="" />
-              <HalfFace
+              <Half src={current} side="left" className="absolute inset-0" backface />
+              <Half
                 src={prevPage}
                 side="right"
-                alt=""
-                style={{
-                  position: "absolute",
-                  inset: 0,
-                  transform: "rotateY(-180deg)",
-                  backfaceVisibility: "hidden",
-                }}
+                className="absolute inset-0"
+                backface
+                style={{ transform: "rotateY(-180deg)" }}
               />
               <div
                 className="pointer-events-none absolute inset-0"
                 style={{
                   background:
-                    "linear-gradient(to left, rgba(0,0,0,0.35), rgba(0,0,0,0) 60%)",
-                  animation: `flipShadePrev ${FLIP_MS}ms ease-in-out forwards`,
+                    "linear-gradient(to left, rgba(0,0,0,0.4), rgba(0,0,0,0) 65%)",
+                  animation: `flipShade ${FLIP_MS}ms ease-in-out forwards`,
                   mixBlendMode: "multiply",
                 }}
               />
             </div>
           )}
 
-          {/* Click zones for page turning */}
+          {/* Click zones */}
           <button
             type="button"
             aria-label="Previous page"
             onClick={prev}
-            className="absolute inset-y-0 left-0 w-1/2 cursor-w-resize bg-transparent"
-            style={{ zIndex: 4 }}
+            disabled={index === 0}
+            className="absolute inset-y-0 left-0 w-1/2 bg-transparent disabled:cursor-default"
+            style={{ zIndex: 4, cursor: index === 0 ? "default" : "w-resize" }}
           />
           <button
             type="button"
             aria-label="Next page"
             onClick={next}
-            className="absolute inset-y-0 right-0 w-1/2 cursor-e-resize bg-transparent"
-            style={{ zIndex: 4 }}
+            disabled={index === pages.length - 1}
+            className="absolute inset-y-0 right-0 w-1/2 bg-transparent disabled:cursor-default"
+            style={{ zIndex: 4, cursor: index === pages.length - 1 ? "default" : "e-resize" }}
           />
         </div>
 
@@ -290,23 +264,16 @@ export function MenuFlipbook({ pages, open, onClose, alt = "Menu page" }: Props)
 
       <style>{`
         @keyframes bookFlipNext {
-          0%   { transform: rotateY(0deg);    box-shadow: 0 0 0 rgba(0,0,0,0); }
-          50%  { transform: rotateY(-95deg);  box-shadow: -30px 20px 40px rgba(0,0,0,0.45); }
-          100% { transform: rotateY(-180deg); box-shadow: 0 0 0 rgba(0,0,0,0); }
+          0%   { transform: rotateY(0deg); }
+          100% { transform: rotateY(-180deg); }
         }
         @keyframes bookFlipPrev {
-          0%   { transform: rotateY(0deg);    box-shadow: 0 0 0 rgba(0,0,0,0); }
-          50%  { transform: rotateY(95deg);   box-shadow: 30px 20px 40px rgba(0,0,0,0.45); }
-          100% { transform: rotateY(180deg);  box-shadow: 0 0 0 rgba(0,0,0,0); }
+          0%   { transform: rotateY(0deg); }
+          100% { transform: rotateY(180deg); }
         }
-        @keyframes flipShadeNext {
+        @keyframes flipShade {
           0%   { opacity: 0; }
-          40%  { opacity: 0.9; }
-          100% { opacity: 0; }
-        }
-        @keyframes flipShadePrev {
-          0%   { opacity: 0; }
-          40%  { opacity: 0.9; }
+          45%  { opacity: 0.85; }
           100% { opacity: 0; }
         }
       `}</style>
@@ -314,52 +281,36 @@ export function MenuFlipbook({ pages, open, onClose, alt = "Menu page" }: Props)
   );
 }
 
-function PageFace({ src, alt }: { src: string; alt: string }) {
-  return (
-    <img
-      src={src}
-      alt={alt}
-      draggable={false}
-      className="absolute inset-0 h-full w-full rounded-sm object-contain"
-      style={{
-        boxShadow:
-          "0 20px 50px rgba(0,0,0,0.55), 0 6px 16px rgba(0,0,0,0.35)",
-        background: "#fff",
-      }}
-    />
-  );
-}
-
-function HalfFace({
+function Half({
   src,
   side,
-  alt,
+  className,
   style,
+  backface,
 }: {
   src: string;
   side: "left" | "right";
-  alt: string;
+  className?: string;
   style?: React.CSSProperties;
+  backface?: boolean;
 }) {
   return (
     <div
-      className="overflow-hidden bg-white"
+      className={`overflow-hidden bg-white ${className ?? ""}`}
       style={{
-        position: "absolute",
-        inset: 0,
-        backfaceVisibility: "hidden",
-        boxShadow: "0 10px 30px rgba(0,0,0,0.35)",
+        boxShadow: "0 18px 40px rgba(0,0,0,0.5)",
+        backfaceVisibility: backface ? "hidden" : undefined,
         ...style,
       }}
     >
       <img
         src={src}
-        alt={alt}
+        alt=""
         draggable={false}
-        className="block h-full"
+        className="block h-full select-none"
         style={{
           width: "200%",
-          objectFit: "contain",
+          objectFit: "cover",
           transform: side === "left" ? "translateX(0)" : "translateX(-50%)",
         }}
       />
