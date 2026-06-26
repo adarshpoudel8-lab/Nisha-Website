@@ -112,7 +112,7 @@ function Index() {
             src={aboutFrame}
             alt=""
             aria-hidden="true"
-            className="block w-full h-auto"
+            className="block mx-auto h-auto w-auto max-w-full max-h-[calc(100dvh-120px)]"
           />
 
           {/* White mask to cover the headline baked into the image */}
