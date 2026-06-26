@@ -98,8 +98,7 @@ function Index() {
         <section
           id="about"
           aria-label="About Nisha"
-          className="relative mx-auto"
-          className="w-full"
+          className="relative w-full"
           style={{ containerType: "inline-size" }}
         >
           <img
