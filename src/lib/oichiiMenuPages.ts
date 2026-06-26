@@ -1,17 +1,17 @@
-import oichiiMenuPoster from "@/assets/oichii-menu-poster.png.asset.json";
-import spread1 from "@/assets/oichii-spread-1.jpeg.asset.json";
-import spread2 from "@/assets/oichii-spread-2.jpeg.asset.json";
-import spread3 from "@/assets/oichii-spread-3.jpeg.asset.json";
-import spread4 from "@/assets/oichii-spread-4.jpeg.asset.json";
-import spread5 from "@/assets/oichii-spread-5.jpeg.asset.json";
+import cover from "@/assets/oichii-menu-v2-cover.jpeg.asset.json";
+import s1 from "@/assets/oichii-menu-v2-s1.jpeg.asset.json";
+import s2 from "@/assets/oichii-menu-v2-s2.jpeg.asset.json";
+import s3 from "@/assets/oichii-menu-v2-s3.jpeg.asset.json";
+import s4 from "@/assets/oichii-menu-v2-s4.jpeg.asset.json";
+import back from "@/assets/oichii-menu-v2-back.jpeg.asset.json";
 
 export const oichiiMenuPages = [
-  oichiiMenuPoster.url,
-  spread1.url,
-  spread2.url,
-  spread3.url,
-  spread4.url,
-  spread5.url,
+  cover.url,
+  s1.url,
+  s2.url,
+  s3.url,
+  s4.url,
+  back.url,
 ];
 
-export const oichiiMenuPosterUrl = oichiiMenuPoster.url;
+export const oichiiMenuPosterUrl = cover.url;
