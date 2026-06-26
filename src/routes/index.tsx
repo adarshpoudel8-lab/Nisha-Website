@@ -98,8 +98,8 @@ function Index() {
         <section
           id="about"
           aria-label="About Nisha"
-          className="relative w-full"
-          style={{ containerType: "inline-size" }}
+          className="relative mx-auto"
+          style={{ containerType: "inline-size", width: "min(100%, calc((100dvh - 120px) * 1920 / 1031))" }}
         >
           <img
             src={aboutFrame}
@@ -107,6 +107,7 @@ function Index() {
             aria-hidden="true"
             className="block w-full h-auto"
           />
+
           {/* White mask to cover the headline baked into the image */}
           <div
             aria-hidden="true"
