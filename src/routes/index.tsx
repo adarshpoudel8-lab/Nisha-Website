@@ -209,6 +209,7 @@ function Index() {
             Get in Touch
           </a>
         </section>
+        </div>
       </div>
     </main>
   );
