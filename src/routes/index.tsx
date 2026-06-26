@@ -90,9 +90,11 @@ function Index() {
         {/* HERO — auto-plays morph animation while scroll is locked */}
         <HeroMorph />
 
-
-
-
+        {/* Shared width wrapper — matches hero card width */}
+        <div
+          className="mx-auto flex flex-col gap-3 sm:gap-6"
+          style={{ width: "min(100%, calc((100dvh - 148px) * 1920 / 898))" }}
+        >
 
         {/* ABOUT — exact frame with real headline text overlay */}
         <section
