@@ -98,8 +98,8 @@ function Index() {
         <section
           id="about"
           aria-label="About Nisha"
-          className="relative w-full"
-          style={{ containerType: "inline-size" }}
+          className="relative mx-auto"
+          style={{ containerType: "inline-size", width: "min(100%, calc((100dvh - 120px) * 1920 / 1031))" }}
         >
           <img
             src={aboutFrame}
@@ -107,6 +107,7 @@ function Index() {
             aria-hidden="true"
             className="block w-full h-auto"
           />
+
           {/* White mask to cover the headline baked into the image */}
           <div
             aria-hidden="true"
@@ -369,13 +370,15 @@ function HeroMorph() {
       aria-label="Portfolio"
       className="relative"
     >
-      <div>
+      <div className="flex justify-center">
 
         <div
           className="relative overflow-hidden rounded-[20px] border-2 bg-white sm:rounded-[28px] md:rounded-[44px]"
-          style={{ borderColor: BLUE }}
+          style={{ borderColor: BLUE, width: "min(100%, calc((100dvh - 120px) * 1920 / 898))", aspectRatio: "1920 / 898" }}
         >
-          <div className="relative w-full" style={{ aspectRatio: "1920 / 898" }}>
+          <div className="relative w-full h-full">
+
+
             {/* Floor gradient — fades in */}
             <img
               src={categoryFloor}
