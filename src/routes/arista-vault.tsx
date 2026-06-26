@@ -66,16 +66,16 @@ function AristaVaultPage() {
           <img
             src={heroImg.url}
             alt="Arista Vault — leather wallet on Arduino board surrounded by electronic components"
-            className="w-full rounded-2xl object-cover"
+            className="mx-auto block h-auto w-auto max-w-full max-h-[80dvh] rounded-2xl object-contain"
           />
         </section>
 
         {/* WHAT IS WALLET BOT */}
-        <section aria-label="What is Wallet Bot" className="w-full py-8 md:py-12">
+        <section aria-label="What is Wallet Bot" className="w-full">
           <img
             src={walletBotImg.url}
             alt="What is Wallet Bot? Wallet-bot is a new age wallet with tech enabled features like anti lost/anti-theft, inbuilt 3000 Mah power charging, separation alarm, selfie button and it is RFID protected."
-            className="w-full object-contain"
+            className="mx-auto block h-auto w-auto max-w-full max-h-[80dvh] object-contain"
           />
         </section>
 
@@ -84,7 +84,7 @@ function AristaVaultPage() {
           <img
             src={detailsImg.url}
             alt="The Challenge, The Outcome, Delivered, Year — 2021"
-            className="w-full object-contain"
+            className="mx-auto block h-auto w-auto max-w-full max-h-[80dvh] object-contain"
           />
         </section>
 
@@ -93,7 +93,7 @@ function AristaVaultPage() {
           <img
             src={socialImg.url}
             alt="Social Media — Instagram profile @aristavault: 54 posts, 20.1k followers, India's first smart luggage brand, as seen on Shark Tank India, with a 3x3 feed grid of product photography"
-            className="w-full rounded-2xl object-cover"
+            className="mx-auto block h-auto w-auto max-w-full max-h-[80dvh] rounded-2xl object-contain"
           />
         </section>
 
