@@ -6,6 +6,9 @@ import detailsImg from "@/assets/arista-details.png.asset.json";
 import socialImg from "@/assets/arista-social-media.png.asset.json";
 import photographyBookImg from "@/assets/arista-photography.png.asset.json";
 import manipulationImg from "@/assets/arista-manipulation.png.asset.json";
+import { useState } from "react";
+import { PhotoAlbumFlipbook } from "@/components/PhotoAlbumFlipbook";
+import { aristaAlbumSpreads } from "@/lib/aristaAlbumSpreads";
 
 const BLUE = "#1352ec";
 const YELLOW = "#ffe600";
@@ -27,6 +30,7 @@ export const Route = createFileRoute("/arista-vault")({
 });
 
 function AristaVaultPage() {
+  const [albumOpen, setAlbumOpen] = useState(false);
   return (
     <main className="min-h-screen bg-white px-2 py-2 sm:px-4 sm:py-4 md:px-8 md:py-6">
       <div className="mx-auto flex max-w-[1400px] flex-col gap-3 sm:gap-6">
@@ -107,11 +111,18 @@ function AristaVaultPage() {
               </p>
             </div>
             <div className="flex justify-center md:justify-end">
-              <img
-                src={photographyBookImg.url}
-                alt="Arista Vault lifestyle product photography on a beach with models showcasing leather bags and briefcases"
-                className="w-full max-w-md object-contain shadow-2xl"
-              />
+              <button
+                type="button"
+                onClick={() => setAlbumOpen(true)}
+                aria-label="Open Arista Vault photography album"
+                className="group max-w-md transition-transform duration-300 hover:scale-[1.02] focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+              >
+                <img
+                  src={photographyBookImg.url}
+                  alt="Arista Vault lifestyle product photography on a beach with models showcasing leather bags and briefcases"
+                  className="w-full object-contain shadow-2xl"
+                />
+              </button>
             </div>
           </div>
         </section>
@@ -176,6 +187,11 @@ function AristaVaultPage() {
           </div>
         </section>
       </div>
+      <PhotoAlbumFlipbook
+        spreads={aristaAlbumSpreads}
+        open={albumOpen}
+        onClose={() => setAlbumOpen(false)}
+      />
     </main>
   );
 }
