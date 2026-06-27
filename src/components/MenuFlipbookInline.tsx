@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { MenuPage } from "@/lib/oichiiMenuPages";
 
 type Props = {
@@ -6,96 +6,85 @@ type Props = {
   alt?: string;
 };
 
+const SLIDE_MS = 520;
+
 export function MenuFlipbookInline({ pages, alt = "Menu page" }: Props) {
   const [index, setIndex] = useState(0);
-  const [flipping, setFlipping] = useState<"next" | "prev" | null>(null);
+  const [sliding, setSliding] = useState<"next" | "prev" | null>(null);
+  const lockRef = useRef(false);
 
   const next = () => {
-    if (flipping || index >= pages.length - 1) return;
-    setFlipping("next");
+    if (lockRef.current || index >= pages.length - 1) return;
+    lockRef.current = true;
+    setSliding("next");
     window.setTimeout(() => {
       setIndex((i) => i + 1);
-      setFlipping(null);
-    }, 650);
+      setSliding(null);
+      lockRef.current = false;
+    }, SLIDE_MS);
   };
 
   const prev = () => {
-    if (flipping || index <= 0) return;
-    setFlipping("prev");
+    if (lockRef.current || index <= 0) return;
+    lockRef.current = true;
+    setSliding("prev");
     window.setTimeout(() => {
       setIndex((i) => i - 1);
-      setFlipping(null);
-    }, 650);
+      setSliding(null);
+      lockRef.current = false;
+    }, SLIDE_MS);
   };
 
   const current = pages[index];
   const nextPage = pages[index + 1];
   const prevPage = pages[index - 1];
 
+  const isSpread = current.kind === "spread";
+  const aspect = isSpread ? "1.45 / 1" : "0.72 / 1";
+
   return (
     <div className="w-full flex flex-col items-center">
       <div
-        className="relative w-full select-none"
-        style={{ perspective: "2400px" }}
+        className="relative w-full select-none overflow-hidden"
+        style={{ aspectRatio: aspect }}
       >
         <img
           src={current.src}
           alt={`${alt} ${index + 1}`}
           onClick={next}
-          className="block w-full h-auto cursor-pointer"
+          className="absolute inset-0 h-full w-full object-contain cursor-pointer"
           draggable={false}
+          style={{
+            animation: sliding
+              ? `menuInlineSlide${sliding === "next" ? "OutLeft" : "OutRight"} ${SLIDE_MS}ms cubic-bezier(.4,.0,.2,1) forwards`
+              : undefined,
+            willChange: "transform",
+          }}
         />
 
-        {flipping === "next" && nextPage && (
-          <div
-            className="absolute inset-0"
+        {sliding === "next" && nextPage && (
+          <img
+            src={nextPage.src}
+            alt=""
+            className="absolute inset-0 h-full w-full object-contain"
+            draggable={false}
             style={{
-              transformStyle: "preserve-3d",
-              transformOrigin: "left center",
-              animation: "menuFlipNextInline 650ms ease-in-out forwards",
+              animation: `menuInlineSlideInRight ${SLIDE_MS}ms cubic-bezier(.4,.0,.2,1) forwards`,
+              willChange: "transform",
             }}
-          >
-            <img
-              src={current.src}
-              alt=""
-              className="absolute inset-0 h-full w-full object-contain"
-              style={{ backfaceVisibility: "hidden" }}
-              draggable={false}
-            />
-            <img
-              src={nextPage.src}
-              alt=""
-              className="absolute inset-0 h-full w-full object-contain"
-              style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}
-              draggable={false}
-            />
-          </div>
+          />
         )}
-
-        {flipping === "prev" && prevPage && (
-          <div
-            className="absolute inset-0"
+        {sliding === "prev" && prevPage && (
+          <img
+            src={prevPage.src}
+            alt=""
+            className="absolute inset-0 h-full w-full object-contain"
+            draggable={false}
             style={{
-              transformStyle: "preserve-3d",
-              transformOrigin: "left center",
-              animation: "menuFlipPrevInline 650ms ease-in-out forwards",
+              animation: `menuInlineSlideInLeft ${SLIDE_MS}ms cubic-bezier(.4,.0,.2,1) forwards`,
+              willChange: "transform",
             }}
-          >
-            <img
-              src={prevPage.src}
-              alt=""
-              className="absolute inset-0 h-full w-full object-contain"
-              style={{ backfaceVisibility: "hidden" }}
-              draggable={false}
-            />
-            <img
-              src={current.src}
-              alt=""
-              className="absolute inset-0 h-full w-full object-contain"
-              style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}
-              draggable={false}
-            />
-          </div>
+          />
         )}
       </div>
 
@@ -103,7 +92,7 @@ export function MenuFlipbookInline({ pages, alt = "Menu page" }: Props) {
         <button
           type="button"
           onClick={prev}
-          disabled={index === 0 || !!flipping}
+          disabled={index === 0 || !!sliding}
           className="rounded-full border border-black/20 px-4 py-1.5 disabled:opacity-30"
         >
           Prev
@@ -112,7 +101,7 @@ export function MenuFlipbookInline({ pages, alt = "Menu page" }: Props) {
         <button
           type="button"
           onClick={next}
-          disabled={index === pages.length - 1 || !!flipping}
+          disabled={index === pages.length - 1 || !!sliding}
           className="rounded-full border border-black/20 px-4 py-1.5 disabled:opacity-30"
         >
           Next
@@ -120,13 +109,21 @@ export function MenuFlipbookInline({ pages, alt = "Menu page" }: Props) {
       </div>
 
       <style>{`
-        @keyframes menuFlipNextInline {
-          from { transform: rotateY(0deg); }
-          to { transform: rotateY(-180deg); }
+        @keyframes menuInlineSlideOutLeft {
+          from { transform: translate3d(0,0,0); }
+          to   { transform: translate3d(-100%,0,0); }
         }
-        @keyframes menuFlipPrevInline {
-          from { transform: rotateY(-180deg); }
-          to { transform: rotateY(0deg); }
+        @keyframes menuInlineSlideInRight {
+          from { transform: translate3d(100%,0,0); }
+          to   { transform: translate3d(0,0,0); }
+        }
+        @keyframes menuInlineSlideOutRight {
+          from { transform: translate3d(0,0,0); }
+          to   { transform: translate3d(100%,0,0); }
+        }
+        @keyframes menuInlineSlideInLeft {
+          from { transform: translate3d(-100%,0,0); }
+          to   { transform: translate3d(0,0,0); }
         }
       `}</style>
     </div>
