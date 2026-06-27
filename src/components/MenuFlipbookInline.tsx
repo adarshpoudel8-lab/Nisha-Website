@@ -1,7 +1,8 @@
 import { useState } from "react";
+import type { MenuPage } from "@/lib/oichiiMenuPages";
 
 type Props = {
-  pages: string[];
+  pages: MenuPage[];
   alt?: string;
 };
 
@@ -38,7 +39,7 @@ export function MenuFlipbookInline({ pages, alt = "Menu page" }: Props) {
         style={{ perspective: "2400px" }}
       >
         <img
-          src={current}
+          src={current.src}
           alt={`${alt} ${index + 1}`}
           onClick={next}
           className="block w-full h-auto cursor-pointer"
@@ -55,14 +56,14 @@ export function MenuFlipbookInline({ pages, alt = "Menu page" }: Props) {
             }}
           >
             <img
-              src={current}
+              src={current.src}
               alt=""
               className="absolute inset-0 h-full w-full object-contain"
               style={{ backfaceVisibility: "hidden" }}
               draggable={false}
             />
             <img
-              src={nextPage}
+              src={nextPage.src}
               alt=""
               className="absolute inset-0 h-full w-full object-contain"
               style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}
@@ -81,14 +82,14 @@ export function MenuFlipbookInline({ pages, alt = "Menu page" }: Props) {
             }}
           >
             <img
-              src={prevPage}
+              src={prevPage.src}
               alt=""
               className="absolute inset-0 h-full w-full object-contain"
               style={{ backfaceVisibility: "hidden" }}
               draggable={false}
             />
             <img
-              src={current}
+              src={current.src}
               alt=""
               className="absolute inset-0 h-full w-full object-contain"
               style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}

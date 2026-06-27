@@ -1,5 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useState } from "react";
 import { MenuFlipbookInline } from "@/components/MenuFlipbookInline";
+import { SocialPostPopup } from "@/components/SocialPostPopup";
 import oichiiLightbox from "@/assets/oichii-lightbox.png.asset.json";
 import oichiiIntro from "@/assets/oichii-intro.png.asset.json";
 import oichiiDetails from "@/assets/oichii-details.png.asset.json";
@@ -54,6 +56,7 @@ export const Route = createFileRoute("/work")({
 });
 
 function WorkPage() {
+  const [socialOpen, setSocialOpen] = useState(false);
   return (
     <main className="min-h-screen bg-white px-2 py-2 sm:px-4 sm:py-4 md:px-8 md:py-6">
       <div className="mx-auto flex max-w-[1400px] flex-col gap-3 sm:gap-6">
@@ -213,14 +216,22 @@ function WorkPage() {
           />
         </section>
 
-        {/* OICHII Social Media post — Instagram screenshot */}
+        {/* OICHII Social Media post — Instagram screenshot (opens slideshow popup) */}
         <section aria-label="Oichii social media post" className="w-full">
-          <img
-            src={oichiiSocialPost.url}
-            alt="Instagram post from reetikarajpaswan tagging oichiitheramenbar with photo of the menu and customer testimonials"
-            className="block w-full h-auto"
-          />
+          <button
+            type="button"
+            onClick={() => setSocialOpen(true)}
+            className="block w-full cursor-pointer p-0 m-0 border-0 bg-transparent"
+            aria-label="Open Oichii social media slideshow"
+          >
+            <img
+              src={oichiiSocialPost.url}
+              alt="Instagram post from reetikarajpaswan tagging oichiitheramenbar with photo of the menu and customer testimonials"
+              className="block w-full h-auto transition-transform hover:scale-[1.005]"
+            />
+          </button>
         </section>
+
 
         {/* OICHII Flag Design heading + description */}
         <section aria-label="Oichii flag design" className="w-full">
@@ -296,6 +307,8 @@ function WorkPage() {
           ))}
         </div>
       </section>
+
+      <SocialPostPopup open={socialOpen} onClose={() => setSocialOpen(false)} />
     </main>
 
 
