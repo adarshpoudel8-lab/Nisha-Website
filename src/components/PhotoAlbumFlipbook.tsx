@@ -43,7 +43,7 @@ function Half({
           className="pointer-events-none absolute inset-y-0 h-full max-w-none select-none"
           style={{
             width: "200%",
-            objectFit: "cover",
+            objectFit: "contain",
             objectPosition: "center center",
             left: side === "left" ? 0 : "-100%",
           }}
