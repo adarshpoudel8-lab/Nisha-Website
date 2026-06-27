@@ -1,7 +1,8 @@
 import { useState } from "react";
+import type { MenuPage } from "@/lib/oichiiMenuPages";
 
 type Props = {
-  pages: string[];
+  pages: MenuPage[];
   alt?: string;
 };
 
