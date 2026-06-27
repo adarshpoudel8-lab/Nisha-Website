@@ -355,10 +355,16 @@ export function PhotoAlbumFlipbook({ spreads, open, onClose }: Props) {
           0%   { transform: rotateY(0deg); }
           100% { transform: rotateY(180deg); }
         }
-        @keyframes albumShade {
+        @keyframes albumShadeFront {
           0%   { opacity: 0; }
-          50%  { opacity: 0.9; }
+          45%  { opacity: 0.85; }
+          50%  { opacity: 0; }
           100% { opacity: 0; }
+        }
+        @keyframes albumShadeBack {
+          0%, 50% { opacity: 0; }
+          75%     { opacity: 0.65; }
+          100%    { opacity: 0; }
         }
       `}</style>
     </div>
