@@ -20,9 +20,10 @@ import workMaavatar from "@/assets/work-maavatar-clean.svg.asset.json";
 import servicesFrame from "@/assets/services-frame.svg";
 import { MenuFlipbook } from "@/components/MenuFlipbook";
 import { BrandGuidePopup } from "@/components/BrandGuidePopup";
+import { SocialPostPopup } from "@/components/SocialPostPopup";
+import oichiiSocialPost from "@/assets/oichii-social-post.png.asset.json";
 import { oichiiMenuPages } from "@/lib/oichiiMenuPages";
 import { maavatarBrandGuidePages } from "@/lib/maavatarBrandGuidePages";
-import { oichiiSocialMediaPages, oichiiSocialMediaStaticPage } from "@/lib/oichiiSocialMediaPages";
 import { aristaPhotographyPages } from "@/lib/aristaPhotographyPages";
 
 
@@ -535,14 +536,13 @@ function HeroMorph() {
         alt="MaAvatar brand guide"
       />
 
-      <BrandGuidePopup
+      <SocialPostPopup
         open={socialMediaOpen}
         onClose={() => setSocialMediaOpen(false)}
-        pages={oichiiSocialMediaPages}
-        staticPage={oichiiSocialMediaStaticPage}
-        staticAlt="Oichii Instagram caption"
-        alt="Oichii social media"
+        src={oichiiSocialPost.url}
+        alt="Oichii Instagram social media post"
       />
+
 
       <BrandGuidePopup
         open={photographyOpen}
