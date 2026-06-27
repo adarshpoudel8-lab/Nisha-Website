@@ -175,7 +175,7 @@ export function PhotoAlbumFlipbook({ spreads, open, onClose }: Props) {
         style={{
           perspective: "1500px",
           width: "min(94vw, 1200px)",
-          aspectRatio: "16 / 9",
+          aspectRatio: "2 / 1",
           maxHeight: "86vh",
           transform: mounted ? "scale(1)" : "scale(0.94)",
           opacity: mounted ? 1 : 0,
