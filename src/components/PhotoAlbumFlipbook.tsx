@@ -32,17 +32,27 @@ function Half({
   const empty = !src || hideIfCoverLeft;
   return (
     <div
-      className={`h-full w-full overflow-hidden bg-[#f3ede1] ${className ?? ""}`}
-      style={{
-        backgroundImage: empty ? undefined : `url(${src})`,
-        backgroundSize: "200% 100%",
-        backgroundPosition: side === "left" ? "left center" : "right center",
-        backgroundRepeat: "no-repeat",
-        ...style,
-      }}
-    />
+      className={`relative h-full w-full overflow-hidden bg-[#f3ede1] ${className ?? ""}`}
+      style={style}
+    >
+      {!empty && (
+        <img
+          src={src!}
+          alt=""
+          draggable={false}
+          className="pointer-events-none absolute inset-y-0 h-full max-w-none select-none"
+          style={{
+            width: "200%",
+            objectFit: "cover",
+            objectPosition: "center center",
+            left: side === "left" ? 0 : "-100%",
+          }}
+        />
+      )}
+    </div>
   );
 }
+
 
 export function PhotoAlbumFlipbook({ spreads, open, onClose }: Props) {
   const [index, setIndex] = useState(0);
