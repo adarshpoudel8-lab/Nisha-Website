@@ -25,6 +25,14 @@ type Props = {
 export function SocialPostPopup({ open, onClose }: Props) {
   const [index, setIndex] = useState(0);
 
+  // Preload all slides once so crossfades never wait on network/decoding.
+  useEffect(() => {
+    SLIDES.forEach((url) => {
+      const img = new Image();
+      img.src = url;
+    });
+  }, []);
+
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
