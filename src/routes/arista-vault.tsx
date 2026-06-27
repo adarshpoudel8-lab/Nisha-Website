@@ -111,11 +111,18 @@ function AristaVaultPage() {
               </p>
             </div>
             <div className="flex justify-center md:justify-end">
-              <img
-                src={photographyBookImg.url}
-                alt="Arista Vault lifestyle product photography on a beach with models showcasing leather bags and briefcases"
-                className="w-full max-w-md object-contain shadow-2xl"
-              />
+              <button
+                type="button"
+                onClick={() => setAlbumOpen(true)}
+                aria-label="Open Arista Vault photography album"
+                className="group max-w-md transition-transform duration-300 hover:scale-[1.02] focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+              >
+                <img
+                  src={photographyBookImg.url}
+                  alt="Arista Vault lifestyle product photography on a beach with models showcasing leather bags and briefcases"
+                  className="w-full object-contain shadow-2xl"
+                />
+              </button>
             </div>
           </div>
         </section>
