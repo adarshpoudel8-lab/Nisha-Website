@@ -25,6 +25,14 @@ type Props = {
 export function SocialPostPopup({ open, onClose }: Props) {
   const [index, setIndex] = useState(0);
 
+  // Preload all slides once so crossfades never wait on network/decoding.
+  useEffect(() => {
+    SLIDES.forEach((url) => {
+      const img = new Image();
+      img.src = url;
+    });
+  }, []);
+
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
@@ -107,16 +115,6 @@ export function SocialPostPopup({ open, onClose }: Props) {
             <ChevronRight className="h-5 w-5" />
           </button>
 
-          <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-10 flex gap-1.5">
-            {SLIDES.map((_, i) => (
-              <span
-                key={i}
-                className={`h-1.5 rounded-full transition-all ${
-                  i === index ? "w-4 bg-white" : "w-1.5 bg-white/50"
-                }`}
-              />
-            ))}
-          </div>
         </div>
 
         {/* RIGHT: static caption panel */}
