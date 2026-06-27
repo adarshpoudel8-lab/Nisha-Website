@@ -6,6 +6,9 @@ import detailsImg from "@/assets/arista-details.png.asset.json";
 import socialImg from "@/assets/arista-social-media.png.asset.json";
 import photographyBookImg from "@/assets/arista-photography.png.asset.json";
 import manipulationImg from "@/assets/arista-manipulation.png.asset.json";
+import { useState } from "react";
+import { PhotoAlbumFlipbook } from "@/components/PhotoAlbumFlipbook";
+import { aristaAlbumSpreads } from "@/lib/aristaAlbumSpreads";
 
 const BLUE = "#1352ec";
 const YELLOW = "#ffe600";
