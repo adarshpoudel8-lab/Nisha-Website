@@ -30,6 +30,7 @@ export const Route = createFileRoute("/arista-vault")({
 });
 
 function AristaVaultPage() {
+  const [albumOpen, setAlbumOpen] = useState(false);
   return (
     <main className="min-h-screen bg-white px-2 py-2 sm:px-4 sm:py-4 md:px-8 md:py-6">
       <div className="mx-auto flex max-w-[1400px] flex-col gap-3 sm:gap-6">
