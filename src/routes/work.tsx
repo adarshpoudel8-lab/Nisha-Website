@@ -1,5 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useState } from "react";
 import { MenuFlipbookInline } from "@/components/MenuFlipbookInline";
+import { SocialPostPopup } from "@/components/SocialPostPopup";
 import oichiiLightbox from "@/assets/oichii-lightbox.png.asset.json";
 import oichiiIntro from "@/assets/oichii-intro.png.asset.json";
 import oichiiDetails from "@/assets/oichii-details.png.asset.json";
