@@ -210,6 +210,7 @@ export function PhotoAlbumFlipbook({ spreads, open, onClose }: Props) {
                 animation: `albumFlipNext ${FLIP_MS}ms ${EASE} forwards`,
                 zIndex: 10,
                 willChange: "transform",
+                backfaceVisibility: "visible",
               }}
             >
               {/* Front: current right page */}
@@ -217,22 +218,45 @@ export function PhotoAlbumFlipbook({ spreads, open, onClose }: Props) {
                 src={current.src}
                 side="right"
                 className="absolute inset-0"
-                style={{ backfaceVisibility: "hidden" }}
+                style={{
+                  backfaceVisibility: "hidden",
+                  WebkitBackfaceVisibility: "hidden",
+                  transform: "translateZ(0.5px)",
+                }}
+              />
+              {/* Front-side shading (only visible while front is showing) */}
+              <div
+                className="pointer-events-none absolute inset-0"
+                style={{
+                  backfaceVisibility: "hidden",
+                  WebkitBackfaceVisibility: "hidden",
+                  transform: "translateZ(0.6px)",
+                  background:
+                    "linear-gradient(to right, rgba(0,0,0,0.45), rgba(0,0,0,0) 70%)",
+                  animation: `albumShadeFront ${FLIP_MS}ms ease-in-out forwards`,
+                }}
               />
               {/* Back: next spread's left page */}
               <Half
                 src={nextSpread.src}
                 side="left"
                 className="absolute inset-0"
-                style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}
+                style={{
+                  backfaceVisibility: "hidden",
+                  WebkitBackfaceVisibility: "hidden",
+                  transform: "rotateY(180deg) translateZ(0.5px)",
+                }}
               />
+              {/* Back-side shading */}
               <div
                 className="pointer-events-none absolute inset-0"
                 style={{
+                  backfaceVisibility: "hidden",
+                  WebkitBackfaceVisibility: "hidden",
+                  transform: "rotateY(180deg) translateZ(0.6px)",
                   background:
-                    "linear-gradient(to right, rgba(0,0,0,0.45), rgba(0,0,0,0) 70%)",
-                  animation: `albumShade ${FLIP_MS}ms ease-in-out forwards`,
-                  mixBlendMode: "multiply",
+                    "linear-gradient(to left, rgba(0,0,0,0.35), rgba(0,0,0,0) 70%)",
+                  animation: `albumShadeBack ${FLIP_MS}ms ease-in-out forwards`,
                 }}
               />
             </div>
@@ -249,6 +273,7 @@ export function PhotoAlbumFlipbook({ spreads, open, onClose }: Props) {
                 animation: `albumFlipPrev ${FLIP_MS}ms ${EASE} forwards`,
                 zIndex: 10,
                 willChange: "transform",
+                backfaceVisibility: "visible",
               }}
             >
               <Half
@@ -256,21 +281,42 @@ export function PhotoAlbumFlipbook({ spreads, open, onClose }: Props) {
                 side="left"
                 hideIfCoverLeft={!!current.coverOnly}
                 className="absolute inset-0"
-                style={{ backfaceVisibility: "hidden" }}
+                style={{
+                  backfaceVisibility: "hidden",
+                  WebkitBackfaceVisibility: "hidden",
+                  transform: "translateZ(0.5px)",
+                }}
+              />
+              <div
+                className="pointer-events-none absolute inset-0"
+                style={{
+                  backfaceVisibility: "hidden",
+                  WebkitBackfaceVisibility: "hidden",
+                  transform: "translateZ(0.6px)",
+                  background:
+                    "linear-gradient(to left, rgba(0,0,0,0.45), rgba(0,0,0,0) 70%)",
+                  animation: `albumShadeFront ${FLIP_MS}ms ease-in-out forwards`,
+                }}
               />
               <Half
                 src={prevSpread.src}
                 side="right"
                 className="absolute inset-0"
-                style={{ backfaceVisibility: "hidden", transform: "rotateY(-180deg)" }}
+                style={{
+                  backfaceVisibility: "hidden",
+                  WebkitBackfaceVisibility: "hidden",
+                  transform: "rotateY(-180deg) translateZ(0.5px)",
+                }}
               />
               <div
                 className="pointer-events-none absolute inset-0"
                 style={{
+                  backfaceVisibility: "hidden",
+                  WebkitBackfaceVisibility: "hidden",
+                  transform: "rotateY(-180deg) translateZ(0.6px)",
                   background:
-                    "linear-gradient(to left, rgba(0,0,0,0.45), rgba(0,0,0,0) 70%)",
-                  animation: `albumShade ${FLIP_MS}ms ease-in-out forwards`,
-                  mixBlendMode: "multiply",
+                    "linear-gradient(to right, rgba(0,0,0,0.35), rgba(0,0,0,0) 70%)",
+                  animation: `albumShadeBack ${FLIP_MS}ms ease-in-out forwards`,
                 }}
               />
             </div>
