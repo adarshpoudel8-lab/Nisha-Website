@@ -7,8 +7,8 @@ import socialImg from "@/assets/arista-social-media.png.asset.json";
 import photographyBookImg from "@/assets/arista-photography.png.asset.json";
 import manipulationImg from "@/assets/arista-manipulation.png.asset.json";
 import { useState } from "react";
-import { MenuFlipbook } from "@/components/MenuFlipbook";
-import { aristaPhotographyPages } from "@/lib/aristaPhotographyPages";
+import { PhotoAlbumFlipbook } from "@/components/PhotoAlbumFlipbook";
+import { aristaAlbumSpreads } from "@/lib/aristaAlbumSpreads";
 
 const BLUE = "#1352ec";
 const YELLOW = "#ffe600";
@@ -187,8 +187,8 @@ function AristaVaultPage() {
           </div>
         </section>
       </div>
-      <MenuFlipbook
-        pages={aristaPhotographyPages}
+      <PhotoAlbumFlipbook
+        spreads={aristaAlbumSpreads}
         open={albumOpen}
         onClose={() => setAlbumOpen(false)}
       />
