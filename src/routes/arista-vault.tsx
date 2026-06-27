@@ -187,8 +187,8 @@ function AristaVaultPage() {
           </div>
         </section>
       </div>
-      <PhotoAlbumFlipbook
-        spreads={aristaAlbumSpreads}
+      <MenuFlipbook
+        pages={aristaPhotographyPages}
         open={albumOpen}
         onClose={() => setAlbumOpen(false)}
       />
