@@ -43,7 +43,7 @@ function Half({
           className="pointer-events-none absolute inset-y-0 h-full max-w-none select-none"
           style={{
             width: "200%",
-            objectFit: "cover",
+            objectFit: "contain",
             objectPosition: "center center",
             left: side === "left" ? 0 : "-100%",
           }}
@@ -174,9 +174,9 @@ export function PhotoAlbumFlipbook({ spreads, open, onClose }: Props) {
         onClick={(e) => e.stopPropagation()}
         style={{
           perspective: "1500px",
-          width: "min(94vw, 1200px)",
+          width: "min(86vw, 920px)",
           aspectRatio: "2 / 1",
-          maxHeight: "86vh",
+          maxHeight: "72vh",
           transform: mounted ? "scale(1)" : "scale(0.94)",
           opacity: mounted ? 1 : 0,
           transition: "transform 320ms cubic-bezier(.2,.8,.2,1), opacity 260ms ease",
