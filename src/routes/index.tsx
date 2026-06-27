@@ -536,14 +536,13 @@ function HeroMorph() {
         alt="MaAvatar brand guide"
       />
 
-      <BrandGuidePopup
+      <SocialPostPopup
         open={socialMediaOpen}
         onClose={() => setSocialMediaOpen(false)}
-        pages={oichiiSocialMediaPages}
-        staticPage={oichiiSocialMediaStaticPage}
-        staticAlt="Oichii Instagram caption"
-        alt="Oichii social media"
+        src={oichiiSocialPost.url}
+        alt="Oichii Instagram social media post"
       />
+
 
       <BrandGuidePopup
         open={photographyOpen}
