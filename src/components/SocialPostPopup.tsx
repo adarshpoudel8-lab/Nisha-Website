@@ -64,20 +64,25 @@ export function SocialPostPopup({ open, onClose }: Props) {
 
       <div
         onClick={(e) => e.stopPropagation()}
-        className="flex max-h-[92vh] w-auto max-w-[96vw] overflow-hidden rounded-xl bg-black shadow-2xl"
+        className="flex max-h-[92vh] w-auto max-w-[96vw] overflow-hidden rounded-xl bg-black shadow-2xl select-none"
+        style={{ WebkitUserSelect: "none", userSelect: "none" }}
       >
-        {/* LEFT: rotating photo */}
+        {/* LEFT: rotating photo with crossfade */}
         <div
-          className="relative shrink-0 cursor-pointer select-none bg-black"
+          className="relative shrink-0 cursor-pointer bg-black"
           onClick={next}
+          style={{ height: "92vh", aspectRatio: "3 / 4" }}
         >
-          <img
-            key={index}
-            src={SLIDES[index]}
-            alt={`Oichii social slide ${index + 1}`}
-            className="block h-[92vh] w-auto object-contain animate-in fade-in duration-300"
-            draggable={false}
-          />
+          {SLIDES.map((url, i) => (
+            <img
+              key={url}
+              src={url}
+              alt={`Oichii social slide ${i + 1}`}
+              className="absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ease-in-out"
+              style={{ opacity: i === index ? 1 : 0 }}
+              draggable={false}
+            />
+          ))}
 
           <button
             type="button"
@@ -86,7 +91,7 @@ export function SocialPostPopup({ open, onClose }: Props) {
               prev();
             }}
             aria-label="Previous image"
-            className="absolute left-3 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur transition hover:bg-black/80"
+            className="absolute left-3 top-1/2 -translate-y-1/2 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur transition hover:bg-black/80"
           >
             <ChevronLeft className="h-5 w-5" />
           </button>
@@ -97,12 +102,12 @@ export function SocialPostPopup({ open, onClose }: Props) {
               next();
             }}
             aria-label="Next image"
-            className="absolute right-3 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur transition hover:bg-black/80"
+            className="absolute right-3 top-1/2 -translate-y-1/2 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur transition hover:bg-black/80"
           >
             <ChevronRight className="h-5 w-5" />
           </button>
 
-          <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5">
+          <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-10 flex gap-1.5">
             {SLIDES.map((_, i) => (
               <span
                 key={i}
@@ -118,7 +123,7 @@ export function SocialPostPopup({ open, onClose }: Props) {
         <img
           src={caption.url}
           alt="Instagram caption from reetikarajpaswan about Oichii"
-          className="block h-[92vh] w-auto shrink-0 object-contain"
+          className="block h-[92vh] w-auto shrink-0 object-contain pointer-events-none"
           draggable={false}
         />
       </div>
