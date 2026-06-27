@@ -307,6 +307,8 @@ function WorkPage() {
           ))}
         </div>
       </section>
+
+      <SocialPostPopup open={socialOpen} onClose={() => setSocialOpen(false)} />
     </main>
 
 
