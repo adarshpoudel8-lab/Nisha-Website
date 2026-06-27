@@ -216,21 +216,11 @@ function WorkPage() {
           />
         </section>
 
-        {/* OICHII Social Media post — Instagram screenshot (opens slideshow popup) */}
+        {/* OICHII Social Media post — inline slideshow (replaces static screenshot) */}
         <section aria-label="Oichii social media post" className="w-full">
-          <button
-            type="button"
-            onClick={() => setSocialOpen(true)}
-            className="block w-full cursor-pointer p-0 m-0 border-0 bg-transparent"
-            aria-label="Open Oichii social media slideshow"
-          >
-            <img
-              src={oichiiSocialPost.url}
-              alt="Instagram post from reetikarajpaswan tagging oichiitheramenbar with photo of the menu and customer testimonials"
-              className="block w-full h-auto transition-transform hover:scale-[1.005]"
-            />
-          </button>
+          <SocialPostInline />
         </section>
+
 
 
         {/* OICHII Flag Design heading + description */}
